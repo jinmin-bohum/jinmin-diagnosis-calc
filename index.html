@@ -304,7 +304,7 @@
   ];
 
   var GROUP = {
-    cancer:{ label:'암 진단금', range:'일반암 진단금', sub:'가입한 보험의 일반암 진단금을 더해 주세요.' },
+    cancer:{ label:'암 진단금', range:'일반암 기준', sub:'가입한 보험의 일반암 진단금을 더해 주세요.' },
     brain: { label:'뇌혈관 질환 진단금', range:'뇌혈관 진단금만', sub:'가입한 보험의 뇌혈관 질환 진단금을 더해 주세요.' },
     heart: { label:'심장 질환 진단금', range:'심장 질환 진단금만', sub:'가입한 보험의 심장 질환 진단금을 더해 주세요.' }
   };
@@ -343,7 +343,7 @@
     var g = GROUP[groupOf(d.code)];
     var small = (d.cls === '유사암');
     var qLabel = small ? '유사암 진단금' : g.label;
-    document.getElementById('nowLabel').innerHTML = qLabel + ' <span class="hint">' + (small ? '유사암 진단금' : g.range) + '</span>';
+    document.getElementById('nowLabel').innerHTML = qLabel + ' <span class="hint">' + (small ? '일반암이 아닌 유사암 기준' : g.range) + '</span>';
     document.getElementById('nowSub').textContent = small ? '가입한 보험의 유사암 진단금을 더해 주세요. 일반암 진단금이 아닙니다.' : g.sub;
     document.getElementById('nowTitle').innerHTML = qLabel + '은<br>얼마예요?';
     var note = document.getElementById('nowNote');
