@@ -106,9 +106,6 @@
   .msg{font-size:13px;font-weight:600;margin-top:12px;padding:11px 14px;border-radius:12px;display:none}
   .msg.ok{display:block;background:var(--cool-soft);color:var(--cool)}
   .msg.err{display:block;background:var(--hot-soft);color:var(--hot)}
-  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:18px 0 0}
-  .mode-tab{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 10px;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--sub);cursor:pointer;letter-spacing:-.02em;transition:.15s;text-align:center}
-  .mode-tab.on{border-color:var(--v1);background:linear-gradient(120deg,rgba(91,75,255,.08),rgba(139,92,246,.08));color:var(--v1);box-shadow:0 4px 14px rgba(91,75,255,.12)}
   .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
   .chip{border:1.5px solid var(--line);background:#f7f8fc;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;transition:.12s}
   .chip.on{border-color:var(--v1);background:var(--v1);color:#fff}
@@ -473,7 +470,7 @@
 
 <script>
 (function(){
-  // AIA생명 공시실 기준 (매월 1일·16일 자동 갱신)
+  // 공시이율 기준 (매월 1일·16일 자동 갱신)
   var AIA_RATE = { monthly: 5.31, lump10: 6.27, lump20: 6.05, month: '2026.12', date: '2026.12.01~12.15' };
 
   var homeApp = document.getElementById('homeApp');
