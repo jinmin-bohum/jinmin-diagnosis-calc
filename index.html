@@ -114,7 +114,7 @@
   <div class="hero">
     <span class="pill">3대 질병 점검</span>
     <h1>내 진단금,<br><em>충분할까?</em></h1>
-    <p class="lead">4가지만 넣으면 끝나요.<br>필요한 돈과 가진 진단금을 바로 비교해 드려요.</p>
+    <p class="lead">몇 가지만 넣으면 끝나요.<br>필요한 돈과 가진 진단금을 바로 비교해 드려요.</p>
   </div>
 
   <div class="track"><b id="trackBar"></b></div>
@@ -146,7 +146,8 @@
       </div>
 
       <div class="field">
-        <label for="treat">예상 치료비 <span class="hint">자동으로 들어온 금액을 바꿔도 돼요</span></label>
+        <label for="treat">예상 본인부담 치료비 <span class="hint">2025년 1인당 본인부담금이 들어와요. 바꿔도 돼요</span></label>
+        <p class="msg err" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
@@ -208,7 +209,12 @@
     <section class="step card" data-step="4">
       <div class="stepnum">4 / 4</div>
       <h2>기간은 얼마나 될까요?</h2>
-      <p class="sub">치료를 미룰수록 의료비는 더 늘어나요.</p>
+      <p class="sub">발병이 늦을수록 그때의 의료비는 더 커져요.</p>
+
+      <div class="field">
+        <label for="onset">지금부터 발병까지 <span class="hint">모르면 0으로 두세요</span></label>
+        <div class="ibox"><input type="number" id="onset" inputmode="numeric" placeholder="0" value="0" min="0" step="any"><span class="u">년</span></div>
+      </div>
 
       <div class="field">
         <label for="months">치료·회복 기간 <span class="hint">일을 못 하고 지내는 기간</span></label>
@@ -216,7 +222,7 @@
       </div>
 
       <div class="field">
-        <label for="rate">물가·의료비 상승률 <span class="hint">모르면 3%로 두세요</span></label>
+        <label for="rate">의료비 상승률 <span class="hint">모르면 3%로 두세요</span></label>
         <div class="ibox ibox"><input type="number" id="rate" inputmode="decimal" value="3" min="0" max="20" step="any"><span class="u">%</span></div>
       </div>
 
@@ -228,6 +234,7 @@
   </form>
 
   <div id="result" style="display:none">
+    <p class="src" id="resultSrc" style="display:block"></p>
     <div id="verdict" class="verdict short">
       <div class="label" id="verdictLabel">부족 금액</div>
       <div class="amount"><span id="verdictAmount">0</span><span>만원</span></div>
@@ -250,7 +257,7 @@
       <h3>가진 것과 비교</h3>
       <ul class="list">
         <li><span class="name"><b>필요한 금액</b></span><span class="val" id="cNeed">0만원</span></li>
-        <li><span class="name"><b>현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
+        <li><span class="name"><b id="cNowLabel">현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
       </ul>
       <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
       <div class="gauge">
@@ -289,18 +296,18 @@
 (function(){
   // 건강보험심사평가원 「질병 소분류(3단 상병) 통계」 2025년 심사분, 입원 1인당 요양급여비용(급여분만)
   var DISEASES = [
-    {name:'위암',            code:'C16', won:11273781, cls:'일반암' },
-    {name:'폐암',            code:'C34', won:13419976, cls:'일반암' },
-    {name:'대장암(결장)',    code:'C18', won:14764857, cls:'일반암' },
-    {name:'대장암(직장)',    code:'C20', won:11917378, cls:'일반암' },
-    {name:'유방암',          code:'C50', won:11519086, cls:'일반암' },
-    {name:'갑상선암',        code:'C73', won:4911642, cls:'유사암' },
-    {name:'뇌경색',          code:'I63', won:16646879, cls:'뇌혈관 질환' },
-    {name:'뇌내출혈',        code:'I61', won:30718232, cls:'뇌혈관 질환' },
-    {name:'거미막하출혈',    code:'I60', won:34911031, cls:'뇌혈관 질환' },
-    {name:'기타 두개내출혈', code:'I62', won:17397583, cls:'뇌혈관 질환' },
-    {name:'협심증',          code:'I20', won:5761696, cls:'심장 질환' },
-    {name:'급성심근경색',    code:'I21', won:17776962, cls:'심장 질환' }
+    {name:'위암',            code:'C16', won:4143517,  paid:412640,  cls:'일반암' },
+    {name:'폐암',            code:'C34', won:9413880,  paid:794878,  cls:'일반암' },
+    {name:'대장암(결장)',    code:'C18', won:5935098,  paid:585405,  cls:'일반암' },
+    {name:'대장암(직장)',    code:'C20', won:4964598,  paid:471386,  cls:'일반암' },
+    {name:'유방암',          code:'C50', won:5847850,  paid:660181,  cls:'일반암' },
+    {name:'갑상선암',        code:'C73', won:910779,   paid:162220,  cls:'유사암' },
+    {name:'뇌경색',          code:'I63', won:3640496,  paid:786291,  cls:'뇌혈관 질환' },
+    {name:'뇌내출혈',        code:'I61', won:12853493, paid:2298076, cls:'뇌혈관 질환' },
+    {name:'거미막하출혈',    code:'I60', won:9573382,  paid:1306073, cls:'뇌혈관 질환' },
+    {name:'기타 두개내출혈', code:'I62', won:7744987,  paid:1233728, cls:'뇌혈관 질환' },
+    {name:'협심증',          code:'I20', won:936664,   paid:176860,  cls:'심장 질환' },
+    {name:'급성심근경색',    code:'I21', won:4227969,  paid:393838,  cls:'심장 질환' }
   ];
 
   var GROUP = {
@@ -338,7 +345,7 @@
       document.getElementById('diseaseSrc').style.display = 'block';
       document.getElementById('diseaseSrc').textContent = '이 질병은 평균 치료비 자료를 아직 넣지 못했어요. 아시는 금액을 직접 넣어 주세요.';
     } else {
-      document.getElementById('treat').value = Math.round(d.won / 10000);
+      document.getElementById('treat').value = Math.round(d.paid / 1000) / 10;
     }
     var g = GROUP[groupOf(d.code)];
     var small = (d.cls === '유사암');
@@ -358,10 +365,14 @@
     }
     note.style.display = 'block';
     src.style.display = 'block';
-    if (d.won !== null && d.won !== undefined) src.textContent = '건강보험 급여분 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
-      '\n비급여·전액본인부담·약값은 빠져 있어 실제 부담보다 적어요. 출처: 건강보험심사평가원.';
+    if (d.paid !== null && d.paid !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code +
+      ' · 1인당 급여진료비 ' + d.won.toLocaleString('ko-KR') + '원 중 환자 본인부담 ' + d.paid.toLocaleString('ko-KR') + '원.' +
+      '\n건강보험 급여분만이라 비급여·전액본인부담·약값·간병비는 빠져 있어요. 실손의료보험이 있으면 본인부담은 더 줄어요. 출처: 건강보험심사평가원.';
   });
 
+  document.getElementById('treat').addEventListener('input', function(){
+    document.getElementById('treatMsg').className = 'msg';
+  });
   var trackBar = document.getElementById('trackBar');
   var incExtra = document.getElementById('incExtra');
   var extraBox = document.getElementById('extraBox');
@@ -387,7 +398,7 @@
 
   var form = document.getElementById('form');
   var num = function(id){ var n = parseFloat(document.getElementById(id).value); return isNaN(n) ? 0 : n; };
-  var won = function(n){ return Math.round(n).toLocaleString('ko-KR') + '만원'; };
+  var won = function(n){ return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만원'; };
   var set = function(id, t){ document.getElementById(id).textContent = t; };
 
   form.addEventListener('submit', function(e){
@@ -395,17 +406,19 @@
 
     var treat   = num('treat'),  now    = num('now');
     var income  = num('income'), monthly = num('monthly'), care = num('care');
-    var months  = num('months'), rate    = num('rate') / 100;
+    var months  = num('months'), rate    = num('rate') / 100, onset = num('onset');
     var extra   = incExtra.checked ? num('extra') : 0;
 
-    if (treat + now + income + monthly + months === 0){
+    if (treat + extra <= 0){
       show(1);
+      document.getElementById('treatMsg').className = 'msg err';
+      document.getElementById('treatMsg').textContent = '예상 본인부담 치료비를 넣어 주세요. 모르시면 질병을 골라 주세요.';
       setTimeout(function(){ document.getElementById('treat').focus(); }, 350);
       return;
     }
 
     var years = months / 12;
-    var growth = Math.pow(1 + rate, years);
+    var growth = Math.pow(1 + rate, onset);
 
     var treatFuture  = treat * growth;
     var monthlyTotal = monthly * months;
@@ -423,6 +436,10 @@
     set('rNeed', won(need));
     set('cNeed', won(need));
     set('cNow', won(now));
+    var dd = DISEASES[Number(sel.value)];
+    set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정')
+                        : ('직접 입력 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정'));
+    set('cNowLabel', dd && dd.cls === '유사암' ? '현재 유사암 진단금' : '현재 진단금');
     set('cGap', won(Math.abs(gap)));
 
     set('tYears', months > 0 ? '(' + (Math.round(years * 10) / 10) + '년 뒤 기준)' : '');
