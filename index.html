@@ -468,7 +468,9 @@
       <div class="card">
         <h3>이 조건으로 맞춤 설계 받아보기</h3>
         <p class="sub" style="margin-top:-6px">실제 상품 기준 정확한 예시표와 환급률을 보내드려요.</p>
+        <button type="button" class="btn line" id="copyPensionBtn" style="flex:none;width:100%;margin-bottom:9px">계산 결과 복사하기</button>
         <a class="btn" href="https://naver.me/xpjGDHMm" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+        <p class="note" id="copyPensionMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
         <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 보낸 내용은 상담 목적으로만 사용하고, 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
       </div>
     </div>
@@ -842,6 +844,39 @@
     document.getElementById('result').style.display = 'none';
     show(1);
   });
+
+  function copyText(txt, btn, msg, label){
+    function done(){
+      if (msg) msg.style.display = 'block';
+      btn.textContent = '복사됐어요';
+      setTimeout(function(){ btn.textContent = label; }, 2000);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else { fallback(); }
+  }
+
+  var copyPBtn = document.getElementById('copyPensionBtn');
+  if (copyPBtn){
+    copyPBtn.addEventListener('click', function(){
+      var prefix = document.getElementById('pAmountPrefix').textContent;
+      var amt = document.getElementById('pMonthlyAmt').textContent;
+      var age = document.getElementById('pAge').value;
+      var start = document.getElementById('pStart').value;
+      var total = document.getElementById('pTotalRecv').textContent;
+      var rate = document.getElementById('pRateVal').textContent;
+      var txt = '노후 연금 계산 결과 - 현재 ' + age + '세, 연금 시작 ' + start + '세 / '
+              + prefix + amt + '만원 / 총 받는 연금 ' + total + ' / 적용 이율 ' + rate;
+      copyText(txt, copyPBtn, document.getElementById('copyPensionMsg'), '계산 결과 복사하기');
+    });
+  }
 
   var copyBtn = document.getElementById('copyResultBtn');
   var copyMsg = document.getElementById('copyResultMsg');
