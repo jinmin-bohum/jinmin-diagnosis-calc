@@ -59,6 +59,7 @@
   textarea:focus{background:#fff;box-shadow:0 0 0 4px rgba(91,75,255,.11)}
 
   .src{display:none;font-size:11px;color:var(--sub);line-height:1.65;margin:10px 0 0;padding:11px 13px;background:#f7f8fc;border-radius:12px}
+  .clsnote{font-size:12px;color:var(--sub);line-height:1.6;margin:8px 0 0;padding:10px 12px;background:#f7f8fc;border-radius:10px;display:none}
   .check{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:13.5px;font-weight:700;cursor:pointer;letter-spacing:-.02em}
   .check input{width:20px;height:20px;flex:none;accent-color:var(--v1);margin:0}
 
@@ -163,6 +164,7 @@
 
       <div class="field">
         <label for="now" id="nowLabel">진단금 합계</label>
+        <p class="clsnote" id="nowNote"></p>
         <div class="ibox">
           <input type="number" id="now" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
@@ -287,18 +289,18 @@
 (function(){
   // 건강보험심사평가원 「질병 소분류(3단 상병) 통계」 2025년 심사분, 입원 1인당 요양급여비용(급여분만)
   var DISEASES = [
-    {name:'위암',            code:'C16', won:11273781},
-    {name:'폐암',            code:'C34', won:13419976},
-    {name:'대장암(결장)',    code:'C18', won:14764857},
-    {name:'대장암(직장)',    code:'C20', won:11917378},
-    {name:'유방암',          code:'C50', won:11519086},
-    {name:'갑상선암',        code:'C73', won:4911642},
-    {name:'뇌경색',          code:'I63', won:16646879},
-    {name:'뇌내출혈',        code:'I61', won:30718232},
-    {name:'거미막하출혈',    code:'I60', won:34911031},
-    {name:'기타 두개내출혈', code:'I62', won:17397583},
-    {name:'협심증',          code:'I20', won:5761696},
-    {name:'급성심근경색',    code:'I21', won:17776962}
+    {name:'위암',            code:'C16', won:11273781, cls:'일반암' },
+    {name:'폐암',            code:'C34', won:13419976, cls:'일반암' },
+    {name:'대장암(결장)',    code:'C18', won:14764857, cls:'일반암' },
+    {name:'대장암(직장)',    code:'C20', won:11917378, cls:'일반암' },
+    {name:'유방암',          code:'C50', won:11519086, cls:'일반암' },
+    {name:'갑상선암',        code:'C73', won:4911642, cls:'소액암(상품에 따라)' },
+    {name:'뇌경색',          code:'I63', won:16646879, cls:'뇌혈관 질환' },
+    {name:'뇌내출혈',        code:'I61', won:30718232, cls:'뇌혈관 질환' },
+    {name:'거미막하출혈',    code:'I60', won:34911031, cls:'뇌혈관 질환' },
+    {name:'기타 두개내출혈', code:'I62', won:17397583, cls:'뇌혈관 질환' },
+    {name:'협심증',          code:'I20', won:5761696, cls:'심장 질환' },
+    {name:'급성심근경색',    code:'I21', won:17776962, cls:'심장 질환' }
   ];
 
   var GROUP = {
@@ -328,6 +330,7 @@
       document.getElementById('nowLabel').innerHTML = '진단금 합계';
       document.getElementById('nowSub').textContent = '가입한 보험의 진단금을 다 더해 주세요.';
       document.getElementById('nowTitle').innerHTML = '지금 가진 진단금은<br>얼마예요?';
+      document.getElementById('nowNote').style.display = 'none';
       return;
     }
     document.getElementById('treat').value = Math.round(d.won / 10000);
@@ -335,6 +338,18 @@
     document.getElementById('nowLabel').innerHTML = g.label + ' <span class="hint">' + g.range + ' 보장 금액을 다 더해 주세요</span>';
     document.getElementById('nowSub').textContent = '고르신 ' + d.name + '에 해당하는 진단금만 넣어 주세요. 암·뇌·심장을 합치지 않습니다.';
     document.getElementById('nowTitle').innerHTML = g.label + '은<br>얼마예요?';
+    var note = document.getElementById('nowNote');
+    if (d.code === 'C73'){
+      note.textContent = '갑상선암은 소액암으로 분류하는 상품이 많습니다.';
+      note.textContent = '갑상선암은 소액암으로 분류하는 상품이 많습니다.';
+    } else if (d.code.charAt(0) === 'C'){
+      note.textContent = d.name + '은 일반암으로 분류됩니다. 상품에 따라 지급 기준이 다를 수 있습니다.';
+    } else if (g === GROUP.brain){
+      note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
+    } else {
+      note.textContent = d.name + '은 심장 질환으로 분류됩니다.';
+    }
+    note.style.display = 'block';
     src.style.display = 'block';
     src.textContent = '건강보험 급여분 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
       '\n비급여·전액본인부담·약값은 빠져 있어 실제 부담보다 적어요. 출처: 건강보험심사평가원.';
