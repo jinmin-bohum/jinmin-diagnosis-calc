@@ -334,7 +334,7 @@
     var g = GROUP[groupOf(d.code)];
     document.getElementById('nowLabel').innerHTML = g.label + ' <span class="hint">' + g.range + ' 보장 금액을 다 더해 주세요</span>';
     document.getElementById('nowSub').textContent = '고르신 ' + d.name + '에 해당하는 진단금만 넣어 주세요. 암·뇌·심장을 합치지 않습니다.';
-    document.getElementById('nowTitle').innerHTML = d.name + ' 진단금은<br>얼마예요?';
+    document.getElementById('nowTitle').innerHTML = g.label + '은<br>얼마예요?';
     src.style.display = 'block';
     src.textContent = '건강보험 급여분 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
       '\n비급여·전액본인부담·약값은 빠져 있어 실제 부담보다 적어요. 출처: 건강보험심사평가원.';
