@@ -146,7 +146,7 @@
       </div>
 
       <div class="field">
-        <label for="treat">예상 치료비 <span class="hint">2025년 1인당 급여진료비(전체)가 들어와요. 바꿔도 돼요</span></label>
+        <label for="treat">예상 치료비 <span class="hint">2025년 1인당 입원 급여진료비가 들어와요. 바꿔도 돼요</span></label>
         <p class="msg err" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
@@ -300,18 +300,18 @@
 (function(){
   // 건강보험심사평가원 「질병 소분류(3단 상병) 통계」 2025년 심사분, 입원 1인당 요양급여비용(급여분만)
   var DISEASES = [
-    {name:'위암',            code:'C16', won:4143517,  paid:412640,  cls:'일반암' },
-    {name:'폐암',            code:'C34', won:9413880,  paid:794878,  cls:'일반암' },
-    {name:'대장암(결장)',    code:'C18', won:5935098,  paid:585405,  cls:'일반암' },
-    {name:'대장암(직장)',    code:'C20', won:4964598,  paid:471386,  cls:'일반암' },
-    {name:'유방암',          code:'C50', won:5847850,  paid:660181,  cls:'일반암' },
-    {name:'갑상선암',        code:'C73', won:910779,   paid:162220,  cls:'유사암' },
-    {name:'뇌경색',          code:'I63', won:3640496,  paid:786291,  cls:'뇌혈관 질환' },
-    {name:'뇌내출혈',        code:'I61', won:12853493, paid:2298076, cls:'뇌혈관 질환' },
-    {name:'거미막하출혈',    code:'I60', won:9573382,  paid:1306073, cls:'뇌혈관 질환' },
-    {name:'기타 두개내출혈', code:'I62', won:7744987,  paid:1233728, cls:'뇌혈관 질환' },
-    {name:'협심증',          code:'I20', won:936664,   paid:176860,  cls:'심장 질환' },
-    {name:'급성심근경색',    code:'I21', won:4227969,  paid:393838,  cls:'심장 질환' }
+    {name:'위암',            code:'C16', hosp:11273781, won:4143517,  paid:412640,  cls:'일반암' },
+    {name:'폐암',            code:'C34', hosp:13419976, won:9413880,  paid:794878,  cls:'일반암' },
+    {name:'대장암(결장)',    code:'C18', hosp:14764857, won:5935098,  paid:585405,  cls:'일반암' },
+    {name:'대장암(직장)',    code:'C20', hosp:11917378, won:4964598,  paid:471386,  cls:'일반암' },
+    {name:'유방암',          code:'C50', hosp:11519086, won:5847850,  paid:660181,  cls:'일반암' },
+    {name:'갑상선암',        code:'C73', hosp:4911642,  won:910779,   paid:162220,  cls:'유사암' },
+    {name:'뇌경색',          code:'I63', hosp:16646879, won:3640496,  paid:786291,  cls:'뇌혈관 질환' },
+    {name:'뇌내출혈',        code:'I61', hosp:30718232, won:12853493, paid:2298076, cls:'뇌혈관 질환' },
+    {name:'거미막하출혈',    code:'I60', hosp:34911031, won:9573382,  paid:1306073, cls:'뇌혈관 질환' },
+    {name:'기타 두개내출혈', code:'I62', hosp:17397583, won:7744987,  paid:1233728, cls:'뇌혈관 질환' },
+    {name:'협심증',          code:'I20', hosp:5761696,  won:936664,   paid:176860,  cls:'심장 질환' },
+    {name:'급성심근경색',    code:'I21', hosp:17776962, won:4227969,  paid:393838,  cls:'심장 질환' }
   ];
 
   var GROUP = {
@@ -349,7 +349,7 @@
       document.getElementById('diseaseSrc').style.display = 'block';
       document.getElementById('diseaseSrc').textContent = '이 질병은 평균 치료비 자료를 아직 넣지 못했어요. 아시는 금액을 직접 넣어 주세요.';
     } else {
-      document.getElementById('treat').value = Math.round(d.won / 1000) / 10;
+      document.getElementById('treat').value = Math.round(d.hosp / 1000) / 10;
     }
     var g = GROUP[groupOf(d.code)];
     var small = (d.cls === '유사암');
@@ -369,8 +369,8 @@
     }
     note.style.display = 'block';
     src.style.display = 'block';
-    if (d.won !== null && d.won !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 연간 급여진료비 ' + d.won.toLocaleString('ko-KR') + '원' +
-      ' (환자 본인부담 평균 ' + d.paid.toLocaleString('ko-KR') + '원, 산정특례 시 약 5%).' +
+    if (d.hosp !== null && d.hosp !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 입원 급여진료비 ' + d.hosp.toLocaleString('ko-KR') + '원' +
+      ' (1년 전체 평균은 ' + d.won.toLocaleString('ko-KR') + '원, 환자 본인부담 평균 ' + d.paid.toLocaleString('ko-KR') + '원).' +
       '\n건강보험 급여분만이라 비급여·전액본인부담·약값·간병비는 빠져 있어요. 출처: 건강보험심사평가원.';
   });
 
