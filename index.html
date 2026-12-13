@@ -213,21 +213,11 @@
     <section class="step card" data-step="4">
       <div class="stepnum">4 / 4</div>
       <h2>기간은 얼마나 될까요?</h2>
-      <p class="sub">발병이 늦을수록 그때의 의료비는 더 커져요.</p>
-
-      <div class="field">
-        <label for="onset">지금부터 발병까지 <span class="hint">모르면 0으로 두세요</span></label>
-        <div class="ibox"><input type="number" id="onset" inputmode="numeric" placeholder="0" value="0" min="0" step="any"><span class="u">년</span></div>
-      </div>
+      <p class="sub">아파서 일을 못 하고 지내는 기간을 넣어 주세요.</p>
 
       <div class="field">
         <label for="months">치료·회복 기간 <span class="hint">일을 못 하고 지내는 기간</span></label>
         <div class="ibox"><input type="number" id="months" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">개월</span></div>
-      </div>
-
-      <div class="field">
-        <label for="rate">의료비 상승률 <span class="hint">모르면 3%로 두세요</span></label>
-        <div class="ibox ibox"><input type="number" id="rate" inputmode="decimal" value="3" min="0" max="20" step="any"><span class="u">%</span></div>
       </div>
 
       <div class="nav">
@@ -477,12 +467,11 @@
     var sums = sumCovers();
     var treat   = num('treat'),  now    = sums.total;
     var income  = num('income'), monthly = num('monthly'), care = num('care');
-    var months  = num('months'), rate    = num('rate') / 100, onset = num('onset');
+    var months  = num('months');
     var extra   = incExtra.checked ? num('extra') : 0;
     var spec    = specEl.checked;
 
-    var growth = Math.pow(1 + rate, onset);
-    var treatFull = treat * growth;
+    var treatFull = treat;
     var treatFuture = spec ? treatFull * 0.05 : treatFull;
 
     var monthlyTotal = monthly * months;
@@ -503,7 +492,7 @@
     set('cGap', won(Math.abs(gap)));
 
     var tn = [];
-    if (onset > 0) tn.push(onset + '년 뒤 기준');
+
     if (spec) tn.push('산정특례 5% 적용 · 전체 ' + won(treatFull));
     set('tYears', tn.length ? '(' + tn.join(' · ') + ')' : '');
     set('rMonths', months > 0 ? '(' + months + '개월)' : '');
@@ -531,8 +520,8 @@
     }
 
     var dd = DISEASES[Number(sel.value)];
-    set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정')
-                        : ('직접 입력 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정'));
+    set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 회복 ' + months + '개월 가정')
+                        : ('직접 입력 · 회복 ' + months + '개월 가정'));
     set('cNowLabel', sums.rows.length ? '받을 수 있는 진단금' : '현재 진단금');
     var list = document.getElementById('cmpList');
     list.querySelectorAll('li.dyn').forEach(function(n){ n.remove(); });
