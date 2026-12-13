@@ -106,12 +106,24 @@
   .msg{font-size:13px;font-weight:600;margin-top:12px;padding:11px 14px;border-radius:12px;display:none}
   .msg.ok{display:block;background:var(--cool-soft);color:var(--cool)}
   .msg.err{display:block;background:var(--hot-soft);color:var(--hot)}
+  .mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:18px 0 0}
+  .mode-tab{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:13px 10px;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--sub);cursor:pointer;letter-spacing:-.02em;transition:.15s;text-align:center}
+  .mode-tab.on{border-color:var(--v1);background:linear-gradient(120deg,rgba(91,75,255,.08),rgba(139,92,246,.08));color:var(--v1);box-shadow:0 4px 14px rgba(91,75,255,.12)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
+  .chip{border:1.5px solid var(--line);background:#f7f8fc;border-radius:999px;padding:7px 13px;font-family:inherit;font-size:12.5px;font-weight:700;color:var(--sub);cursor:pointer;transition:.12s}
+  .chip.on{border-color:var(--v1);background:var(--v1);color:#fff}
   footer{text-align:center;color:#a9adbd;font-size:11px;padding:24px 10px 0;line-height:1.8}
 </style>
 </head>
 <body>
 <div class="wrap">
 
+  <div class="mode-tabs" role="tablist">
+    <button type="button" class="mode-tab on" id="tabDiag" role="tab" aria-selected="true">🛡️ 3대 질병 점검</button>
+    <button type="button" class="mode-tab" id="tabPension" role="tab" aria-selected="false">💰 노후 연금 계산기</button>
+  </div>
+
+  <div id="diagApp">
   <div class="hero">
     <span class="pill">3대 질병 점검</span>
     <h1>내 진단비,<br><em>충분할까?</em></h1>
@@ -300,12 +312,138 @@
       </form>
     </div>
   </div>
+  </div><!-- /diagApp -->
+
+  <div id="pensionApp" style="display:none">
+    <div class="hero">
+      <span class="pill">노후 연금 예시</span>
+      <h1>원하는 노후 연금,<br><em>매달 얼마씩 모을까?</em></h1>
+      <p class="lead">나이와 목표 월 연금액만 넣으면<br>지금부터 매달 준비할 금액을 계산해 드려요.</p>
+    </div>
+
+    <div class="card" id="pFormCard">
+      <div class="field">
+        <label for="pAge">지금 몇 살이에요?</label>
+        <div class="ibox">
+          <input type="number" id="pAge" inputmode="numeric" placeholder="35" min="15" max="80">
+          <span class="u">세</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pStart">몇 살부터 연금을 받고 싶어요?</label>
+        <div class="ibox">
+          <input type="number" id="pStart" inputmode="numeric" placeholder="65" min="45" max="90">
+          <span class="u">세</span>
+        </div>
+        <div class="chips" id="pStartChips">
+          <button type="button" class="chip" data-val="55">55세</button>
+          <button type="button" class="chip" data-val="60">60세</button>
+          <button type="button" class="chip on" data-val="65">65세</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>몇 년 동안 받을까요?</label>
+        <div class="chips" id="pYearChips">
+          <button type="button" class="chip" data-val="10">10년</button>
+          <button type="button" class="chip on" data-val="20">20년</button>
+          <button type="button" class="chip" data-val="30">30년</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="pTarget">노후에 한 달에 얼마씩 받고 싶어요?</label>
+        <div class="ibox">
+          <input type="number" id="pTarget" inputmode="numeric" placeholder="200" min="10" step="any">
+          <span class="u">만원</span>
+        </div>
+        <div class="chips" id="pTargetChips">
+          <button type="button" class="chip" data-val="100">100만원</button>
+          <button type="button" class="chip on" data-val="200">200만원</button>
+          <button type="button" class="chip" data-val="300">300만원</button>
+        </div>
+      </div>
+
+      <p class="msg" id="pMsg"></p>
+      <div class="nav"><button type="button" class="btn" id="pCalcBtn">매달 얼마 모아야 할지 보기</button></div>
+    </div>
+
+    <div id="pResult" style="display:none">
+      <div class="nav" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="btn line" id="pEditBtn" style="flex:1">값 고치기</button>
+      </div>
+
+      <div class="verdict enough">
+        <div class="label" id="pVerdictLabel">목표 연금을 위한 월 납입 예시</div>
+        <div class="amount"><span style="font-size:19px;font-weight:800">매달 </span><b id="pMonthlyAmt">0</b><span>만원</span></div>
+        <div class="desc" id="pVerdictDesc"></div>
+      </div>
+
+      <div class="card">
+        <h3>한눈에 보기</h3>
+        <ul class="list">
+          <li><span class="name"><b>모으는 기간</b></span><span class="val" id="pAccPeriod">0년</span></li>
+          <li><span class="name"><b>총 넣는 원금</b></span><span class="val" id="pTotalPaid">0만원</span></li>
+          <li><span class="name"><b>연금 시작 시 필요 목돈</b></span><span class="val" id="pTargetFV">0만원</span></li>
+          <li><span class="name"><b>총 받는 연금 합계</b></span><span class="val" id="pTotalRecv">0만원</span></li>
+          <li><span class="name"><b>적용 이율</b> <span class="hint" id="pRateHint" style="display:inline"></span></span><span class="val" id="pRateVal">연 5.31%</span></li>
+        </ul>
+        <p class="note" id="pRateNote"></p>
+      </div>
+
+      <div class="card">
+        <h3>이 조건으로 맞춤 설계 받아보기</h3>
+        <p class="sub" style="margin-top:-6px">실제 상품 기준 정확한 예시표와 환급률을 보내드려요.</p>
+        <form id="pCounselForm" autocomplete="on">
+          <div class="field">
+            <label for="pName">이름</label>
+            <div class="ibox"><input type="text" id="pName" name="이름" placeholder="홍길동" maxlength="20" style="text-align:left;font-size:16px;font-weight:600;padding:14px 0"></div>
+          </div>
+          <div class="field">
+            <label for="pPhone">연락처</label>
+            <div class="ibox"><input type="tel" id="pPhone" name="연락처" placeholder="010-0000-0000" maxlength="20" style="text-align:left;font-size:16px;font-weight:600;padding:14px 0"></div>
+          </div>
+          <div class="field">
+            <label for="pMemo">궁금한 점 <span class="hint">생략 가능</span></label>
+            <textarea id="pMemo" name="궁금한점" maxlength="300" placeholder="예: 달러연금 일시납도 궁금해요"></textarea>
+          </div>
+          <div class="nav" style="margin-top:10px"><button type="submit" class="btn" id="pCounselBtn">상담 신청 보내기</button></div>
+          <p class="msg" id="pCounselMsg"></p>
+          <p class="note">보낸 내용은 상담 목적으로만 사용해요.</p>
+        </form>
+      </div>
+    </div>
+  </div><!-- /pensionApp -->
 
   <footer>계산 결과는 참고용이며 보험금 지급을 보장하지 않아요.</footer>
 </div>
 
 <script>
 (function(){
+  // AIA생명 공시실 기준 (매월 1일·16일 자동 갱신)
+  var AIA_RATE = { monthly: 5.31, lump10: 6.27, lump20: 6.05, month: '2026.12', date: '2026.12.01~12.15' };
+
+  var tabDiag = document.getElementById('tabDiag');
+  var tabPension = document.getElementById('tabPension');
+  var diagApp = document.getElementById('diagApp');
+  var pensionApp = document.getElementById('pensionApp');
+  function switchMode(mode){
+    var isP = (mode === 'pension');
+    diagApp.style.display = isP ? 'none' : 'block';
+    pensionApp.style.display = isP ? 'block' : 'none';
+    tabDiag.classList.toggle('on', !isP);
+    tabPension.classList.toggle('on', isP);
+    tabDiag.setAttribute('aria-selected', !isP);
+    tabPension.setAttribute('aria-selected', isP);
+    document.title = isP ? '원하는 노후 연금, 매달 얼마씩 모을까?' : '내 진단비, 충분할까? · 3대 질병 점검';
+    if (isP && location.hash !== '#pension') history.replaceState(null, '', '#pension');
+    if (!isP && location.hash === '#pension') history.replaceState(null, '', location.pathname + location.search);
+  }
+  tabDiag.addEventListener('click', function(){ switchMode('diag'); });
+  tabPension.addEventListener('click', function(){ switchMode('pension'); });
+  if (location.hash === '#pension') switchMode('pension');
+
   // 건강보험심사평가원 「질병 소분류(3단 상병) 통계」 2025년 심사분, 입원 1인당 요양급여비용(급여분만)
   var DISEASES = [
     {name:'위암',            code:'C16', hosp:11273781, won:4143517,  cls:'일반암' },
@@ -678,6 +816,138 @@
     }).then(function(){
       cb.disabled = false;
       cb.textContent = '상담 신청 보내기';
+    });
+  });
+
+  // --- 노후 연금 계산기 ---
+  var pAgeEl = document.getElementById('pAge');
+  var pStartEl = document.getElementById('pStart');
+  var pTargetEl = document.getElementById('pTarget');
+  var pPayYears = 20;
+
+  function bindChips(wrapId, inputEl, onPick){
+    var btns = document.querySelectorAll('#' + wrapId + ' .chip');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        if (inputEl) inputEl.value = b.dataset.val;
+        if (onPick) onPick(Number(b.dataset.val));
+      });
+    });
+    if (inputEl){
+      inputEl.addEventListener('input', function(){
+        var v = inputEl.value;
+        btns.forEach(function(x){ x.classList.toggle('on', x.dataset.val === v); });
+      });
+    }
+  }
+  bindChips('pStartChips', pStartEl);
+  bindChips('pTargetChips', pTargetEl);
+  bindChips('pYearChips', null, function(v){ pPayYears = v; });
+
+  pStartEl.value = '65';
+  pTargetEl.value = '200';
+
+  document.getElementById('pCalcBtn').addEventListener('click', function(){
+    var age = parseInt(pAgeEl.value, 10);
+    var startAge = parseInt(pStartEl.value, 10);
+    var target = parseFloat(pTargetEl.value);
+    var pm = document.getElementById('pMsg');
+    pm.className = 'msg';
+    pm.textContent = '';
+
+    if (isNaN(age) || age < 15 || age > 80){
+      pm.className = 'msg err'; pm.textContent = '현재 나이를 15~80세 사이로 넣어 주세요.'; pAgeEl.focus(); return;
+    }
+    if (isNaN(startAge) || startAge <= age || startAge > 95){
+      pm.className = 'msg err'; pm.textContent = '연금 시작 나이는 현재 나이보다 크게 넣어 주세요.'; pStartEl.focus(); return;
+    }
+    if (isNaN(target) || target <= 0){
+      pm.className = 'msg err'; pm.textContent = '매달 받고 싶은 연금액을 넣어 주세요.'; pTargetEl.focus(); return;
+    }
+
+    var accYears = startAge - age;
+    var N = accYears * 12;
+    var M = pPayYears * 12;
+    var r = AIA_RATE.monthly / 100;
+    var i = Math.pow(1 + r, 1 / 12) - 1;
+
+    var fv = target * ((1 - Math.pow(1 + i, -M)) / i);
+    var monthlySave = fv * (i / (Math.pow(1 + i, N) - 1));
+    var totalPaid = monthlySave * N;
+    var totalRecv = target * M;
+
+    var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+    document.getElementById('pMonthlyAmt').textContent = fmt(monthlySave);
+    document.getElementById('pVerdictDesc').textContent =
+      accYears + '년 동안 모으면 ' + startAge + '세부터 ' + pPayYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
+    document.getElementById('pAccPeriod').textContent = accYears + '년 (' + N + '개월)';
+    document.getElementById('pTotalPaid').textContent = fmt(totalPaid) + '만원';
+    document.getElementById('pTargetFV').textContent = fmt(fv) + '만원';
+    document.getElementById('pTotalRecv').textContent = fmt(totalRecv) + '만원';
+    document.getElementById('pRateVal').textContent = '연 ' + AIA_RATE.monthly + '%';
+    document.getElementById('pRateHint').textContent = '(' + AIA_RATE.month + ' 기준)';
+    document.getElementById('pRateNote').textContent =
+      '※ ' + AIA_RATE.month + ' AIA생명 공시실 월납 달러연금((무)AIA 글로벌 매월준비하는/글로벌 파워 미국달러 연금보험) 공시이율 연 ' +
+      AIA_RATE.monthly + '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
+      AIA_RATE.lump10 + '%, 20년형 연 ' + AIA_RATE.lump20 + '% · ' + AIA_RATE.date + ' 기준)';
+
+    document.getElementById('pFormCard').style.display = 'none';
+    document.getElementById('pResult').style.display = 'block';
+    document.querySelector('#pensionApp .hero').style.display = 'none';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('pEditBtn').addEventListener('click', function(){
+    document.getElementById('pResult').style.display = 'none';
+    document.getElementById('pFormCard').style.display = 'block';
+    document.querySelector('#pensionApp .hero').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  var pcf = document.getElementById('pCounselForm');
+  var pcb = document.getElementById('pCounselBtn');
+  var pcm = document.getElementById('pCounselMsg');
+  pcf.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('pName').value.trim();
+    var phone = document.getElementById('pPhone').value.trim();
+    pcm.className = 'msg err';
+    if (!name){ pcm.textContent = '이름을 넣어 주세요.'; return; }
+    if (phone.replace(/[^0-9]/g,'').length < 9){ pcm.textContent = '연락처를 정확히 넣어 주세요.'; return; }
+
+    var payload = {
+      '이름': name,
+      '연락처': phone,
+      '궁금한점': document.getElementById('pMemo').value.trim(),
+      '현재나이': pAgeEl.value + '세',
+      '연금시작나이': pStartEl.value + '세',
+      '수령기간': pPayYears + '년',
+      '희망월연금': pTargetEl.value + '만원',
+      '월납입예시액': '매달 ' + document.getElementById('pMonthlyAmt').textContent + '만원',
+      '적용이율': '연 ' + AIA_RATE.monthly + '% (' + AIA_RATE.month + ' AIA 달러연금 공시이율)',
+      '_subject': '[노후 연금 계산기] 상담 신청 - ' + name,
+      '_template': 'table'
+    };
+
+    pcb.disabled = true;
+    pcb.textContent = '보내는 중...';
+    pcm.className = 'msg';
+    fetch('https://formsubmit.co/ajax/qorn6959@naver.com', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+      body: JSON.stringify(payload)
+    }).then(function(r){ return r.json(); }).then(function(){
+      pcm.className = 'msg ok';
+      pcm.textContent = '보냈어요. 곧 연락드릴게요.';
+      pcf.reset();
+    }).catch(function(){
+      pcm.className = 'msg err';
+      pcm.textContent = '전송에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    }).then(function(){
+      pcb.disabled = false;
+      pcb.textContent = '상담 신청 보내기';
     });
   });
 })();
