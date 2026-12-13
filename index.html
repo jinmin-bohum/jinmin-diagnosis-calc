@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>내 진단금, 충분할까? · 3대 질병 점검</title>
-<meta name="description" content="3대 질병에 걸리면 필요한 돈과 지금 가진 진단금을 비교해 부족한 금액을 확인합니다.">
+<title>내 진단비, 충분할까? · 3대 질병 점검</title>
+<meta name="description" content="3대 질병에 걸리면 필요한 돈과 지금 가진 진단비를 비교해 부족한 금액을 확인합니다.">
 <style>
   :root{
     --v1:#5b4bff; --v2:#8b5cf6; --ink:#14161d; --sub:#7b8194;
@@ -114,8 +114,8 @@
 
   <div class="hero">
     <span class="pill">3대 질병 점검</span>
-    <h1>내 진단금,<br><em>충분할까?</em></h1>
-    <p class="lead">몇 가지만 넣으면 끝나요.<br>필요한 돈과 가진 진단금을 바로 비교해 드려요.</p>
+    <h1>내 진단비,<br><em>충분할까?</em></h1>
+    <p class="lead">몇 가지만 넣으면 끝나요.<br>필요한 돈과 가진 진단비를 바로 비교해 드려요.</p>
   </div>
 
   <div class="track"><b id="trackBar"></b></div>
@@ -129,8 +129,7 @@
 
       <div class="field">
         <label for="disease">질병</label>
-        <div class="sbox"><select id="disease"><option value="">직접 입력</option></select></div>
-        <p class="src" id="diseaseSrc"></p>
+        <div class="sbox"><select id="disease"><option value="">병을 골라 주세요</option></select></div>
       </div>
 
       <label class="check" for="incExtra">
@@ -146,14 +145,15 @@
         </div>
       </div>
 
-      <div class="field">
-        <label for="treat">예상 치료비 <span class="hint">고른 병의 평균 입원 치료비가 들어와요. 바꿔도 돼요</span></label>
+      <div class="field" style="margin-top:18px">
+        <label for="treat">예상 치료비 <span class="hint">고른 병의 평균 입원 치료비가 들어와요. 그대로 두셔도 돼요</span></label>
         <p class="note" id="outpatientNote" style="display:none;margin:0 0 8px"></p>
         <p class="msg" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
         </div>
+        <p class="src" id="diseaseSrc"></p>
       </div>
 
       <div class="nav"><button type="button" class="btn" data-next="2">다음</button></div>
@@ -162,7 +162,7 @@
     <!-- 2 -->
     <section class="step card" data-step="2">
       <div class="stepnum">2 / 4</div>
-      <h2 id="nowTitle">지금 가진 진단금은<br>얼마예요?</h2>
+      <h2 id="nowTitle">지금 가진 진단비는<br>얼마예요?</h2>
       <p class="sub" id="nowSub">가진 진단비 중 이 병에 나오는 것만 적어 주세요.</p>
 
       <p class="clsnote" id="nowNote"></p>
@@ -170,7 +170,7 @@
       <div id="coverFields"></div>
 
       <div class="field" id="nowGeneralWrap">
-        <label for="nowGeneral" id="nowLabel">진단금 합계</label>
+        <label for="nowGeneral" id="nowLabel">진단비 합계</label>
         <div class="ibox">
           <input type="number" id="nowGeneral" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
@@ -245,12 +245,15 @@
       <div class="desc" id="verdictDesc"></div>
     </div>
 
+    <div class="card" style="padding:16px 18px">
+      <label class="check" for="spec" style="margin:0">
+        <input type="checkbox" id="spec">
+        <span>중증질환 의료비 감면(산정특례)을 받고 있나요? <span class="hint" style="display:block">해당되면 체크하세요. 내가 내는 치료비가 5%로 줄어요</span></span>
+      </label>
+    </div>
+
     <div class="card">
       <h3>필요한 돈</h3>
-      <label class="check" for="spec" style="margin:0 0 10px">
-        <input type="checkbox" id="spec">
-        <span>중증질환 의료비 감면(산정특례)을 받는다면 <span class="hint" style="display:block">내가 내는 돈이 전체 진료비의 5%로 줄어요</span></span>
-      </label>
       <ul class="list">
         <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
         <li id="rExtraRow" style="display:none"><span class="name"><b>보험 적용 안 되는 비용·약값</b></span><span class="val" id="rExtra">0만원</span></li>
@@ -265,12 +268,12 @@
       <h3>가진 것과 비교</h3>
       <ul class="list" id="cmpList">
         <li><span class="name"><b>필요한 금액</b></span><span class="val" id="cNeed">0만원</span></li>
-        <li id="cNowRow"><span class="name"><b id="cNowLabel">현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
+        <li id="cNowRow"><span class="name"><b id="cNowLabel">현재 진단비</b></span><span class="val" id="cNow">0만원</span></li>
       </ul>
       <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
       <div class="gauge">
         <div class="donut" id="donut"><i id="donutText">0%</i></div>
-        <p id="gaugeP"><span id="gaugeHead">필요한 금액 중</span><br><b id="coverText">0%</b><span id="gaugeRest">를 지금 진단금으로 채울 수 있어요.</span><span id="gaugeTail"></span></p>
+        <p id="gaugeP"><span id="gaugeHead">필요한 금액 중</span><br><b id="coverText">0%</b><span id="gaugeRest">를 지금 진단비로 채울 수 있어요.</span><span id="gaugeTail"></span></p>
       </div>
       <p class="note">직접 넣은 가정값으로 만든 참고 자료예요. 실제 보장과 지급 조건은 가입한 상품 약관을 따라요.</p>
     </div>
@@ -311,10 +314,9 @@
     {name:'대장암(직장)',    code:'C20', hosp:11917378, won:4964598,  cls:'일반암' },
     {name:'유방암',          code:'C50', hosp:11519086, won:5847850,  cls:'일반암' },
     {name:'갑상선암',        code:'C73', hosp:4911642,  won:910779,   cls:'유사암' },
-    {name:'기타피부암',      code:'C44', hosp:4957455,  won:1901155,  cls:'유사암',
-      note:'대부분 통원 치료라, 위 금액은 입원 치료를 한 경우의 기준이에요.' },
+    {name:'기타피부암',      code:'C44', hosp:4957455,  won:1901155,  cls:'유사암' },
     {name:'제자리암(상피내암)', code:'D00~D09', hosp:5329633, won:2003052, cls:'유사암',
-      note:'D00~D09 9개 상병을 합쳐 계산한 값이에요. 대부분 통원 치료예요.' },
+      note:'D00~D09 9개 상병을 합친 값이에요.' },
     {name:'경계성종양',      code:'D37~D48', hosp:10472925, won:1952067, cls:'유사암',
       note:'D37~D48 12개 상병을 합친 값이라, 흔한 종양은 이보다 적고 골수형성이상증후군처럼 무거운 병은 더 커요.' },
     {name:'뇌경색',          code:'I63', hosp:16646879, won:3640496,  cls:'뇌혈관 질환' },
@@ -326,27 +328,27 @@
   ];
 
   var GROUP = {
-    cancer:{ label:'암 진단금', range:'일반암 기준', sub:'가입한 보험의 일반암 진단금을 더해 주세요.' },
-    brain: { label:'뇌혈관 질환 진단금', range:'뇌혈관 진단금만', sub:'가입한 보험의 뇌혈관 질환 진단금을 더해 주세요.' },
-    heart: { label:'허혈성 심장질환 진단금', range:'허혈성 심장질환 기준', sub:'가입한 보험의 허혈성 심장질환 진단금을 더해 주세요. 상품에 따라 급성심근경색 진단금으로 따로 가입하기도 해요.' }
+    cancer:{ label:'암 진단비', range:'일반암 기준', sub:'가입한 보험의 일반암 진단비를 더해 주세요.' },
+    brain: { label:'뇌혈관 질환 진단비', range:'뇌혈관 진단비만', sub:'가입한 보험의 뇌혈관 질환 진단비를 더해 주세요.' },
+    heart: { label:'허혈성 심장질환 진단비', range:'허혈성 심장질환 기준', sub:'가입한 보험의 허혈성 심장질환 진단비를 더해 주세요. 상품에 따라 급성심근경색 진단비로 따로 가입하기도 해요.' }
   };
   var HEART = ['I20','I21','I22','I23','I24','I25'];
-  // 진단금 특약은 범위가 좁은 것부터 넓은 것까지 따로 팔니다.
+  // 진단비 특약은 범위가 좁은 것부터 넓은 것까지 따로 팔니다.
   // 그 질병에 실제로 해당하는 특약만 계산에 넣습니다.
   var COVERS = {
     cancer: [
-      { label:'일반암 진단금', hint:'위암·폐암·대장암·유방암 등', test:function(d){ return d.cls === '일반암'; } },
-      { label:'유사암 진단금', hint:'갑상선암·기타피부암·제자리암·경계성종양', test:function(d){ return d.cls === '유사암'; } }
+      { label:'일반암 진단비', hint:'위암·폐암·대장암·유방암 등', test:function(d){ return d.cls === '일반암'; } },
+      { label:'유사암 진단비', hint:'갑상선암·기타피부암·제자리암·경계성종양', test:function(d){ return d.cls === '유사암'; } }
     ],
     brain: [
-      { label:'뇌혈관 질환 진단금', hint:'I60~I69', test:function(d){ return true; } },
-      { label:'뇌출혈 진단금', hint:'I60~I62', test:function(d){ return ['I60','I61','I62'].indexOf(d.code) >= 0; } },
-      { label:'뇌경색 진단금', hint:'I63', test:function(d){ return d.code === 'I63'; } }
+      { label:'뇌혈관 질환 진단비', hint:'I60~I69', test:function(d){ return true; } },
+      { label:'뇌출혈 진단비', hint:'I60~I62', test:function(d){ return ['I60','I61','I62'].indexOf(d.code) >= 0; } },
+      { label:'뇌경색 진단비', hint:'I63', test:function(d){ return d.code === 'I63'; } }
     ],
     heart: [
-      { label:'허혈성 심장질환 진단금', hint:'I20~I25', test:function(d){ return true; } },
-      { label:'급성심근경색 진단금', hint:'I21~I23', test:function(d){ return ['I21','I22','I23'].indexOf(d.code) >= 0; } },
-      { label:'협심증 진단금', hint:'I20', test:function(d){ return d.code === 'I20'; } }
+      { label:'허혈성 심장질환 진단비', hint:'I20~I25', test:function(d){ return true; } },
+      { label:'급성심근경색 진단비', hint:'I21~I23', test:function(d){ return ['I21','I22','I23'].indexOf(d.code) >= 0; } },
+      { label:'협심증 진단비', hint:'I20', test:function(d){ return d.code === 'I20'; } }
     ]
   };
   var covers = [];
@@ -370,7 +372,7 @@
     if (off.length){
       var p2 = document.createElement('p');
       p2.className = 'note';
-      p2.textContent = '이 병에는 ' + off.join(', ') + '은(는) 나오지 않아요. 갖고 계셔도 계산에는 안 들어갑니다.';
+      p2.textContent = '이 병에는 ' + off.join(', ') + '는 나오지 않아요. 갖고 계셔도 계산에는 안 들어갑니다.';
       box.appendChild(p2);
     }
   }
@@ -405,8 +407,15 @@
     sel.appendChild(o);
   });
 
+  function setNowSub(){
+    var sub = document.getElementById('nowSub');
+    if (isUnknown()){ sub.textContent = '몰라도 괜찮아요. 상담에서 같이 확인해 드려요.'; return; }
+    sub.textContent = sel.value === '' ? '가진 진단비 중 이 병에 나오는 것만 적어 주세요.'
+                                       : '가진 진단비 중 이 병에 나오는 것만 적어 주세요. 여러 개면 다 더해요.';
+  }
   document.getElementById('noKnow').addEventListener('change', function(){
     var hid = this.checked;
+    setNowSub();
     document.getElementById('coverFields').style.display = hid ? 'none' : 'block';
     document.getElementById('nowGeneralWrap').style.display = hid ? 'none' : (sel.value === '' ? 'block' : 'none');
     document.getElementById('nowNote').style.display = hid ? 'none' : (sel.value === '' ? 'none' : 'block');
@@ -420,7 +429,7 @@
       renderCovers(null);
       document.getElementById('nowGeneralWrap').style.display = 'block';
       document.getElementById('nowSub').textContent = '가진 진단비 중 이 병에 나오는 것만 적어 주세요.';
-      document.getElementById('nowTitle').innerHTML = '지금 가진 진단금은<br>얼마예요?';
+      document.getElementById('nowTitle').innerHTML = '지금 가진 진단비는<br>얼마예요?';
       document.getElementById('nowNote').style.display = 'none';
       return;
     }
@@ -440,27 +449,24 @@
     document.getElementById('nowTitle').innerHTML = '지금 가진 진단비는<br>얼마예요?';
     var note = document.getElementById('nowNote');
     if (d.cls === '유사암'){
-      note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암 진단금이 아니라 유사암 진단금이 지급됩니다. 유사암 진단금을 적어 주세요. 보험사에 따라 일반암 진단금의 10~20%로 가입돼 있고, 별도 금액으로 가입한 경우도 있습니다.';
+      note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암이 아니라 유사암 진단비가 나와요. 보통 일반암 진단비의 10~20% 수준이에요.';
     } else if (d.cls === '일반암'){
       note.textContent = d.name + '은 일반암으로 분류됩니다.';
     } else if (d.bleed){
-      note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다. 뇌혈관 질환 진단금과 뇌출혈 진단금을 둘 다 갖고 있으면 두 특약에서 다 지급돼요.';
+      note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다. 뇌혈관 질환 진단비와 뇌출혈 진단비를 둘 다 갖고 있으면 두 특약에서 다 나와요.';
     } else if (groupOf(d.code) === 'brain'){
       note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
     } else if (d.code === 'I20'){
-      note.textContent = '협심증은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단금에는 들어가지 않아요.';
+      note.textContent = '협심증은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단비에는 들어가지 않아요.';
     } else {
-      note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단금과 허혈성 심장질환 진단금을 둘 다 갖고 있으면 두 특약에서 다 지급돼요.';
+      note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단비와 허혈성 심장질환 진단비를 둘 다 갖고 있으면 두 특약에서 다 나와요.';
     }
     note.style.display = 'block';
     var outp = document.getElementById('outpatientNote');
     outp.style.display = (d.cls === '유사암' || d.name.indexOf('기타피부암') >= 0) ? 'block' : 'none';
     outp.textContent = d.name + '은 대부분 통원으로 치료해서, 실제로 드는 돈은 이 금액보다 적을 수 있어요.';
     src.style.display = 'block';
-    if (d.hosp !== null && d.hosp !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 입원 급여진료비 ' + d.hosp.toLocaleString('ko-KR') + '원' +
-      ' (1년 전체 평균은 ' + d.won.toLocaleString('ko-KR') + '원).' +
-      (d.note ? '\n' + d.note : '') +
-      '\n건강보험이 내주는 치료비만 들어 있어요. 보험 적용 안 되는 비용과 약값, 간병비는 빠져 있어요. 출처: 건강보험심사평가원.';
+    if (d.hosp !== null && d.hosp !== undefined) src.textContent = '출처: 건강보험심사평가원 2025년 심사분 · 입원 급여진료비 기준(비급여·약값 제외)' + (d.note ? '\n' + d.note : '');
   });
 
   document.getElementById('treat').addEventListener('input', function(){
@@ -480,18 +486,33 @@
     });
     trackBar.style.width = (n/4*100) + '%';
     document.getElementById('result').style.display = 'none';
+    document.querySelector('.hero').style.display = 'block';
     window.scrollTo({top:0, behavior:'smooth'});
   }
   document.querySelectorAll('[data-next]').forEach(function(b){
-    b.addEventListener('click', function(){ show(Number(b.dataset.next)); });
+    b.addEventListener('click', function(){
+      var n = Number(b.dataset.next);
+      if (n === 2){
+        var t = parseFloat(document.getElementById('treat').value) || 0;
+        var ex = document.getElementById('incExtra').checked ? (parseFloat(document.getElementById('extra').value) || 0) : 0;
+        if (t + ex <= 0){ showTreatErr(); return; }
+      }
+      show(n);
+    });
   });
   document.querySelectorAll('[data-prev]').forEach(function(b){
     b.addEventListener('click', function(){ show(Number(b.dataset.prev)); });
   });
 
+  function showTreatErr(){
+    show(1);
+    document.getElementById('treatMsg').className = 'msg err';
+    document.getElementById('treatMsg').textContent = '예상 치료비를 넣어 주세요. 모르시면 위에서 병을 골라 주세요.';
+    setTimeout(function(){ document.getElementById('treat').focus(); }, 350);
+  }
   var form = document.getElementById('form');
   var num = function(id){ var n = parseFloat(document.getElementById(id).value); return isNaN(n) ? 0 : n; };
-  var won = function(n){ return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만원'; };
+  var won = function(n){ return Math.round(n).toLocaleString('ko-KR') + '만원'; };
   var set = function(id, t){ document.getElementById(id).textContent = t; };
   var specEl = document.getElementById('spec');
 
@@ -535,7 +556,7 @@
     donut.style.setProperty('--deg', (coverPct * 3.6) + 'deg');
     set('donutText', sums.unknown ? '?' : coverPct + '%');
     set('coverText', sums.unknown ? '' : coverPct + '%');
-    set('gaugeRest', sums.unknown ? '' : '를 지금 진단금으로 채울 수 있어요.');
+    set('gaugeRest', sums.unknown ? '' : '를 지금 진단비로 채울 수 있어요.');
     set('gaugeHead', sums.unknown ? '가진 진단비를 아직 몰라요.' : '필요한 금액 중');
     set('gaugeTail', sums.unknown ? '상담에서 같이 확인해요.' : '');
 
@@ -590,18 +611,13 @@
 
     var treat = num('treat');
     var extra = incExtra.checked ? num('extra') : 0;
-    if (treat + extra <= 0){
-      show(1);
-      document.getElementById('treatMsg').className = 'msg err';
-      document.getElementById('treatMsg').textContent = '예상 치료비를 넣어 주세요. 모르시면 질병을 골라 주세요.';
-      setTimeout(function(){ document.getElementById('treat').focus(); }, 350);
-      return;
-    }
+    if (treat + extra <= 0){ showTreatErr(); return; }
 
     calc();
     document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('on'); });
     trackBar.style.width = '100%';
     document.getElementById('result').style.display = 'block';
+    document.querySelector('.hero').style.display = 'none';
     window.scrollTo({top:0, behavior:'smooth'});
   });
 
@@ -640,7 +656,7 @@
       '진단비확인': isUnknown() ? '진단비를 모른다고 체크한 분입니다' : '진단비 금액을 직접 넣은 분입니다',
       '부족금액': document.getElementById('cGap').textContent,
       '필요금액': document.getElementById('rNeed').textContent,
-      '_subject': '[진단금 계산기] 상담 신청 - ' + name,
+      '_subject': '[진단비 계산기] 상담 신청 - ' + name,
       '_template': 'table'
     };
 
