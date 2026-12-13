@@ -146,7 +146,7 @@
       </div>
 
       <div class="field">
-        <label for="treat">예상 본인부담 치료비 <span class="hint">2025년 1인당 본인부담금이 들어와요. 바꿔도 돼요</span></label>
+        <label for="treat">예상 치료비 <span class="hint">2025년 1인당 급여진료비(전체)가 들어와요. 바꿔도 돼요</span></label>
         <p class="msg err" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
@@ -243,6 +243,10 @@
 
     <div class="card">
       <h3>필요한 돈</h3>
+      <label class="check" for="spec" style="margin:0 0 10px">
+        <input type="checkbox" id="spec">
+        <span>산정특례를 받는다면 <span class="hint" style="display:block">본인부담이 전체 진료비의 5%로 줄어요</span></span>
+      </label>
       <ul class="list">
         <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
         <li id="rExtraRow" style="display:none"><span class="name"><b>비급여·약값</b></span><span class="val" id="rExtra">0만원</span></li>
@@ -345,7 +349,7 @@
       document.getElementById('diseaseSrc').style.display = 'block';
       document.getElementById('diseaseSrc').textContent = '이 질병은 평균 치료비 자료를 아직 넣지 못했어요. 아시는 금액을 직접 넣어 주세요.';
     } else {
-      document.getElementById('treat').value = Math.round(d.paid / 1000) / 10;
+      document.getElementById('treat').value = Math.round(d.won / 1000) / 10;
     }
     var g = GROUP[groupOf(d.code)];
     var small = (d.cls === '유사암');
@@ -365,9 +369,9 @@
     }
     note.style.display = 'block';
     src.style.display = 'block';
-    if (d.paid !== null && d.paid !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code +
-      ' · 1인당 급여진료비 ' + d.won.toLocaleString('ko-KR') + '원 중 환자 본인부담 ' + d.paid.toLocaleString('ko-KR') + '원.' +
-      '\n건강보험 급여분만이라 비급여·전액본인부담·약값·간병비는 빠져 있어요. 실손의료보험이 있으면 본인부담은 더 줄어요. 출처: 건강보험심사평가원.';
+    if (d.won !== null && d.won !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 연간 급여진료비 ' + d.won.toLocaleString('ko-KR') + '원' +
+      ' (환자 본인부담 평균 ' + d.paid.toLocaleString('ko-KR') + '원, 산정특례 시 약 5%).' +
+      '\n건강보험 급여분만이라 비급여·전액본인부담·약값·간병비는 빠져 있어요. 출처: 건강보험심사평가원.';
   });
 
   document.getElementById('treat').addEventListener('input', function(){
@@ -400,27 +404,19 @@
   var num = function(id){ var n = parseFloat(document.getElementById(id).value); return isNaN(n) ? 0 : n; };
   var won = function(n){ return (Math.round(n * 10) / 10).toLocaleString('ko-KR') + '만원'; };
   var set = function(id, t){ document.getElementById(id).textContent = t; };
+  var specEl = document.getElementById('spec');
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
-
+  function calc(){
     var treat   = num('treat'),  now    = num('now');
     var income  = num('income'), monthly = num('monthly'), care = num('care');
     var months  = num('months'), rate    = num('rate') / 100, onset = num('onset');
     var extra   = incExtra.checked ? num('extra') : 0;
+    var spec    = specEl.checked;
 
-    if (treat + extra <= 0){
-      show(1);
-      document.getElementById('treatMsg').className = 'msg err';
-      document.getElementById('treatMsg').textContent = '예상 본인부담 치료비를 넣어 주세요. 모르시면 질병을 골라 주세요.';
-      setTimeout(function(){ document.getElementById('treat').focus(); }, 350);
-      return;
-    }
-
-    var years = months / 12;
     var growth = Math.pow(1 + rate, onset);
+    var treatFull = treat * growth;
+    var treatFuture = spec ? treatFull * 0.05 : treatFull;
 
-    var treatFuture  = treat * growth;
     var monthlyTotal = monthly * months;
     var careTotal    = care * months;
     var incomeLoss   = income * months;
@@ -436,13 +432,12 @@
     set('rNeed', won(need));
     set('cNeed', won(need));
     set('cNow', won(now));
-    var dd = DISEASES[Number(sel.value)];
-    set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정')
-                        : ('직접 입력 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정'));
-    set('cNowLabel', dd && dd.cls === '유사암' ? '현재 유사암 진단금' : '현재 진단금');
     set('cGap', won(Math.abs(gap)));
 
-    set('tYears', months > 0 ? '(' + (Math.round(years * 10) / 10) + '년 뒤 기준)' : '');
+    var tn = [];
+    if (onset > 0) tn.push(onset + '년 뒤 기준');
+    if (spec) tn.push('산정특례 5% 적용 · 전체 ' + won(treatFull));
+    set('tYears', tn.length ? '(' + tn.join(' · ') + ')' : '');
     set('rMonths', months > 0 ? '(' + months + '개월)' : '');
     set('rMonths2', months > 0 ? '(' + months + '개월)' : '');
 
@@ -467,11 +462,34 @@
       document.getElementById('cGapLabel').textContent = '남는 금액';
     }
 
+    var dd = DISEASES[Number(sel.value)];
+    set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정')
+                        : ('직접 입력 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정'));
+    set('cNowLabel', dd && dd.cls === '유사암' ? '현재 유사암 진단금' : '현재 진단금');
+  }
+
+  specEl.addEventListener('change', function(){
+    if (document.getElementById('result').style.display === 'block') calc();
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var treat = num('treat');
+    var extra = incExtra.checked ? num('extra') : 0;
+    if (treat + extra <= 0){
+      show(1);
+      document.getElementById('treatMsg').className = 'msg err';
+      document.getElementById('treatMsg').textContent = '예상 치료비를 넣어 주세요. 모르시면 질병을 골라 주세요.';
+      setTimeout(function(){ document.getElementById('treat').focus(); }, 350);
+      return;
+    }
+
+    calc();
     document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('on'); });
     trackBar.style.width = '100%';
     document.getElementById('result').style.display = 'block';
     window.scrollTo({top:0, behavior:'smooth'});
-    window.scrollTo(0,0);
   });
 
   var cf = document.getElementById('counselForm');
