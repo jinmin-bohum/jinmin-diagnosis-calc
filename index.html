@@ -357,7 +357,9 @@
     <div class="card" id="counselCard">
       <h3>부족하다면 상담 신청</h3>
       <p class="sub" style="margin-top:-6px">부족하지 않아도, 다른 보장이 궁금하면 물어보세요.</p>
+      <button type="button" class="btn line" id="copyResultBtn" style="flex:none;width:100%;margin-bottom:9px">계산 결과 복사하기</button>
       <a class="btn" href="https://naver.me/xpjGDHMm" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+      <p class="note" id="copyResultMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
       <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 병명이나 진단 내용은 적지 마세요. 자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
     </div>
   </div>
@@ -840,6 +842,32 @@
     document.getElementById('result').style.display = 'none';
     show(1);
   });
+
+  var copyBtn = document.getElementById('copyResultBtn');
+  var copyMsg = document.getElementById('copyResultMsg');
+  if (copyBtn){
+    copyBtn.addEventListener('click', function(){
+      var need = document.getElementById('rNeed').textContent;
+      var gap  = document.getElementById('cGap').textContent;
+      var gapLabel = document.getElementById('cGapLabel').textContent;
+      var txt = '진단비 계산 결과 - 필요한 금액 ' + need + ' / ' + gapLabel + ' ' + gap;
+      function done(){
+        copyMsg.style.display = 'block';
+        copyBtn.textContent = '복사됐어요';
+        setTimeout(function(){ copyBtn.textContent = '계산 결과 복사하기'; }, 2000);
+      }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch(e){}
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done).catch(fallback);
+      } else { fallback(); }
+    });
+  }
 
   // --- 노후 연금 계산기 ---
   var pAgeEl = document.getElementById('pAge');
