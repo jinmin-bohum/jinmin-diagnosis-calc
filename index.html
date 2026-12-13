@@ -944,10 +944,10 @@
     document.getElementById('pRateVal').textContent = '연 ' + rate + '%' + (isLump ? ' (' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') + ' 확정)' : '');
     document.getElementById('pRateHint').textContent = '(' + AIA_RATE.month + ' 기준)';
     document.getElementById('pRateNote').textContent = isLump
-      ? '※ ' + AIA_RATE.month + ' AIA생명 공시실 일시납 달러연금((무)AIA 달러로 받는 연금보험III) ' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') +
+      ? '※ ' + AIA_RATE.month + ' 기준 ' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') +
         ' 이율확정형 공시이율 연 ' + pLumpRate + '%를 단순 복리로 계산한 예시예요. 확정기간이 지나면 이후 공시이율이 적용되고, 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (' + AIA_RATE.date + ' 기준)'
-      : '※ ' + AIA_RATE.month + ' AIA생명 공시실 월납 달러연금((무)AIA 글로벌 매월준비하는/글로벌 파워 미국달러 연금보험) 공시이율 연 ' +
-        AIA_RATE.monthly + '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
+      : '※ ' + AIA_RATE.month + ' 기준 공시이율 연 ' + AIA_RATE.monthly +
+        '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
         AIA_RATE.lump10 + '%, 20년형 연 ' + AIA_RATE.lump20 + '% · ' + AIA_RATE.date + ' 기준)';
 
     document.getElementById('pFormCard').style.display = 'none';
@@ -985,7 +985,7 @@
       '수령기간': pFixedYears ? (pFixedYears + '년 확정') : ('종신(' + pEndAge + '세까지 계산)'),
       '희망월연금': pTargetEl.value + '만원',
       '월납입예시액': document.getElementById('pAmountPrefix').textContent + document.getElementById('pMonthlyAmt').textContent + '만원',
-      '적용이율': '연 ' + AIA_RATE.monthly + '% (' + AIA_RATE.month + ' AIA 달러연금 공시이율)',
+      '적용이율': '연 ' + rate + '% (' + AIA_RATE.month + ' 공시이율)',
       '_subject': '[노후 연금 계산기] 상담 신청 - ' + name,
       '_template': 'table'
     };
