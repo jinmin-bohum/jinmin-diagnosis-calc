@@ -329,8 +329,8 @@
   // 그 질병에 실제로 해당하는 특약만 계산에 넣습니다.
   var COVERS = {
     cancer: [
-      { label:'일반암 진단금', hint:'일반암', test:function(d){ return d.cls === '일반암'; } },
-      { label:'유사암 진단금', hint:'기·갑·경·제', test:function(d){ return d.cls === '유사암'; } }
+      { label:'일반암 진단금', hint:'위암·폐암·대장암·유방암 등', test:function(d){ return d.cls === '일반암'; } },
+      { label:'유사암 진단금', hint:'갑상선암·기타피부암·제자리암·경계성종양', test:function(d){ return d.cls === '유사암'; } }
     ],
     brain: [
       { label:'뇌혈관 질환 진단금', hint:'I60~I69', test:function(d){ return true; } },
@@ -349,18 +349,24 @@
     var box = document.getElementById('coverFields');
     box.innerHTML = '';
     if (!d) return;
+    var off = [];
     (COVERS[groupOf(d.code)] || []).forEach(function(cv, i){
       var ok = cv.test(d);
       covers.push({ id:'cv'+i, label:cv.label, applies:ok });
+      if (!ok){ off.push(cv.label); return; }
       var w = document.createElement('div');
       w.className = 'field';
       w.innerHTML = '<label for="cv' + i + '">' + cv.label +
-        ' <span class="hint">' + cv.hint + '</span></label>' +
-        (ok ? '<p class="clsnote good" style="display:block">이 병에 나오는 진단비예요.</p>'
-            : '<p class="clsnote" style="display:block">이 병에는 안 나와요. 넣어도 계산에 안 들어갑니다.</p>') +
+        (cv.hint ? ' <span class="hint">' + cv.hint + '</span>' : '') + '</label>' +
         '<div class="ibox"><input type="number" id="cv' + i + '" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">만원</span></div>';
       box.appendChild(w);
     });
+    if (off.length){
+      var p2 = document.createElement('p');
+      p2.className = 'note';
+      p2.textContent = '이 병에는 ' + off.join(', ') + '은(는) 나오지 않아요. 갖고 계셔도 계산에는 안 들어갑니다.';
+      box.appendChild(p2);
+    }
   }
   function isUnknown(){ return document.getElementById('noKnow').checked; }
   function sumCovers(){
