@@ -135,11 +135,11 @@
 
       <label class="check" for="incExtra">
         <input type="checkbox" id="incExtra">
-        <span>비급여·약값도 포함해서 계산</span>
+        <span>보험 적용 안 되는 비용·약값도 넣기</span>
       </label>
 
       <div class="field" id="extraBox" style="display:none">
-        <label for="extra">비급여·약값 (예상) <span class="hint">병원마다 달라서 모르시면 비워두세요</span></label>
+        <label for="extra">보험 적용 안 되는 비용·약값 <span class="hint">병원마다 달라요. 모르면 비워 두세요</span></label>
         <div class="ibox">
           <input type="number" id="extra" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
@@ -147,7 +147,7 @@
       </div>
 
       <div class="field">
-        <label for="treat">예상 치료비 <span class="hint">2025년 1인당 입원 급여진료비가 들어와요. 바꿔도 돼요</span></label>
+        <label for="treat">예상 치료비 <span class="hint">고른 병의 평균 입원 치료비가 들어와요. 바꿔도 돼요</span></label>
         <p class="msg err" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
@@ -162,7 +162,7 @@
     <section class="step card" data-step="2">
       <div class="stepnum">2 / 4</div>
       <h2 id="nowTitle">지금 가진 진단금은<br>얼마예요?</h2>
-      <p class="sub" id="nowSub">같은 종류의 진단금끼리 더해 주세요.</p>
+      <p class="sub" id="nowSub">가진 진단비 중 이 병에 나오는 것만 적어 주세요.</p>
 
       <p class="clsnote" id="nowNote"></p>
 
@@ -175,6 +175,11 @@
           <span class="u">만원</span>
         </div>
       </div>
+
+      <label class="check" for="noKnow" style="margin-top:6px">
+        <input type="checkbox" id="noKnow">
+        <span>내 진단비가 얼마인지 잘 모르겠어요 <span class="hint" style="display:block">몰라도 그냥 넘어가면 돼요</span></span>
+      </label>
 
       <div class="nav">
         <button type="button" class="btn line" data-prev="1">이전</button>
@@ -239,7 +244,7 @@
       <h3>필요한 돈</h3>
       <label class="check" for="spec" style="margin:0 0 10px">
         <input type="checkbox" id="spec">
-        <span>산정특례를 받는다면 <span class="hint" style="display:block">본인부담이 전체 진료비의 5%로 줄어요</span></span>
+        <span>중증질환 의료비 감면(산정특례)을 받는다면 <span class="hint" style="display:block">내가 내는 돈이 전체 진료비의 5%로 줄어요</span></span>
       </label>
       <ul class="list">
         <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
@@ -260,7 +265,7 @@
       <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
       <div class="gauge">
         <div class="donut" id="donut"><i id="donutText">0%</i></div>
-        <p>필요한 금액 중<br><b id="coverText">0%</b>를 지금 진단금으로 채울 수 있어요.</p>
+        <p id="gaugeP">필요한 금액 중<br><b id="coverText">0%</b>를 지금 진단금으로 채울 수 있어요.</p>
       </div>
       <p class="note">직접 넣은 가정값으로 만든 참고 자료예요. 실제 보장과 지급 조건은 가입한 상품 약관을 따라요.</p>
     </div>
@@ -351,13 +356,15 @@
       w.className = 'field';
       w.innerHTML = '<label for="cv' + i + '">' + cv.label +
         ' <span class="hint">' + cv.hint + '</span></label>' +
-        (ok ? '<p class="clsnote good" style="display:block">이 질병에 지급되는 특약이에요.</p>'
-            : '<p class="clsnote" style="display:block">이 질병에는 지급되지 않아요. 넣어도 계산에 들어가지 않습니다.</p>') +
+        (ok ? '<p class="clsnote good" style="display:block">이 병에 나오는 진단비예요.</p>'
+            : '<p class="clsnote" style="display:block">이 병에는 안 나와요. 넣어도 계산에 안 들어갑니다.</p>') +
         '<div class="ibox"><input type="number" id="cv' + i + '" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">만원</span></div>';
       box.appendChild(w);
     });
   }
+  function isUnknown(){ return document.getElementById('noKnow').checked; }
   function sumCovers(){
+    if (isUnknown()) return { total:0, rows:[], unknown:true };
     var total = 0, rows = [];
     covers.forEach(function(c){
       var v = 0;
@@ -386,6 +393,13 @@
     sel.appendChild(o);
   });
 
+  document.getElementById('noKnow').addEventListener('change', function(){
+    var hid = this.checked;
+    document.getElementById('coverFields').style.display = hid ? 'none' : 'block';
+    document.getElementById('nowGeneralWrap').style.display = hid ? 'none' : (sel.value === '' ? 'block' : 'none');
+    document.getElementById('nowNote').style.display = hid ? 'none' : (sel.value === '' ? 'none' : 'block');
+  });
+
   var src = document.getElementById('diseaseSrc');
   sel.addEventListener('change', function(){
     var d = DISEASES[Number(sel.value)];
@@ -393,7 +407,7 @@
       src.style.display='none';
       renderCovers(null);
       document.getElementById('nowGeneralWrap').style.display = 'block';
-      document.getElementById('nowSub').textContent = '같은 종류의 진단금끼리 더해 주세요.';
+      document.getElementById('nowSub').textContent = '가진 진단비 중 이 병에 나오는 것만 적어 주세요.';
       document.getElementById('nowTitle').innerHTML = '지금 가진 진단금은<br>얼마예요?';
       document.getElementById('nowNote').style.display = 'none';
       return;
@@ -407,8 +421,8 @@
     }
     renderCovers(d);
     document.getElementById('nowGeneralWrap').style.display = 'none';
-    document.getElementById('nowSub').textContent = '가진 특약 중 이 질병에 지급되는 것만 적어 주세요. 여러 개면 다 더해요.';
-    document.getElementById('nowTitle').innerHTML = '지금 가진 특약은<br>얼마예요?';
+    document.getElementById('nowSub').textContent = '가진 진단비 중 이 병에 나오는 것만 적어 주세요. 여러 개면 다 더해요.';
+    document.getElementById('nowTitle').innerHTML = '지금 가진 진단비는<br>얼마예요?';
     var note = document.getElementById('nowNote');
     if (d.cls === '유사암'){
       note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암 진단금이 아니라 유사암 진단금이 지급됩니다. 유사암 진단금을 적어 주세요. 보험사에 따라 일반암 진단금의 10~20%로 가입돼 있고, 별도 금액으로 가입한 경우도 있습니다.';
@@ -493,7 +507,7 @@
 
     var tn = [];
 
-    if (spec) tn.push('산정특례 5% 적용 · 전체 ' + won(treatFull));
+    if (spec) tn.push('감면 적용 · 원래 ' + won(treatFull));
     set('tYears', tn.length ? '(' + tn.join(' · ') + ')' : '');
     set('rMonths', months > 0 ? '(' + months + '개월)' : '');
     set('rMonths2', months > 0 ? '(' + months + '개월)' : '');
@@ -501,11 +515,21 @@
     var coverPct = need > 0 ? Math.min(100, Math.round(now / need * 100)) : 0;
     var donut = document.getElementById('donut');
     donut.style.setProperty('--deg', (coverPct * 3.6) + 'deg');
-    set('donutText', coverPct + '%');
+    set('donutText', sums.unknown ? '?' : coverPct + '%');
     set('coverText', coverPct + '%');
+    document.getElementById('gaugeP').innerHTML = sums.unknown
+      ? '가진 진단비를 아직 몰라요.<br>상담에서 같이 확인해요.'
+      : '필요한 금액 중<br><b id="coverText">' + coverPct + '%</b>를 지금 진단금으로 채울 수 있어요.';
 
     var box = document.getElementById('verdict');
-    if (gap > 0){
+    if (sums.unknown){
+      box.className = 'verdict short';
+      set('verdictLabel', '필요한 금액');
+      set('verdictAmount', Math.round(need).toLocaleString('ko-KR'));
+      set('verdictDesc', '가진 진단비를 몰라 비교는 못 했어요. 아래 상담 신청에 남겨 주시면 같이 확인해 드려요.');
+      document.getElementById('cGapLabel').textContent = '확인 필요';
+      set('cGap', '진단비 확인');
+    } else if (gap > 0){
       box.className = 'verdict short';
       set('verdictLabel', '부족 금액');
       set('verdictAmount', Math.round(gap).toLocaleString('ko-KR'));
@@ -522,7 +546,8 @@
     var dd = DISEASES[Number(sel.value)];
     set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 회복 ' + months + '개월 가정')
                         : ('직접 입력 · 회복 ' + months + '개월 가정'));
-    set('cNowLabel', sums.rows.length ? '받을 수 있는 진단금' : '현재 진단금');
+    set('cNowLabel', sums.unknown ? '가진 진단비' : (sums.rows.length ? '받을 수 있는 진단비' : '현재 진단비'));
+    set('cNow', sums.unknown ? '미확인' : won(now));
     var list = document.getElementById('cmpList');
     list.querySelectorAll('li.dyn').forEach(function(n){ n.remove(); });
     var anchor = document.getElementById('cNowRow');
