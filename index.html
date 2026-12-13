@@ -340,6 +340,14 @@
         </div>
       </div>
 
+      <div class="field" id="pLumpField" style="display:none">
+        <label>이율확정형을 골라 주세요 <span class="hint">일시납 전용</span></label>
+        <div class="chips" id="pLumpChips">
+          <button type="button" class="chip on" data-val="6.27">10년 확정 (연 6.27%)</button>
+          <button type="button" class="chip" data-val="6.05">20년 확정 (연 6.05%)</button>
+        </div>
+      </div>
+
       <div class="field">
         <label for="pStart">몇 살부터 연금을 받고 싶어요?</label>
         <div class="ibox">
@@ -840,6 +848,7 @@
   var pRecvYears = 20;
   var pEndAge = 100;
   var pFixedYears = null;
+  var pLumpRate = AIA_RATE.lump10;
 
   function bindChips(wrapId, inputEl, onPick){
     var btns = document.querySelectorAll('#' + wrapId + ' .chip');
@@ -861,7 +870,11 @@
   bindChips('pStartChips', pStartEl);
   bindChips('pTargetChips', pTargetEl);
   bindChips('pLifeChips', null, function(v){ pFixedYears = (v === 'life') ? null : v; });
-  bindChips('pPayChips', null, function(v){ pPayYears = v; });
+  bindChips('pPayChips', null, function(v){
+    pPayYears = v;
+    document.getElementById('pLumpField').style.display = (v === 0) ? 'block' : 'none';
+  });
+  bindChips('pLumpChips', null, function(v){ pLumpRate = v; });
 
   pStartEl.value = '65';
   pTargetEl.value = '200';
@@ -897,7 +910,8 @@
     var deferMonths = deferYears * 12;
     pRecvYears = pFixedYears ? pFixedYears : Math.max(pEndAge - startAge, 1);
     var M = pRecvYears * 12;
-    var r = AIA_RATE.monthly / 100;
+    var rate = isLump ? pLumpRate : AIA_RATE.monthly;
+    var r = rate / 100;
     var i = Math.pow(1 + r, 1 / 12) - 1;
 
     var fv = target * ((1 - Math.pow(1 + i, -M)) / i);
@@ -927,12 +941,14 @@
     document.getElementById('pTotalPaid').textContent = big(totalPaid);
     document.getElementById('pTargetFV').textContent = big(fv);
     document.getElementById('pTotalRecv').textContent = big(totalRecv);
-    document.getElementById('pRateVal').textContent = '연 ' + AIA_RATE.monthly + '%';
+    document.getElementById('pRateVal').textContent = '연 ' + rate + '%' + (isLump ? ' (' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') + ' 확정)' : '');
     document.getElementById('pRateHint').textContent = '(' + AIA_RATE.month + ' 기준)';
-    document.getElementById('pRateNote').textContent =
-      '※ ' + AIA_RATE.month + ' AIA생명 공시실 월납 달러연금((무)AIA 글로벌 매월준비하는/글로벌 파워 미국달러 연금보험) 공시이율 연 ' +
-      AIA_RATE.monthly + '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
-      AIA_RATE.lump10 + '%, 20년형 연 ' + AIA_RATE.lump20 + '% · ' + AIA_RATE.date + ' 기준)';
+    document.getElementById('pRateNote').textContent = isLump
+      ? '※ ' + AIA_RATE.month + ' AIA생명 공시실 일시납 달러연금((무)AIA 달러로 받는 연금보험III) ' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') +
+        ' 이율확정형 공시이율 연 ' + pLumpRate + '%를 단순 복리로 계산한 예시예요. 확정기간이 지나면 이후 공시이율이 적용되고, 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (' + AIA_RATE.date + ' 기준)'
+      : '※ ' + AIA_RATE.month + ' AIA생명 공시실 월납 달러연금((무)AIA 글로벌 매월준비하는/글로벌 파워 미국달러 연금보험) 공시이율 연 ' +
+        AIA_RATE.monthly + '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
+        AIA_RATE.lump10 + '%, 20년형 연 ' + AIA_RATE.lump20 + '% · ' + AIA_RATE.date + ' 기준)';
 
     document.getElementById('pFormCard').style.display = 'none';
     document.getElementById('pResult').style.display = 'block';
@@ -963,6 +979,7 @@
       '연락처': phone,
       '궁금한점': document.getElementById('pMemo').value.trim(),
       '납입기간': pPayYears ? (pPayYears + '년') : '일시납',
+      '적용이율': '연 ' + rate + '%',
       '현재나이': pAgeEl.value + '세',
       '연금시작나이': pStartEl.value + '세',
       '수령기간': pFixedYears ? (pFixedYears + '년 확정') : ('종신(' + pEndAge + '세까지 계산)'),
