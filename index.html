@@ -323,7 +323,7 @@
   var GROUP = {
     cancer:{ label:'암 진단금', range:'일반암 기준', sub:'가입한 보험의 일반암 진단금을 더해 주세요.' },
     brain: { label:'뇌혈관 질환 진단금', range:'뇌혈관 진단금만', sub:'가입한 보험의 뇌혈관 질환 진단금을 더해 주세요.' },
-    heart: { label:'심장 질환 진단금', range:'심장 질환 진단금만', sub:'가입한 보험의 심장 질환 진단금을 더해 주세요.' }
+    heart: { label:'허혈성 심장질환 진단금', range:'허혈성 심장질환 기준', sub:'가입한 보험의 허혈성 심장질환 진단금을 더해 주세요. 상품에 따라 급성심근경색 진단금으로 따로 가입하기도 해요.' }
   };
   var HEART = ['I20','I21','I22','I23','I24','I25'];
   function groupOf(code){
@@ -370,8 +370,10 @@
       note.textContent = d.name + '은 일반암으로 분류됩니다.';
     } else if (groupOf(d.code) === 'brain'){
       note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
+    } else if (d.code === 'I20'){
+      note.textContent = '협심증은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단금에는 들어가지 않아요.';
     } else {
-      note.textContent = d.name + '은 심장 질환으로 분류됩니다.';
+      note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 증권에 급성심근경색 진단금이 따로 있으면 그 금액을 적어 주세요.';
     }
     note.style.display = 'block';
     src.style.display = 'block';
