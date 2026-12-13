@@ -605,6 +605,7 @@
       '연락처': phone,
       '궁금한점': document.getElementById('cMemo').value.trim(),
       '질병': sel.options[sel.selectedIndex].textContent,
+      '진단비확인': isUnknown() ? '진단비를 모른다고 체크한 분입니다' : '진단비 금액을 직접 넣은 분입니다',
       '부족금액': document.getElementById('cGap').textContent,
       '필요금액': document.getElementById('rNeed').textContent,
       '_subject': '[진단금 계산기] 상담 신청 - ' + name,
