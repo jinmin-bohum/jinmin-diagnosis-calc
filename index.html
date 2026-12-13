@@ -234,6 +234,10 @@
   </form>
 
   <div id="result" style="display:none">
+    <div class="nav" style="margin-top:0">
+      <button type="button" class="btn line" id="recalcBtn">값 고치기</button>
+      <button type="button" class="btn line" id="restartBtn">처음부터</button>
+    </div>
     <p class="src" id="resultSrc" style="display:block"></p>
     <div id="verdict" class="verdict short">
       <div class="label" id="verdictLabel">부족 금액</div>
@@ -428,6 +432,9 @@
       document.getElementById('treat').value = Math.round(d.hosp / 1000) / 10;
     }
     renderCovers(d);
+    var tm = document.getElementById('treatMsg');
+    tm.className = 'msg';
+    tm.textContent = '';
     document.getElementById('nowGeneralWrap').style.display = 'none';
     document.getElementById('nowSub').textContent = '가진 진단비 중 이 병에 나오는 것만 적어 주세요. 여러 개면 다 더해요.';
     document.getElementById('nowTitle').innerHTML = '지금 가진 진단비는<br>얼마예요?';
@@ -596,6 +603,20 @@
     trackBar.style.width = '100%';
     document.getElementById('result').style.display = 'block';
     window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  document.getElementById('recalcBtn').addEventListener('click', function(){
+    document.getElementById('result').style.display = 'none';
+    show(1);
+  });
+  document.getElementById('restartBtn').addEventListener('click', function(){
+    document.getElementById('form').reset();
+    document.getElementById('coverFields').innerHTML = '';
+    document.getElementById('nowNote').style.display = 'none';
+    document.getElementById('noKnow').checked = false;
+    document.getElementById('outpatientNote').style.display = 'none';
+    document.getElementById('result').style.display = 'none';
+    show(1);
   });
 
   var cf = document.getElementById('counselForm');
