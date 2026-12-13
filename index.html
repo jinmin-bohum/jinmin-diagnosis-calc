@@ -355,12 +355,8 @@
 
       <div class="field">
         <label>받는 기간</label>
-        <div class="chips" id="pLifeChips">
-          <button type="button" class="chip" data-val="100">100세까지</button>
-          <button type="button" class="chip" data-val="105">105세까지</button>
-          <button type="button" class="chip on" data-val="120">120세까지</button>
-        </div>
-        <p class="hint" style="margin-top:6px">종신연금형이라 평생 받아요. 계산은 위 나이까지 받는 걸로 잡아요.</p>
+        <div class="chips"><button type="button" class="chip on" style="cursor:default">종신 (평생 받아요)</button></div>
+        <p class="hint" style="margin-top:6px">계산은 100세까지 받는 걸로 잡았어요.</p>
       </div>
 
       <div class="field">
@@ -837,7 +833,7 @@
   var pTargetEl = document.getElementById('pTarget');
   var pPayYears = 10;
   var pRecvYears = 20;
-  var pEndAge = 120;
+  var pEndAge = 100;
 
   function bindChips(wrapId, inputEl, onPick){
     var btns = document.querySelectorAll('#' + wrapId + ' .chip');
@@ -858,7 +854,6 @@
   }
   bindChips('pStartChips', pStartEl);
   bindChips('pTargetChips', pTargetEl);
-  bindChips('pLifeChips', null, function(v){ pEndAge = v; });
   bindChips('pPayChips', null, function(v){ pPayYears = v; });
 
   pStartEl.value = '65';
