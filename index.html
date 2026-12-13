@@ -172,6 +172,15 @@
         </div>
       </div>
 
+      <div class="field" id="now2Wrap" style="display:none">
+        <label for="now2">뇌출혈 진단금 <span class="hint">따로 가입했다면</span></label>
+        <p class="clsnote">뇌혈관 질환 진단금과 별개로 뇌출혈 진단금을 따로 가입한 경우에만 더해 주세요.</p>
+        <div class="ibox">
+          <input type="number" id="now2" inputmode="numeric" placeholder="0" min="0" step="any">
+          <span class="u">만원</span>
+        </div>
+      </div>
+
       <div class="nav">
         <button type="button" class="btn line" data-prev="1">이전</button>
         <button type="button" class="btn" data-next="3">다음</button>
@@ -313,9 +322,9 @@
     {name:'경계성종양',      code:'D37~D48', hosp:10472925, won:1952067, cls:'유사암',
       note:'D37~D48 12개 상병을 합친 값이라, 흔한 종양은 이보다 적고 골수형성이상증후군처럼 무거운 병은 더 커요.' },
     {name:'뇌경색',          code:'I63', hosp:16646879, won:3640496,  cls:'뇌혈관 질환' },
-    {name:'뇌내출혈',        code:'I61', hosp:30718232, won:12853493, cls:'뇌혈관 질환' },
-    {name:'거미막하출혈',    code:'I60', hosp:34911031, won:9573382,  cls:'뇌혈관 질환' },
-    {name:'기타 두개내출혈', code:'I62', hosp:17397583, won:7744987,  cls:'뇌혈관 질환' },
+    {name:'뇌내출혈',        code:'I61', hosp:30718232, won:12853493, cls:'뇌혈관 질환', bleed:true },
+    {name:'거미막하출혈',    code:'I60', hosp:34911031, won:9573382,  cls:'뇌혈관 질환', bleed:true },
+    {name:'기타 두개내출혈', code:'I62', hosp:17397583, won:7744987,  cls:'뇌혈관 질환', bleed:true },
     {name:'협심증',          code:'I20', hosp:5761696,  won:936664,   cls:'심장 질환' },
     {name:'급성심근경색',    code:'I21', hosp:17776962, won:4227969,  cls:'심장 질환' }
   ];
@@ -348,6 +357,8 @@
       document.getElementById('nowSub').textContent = '같은 종류의 진단금끼리 더해 주세요.';
       document.getElementById('nowTitle').innerHTML = '지금 가진 진단금은<br>얼마예요?';
       document.getElementById('nowNote').style.display = 'none';
+      document.getElementById('now2Wrap').style.display = 'none';
+      document.getElementById('now2').value = '';
       return;
     }
     if (d.won === null || d.won === undefined){
@@ -368,6 +379,8 @@
       note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암 진단금이 아니라 유사암 진단금이 지급됩니다. 유사암 진단금을 적어 주세요. 보험사에 따라 일반암 진단금의 10~20%로 가입돼 있고, 별도 금액으로 가입한 경우도 있습니다.';
     } else if (d.cls === '일반암'){
       note.textContent = d.name + '은 일반암으로 분류됩니다.';
+    } else if (d.bleed){
+      note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다. 보험사가 뇌출혈 진단금을 따로 팔기도 하니, 그 특약에 가입돼 있으면 아래에 따로 적어 주세요.';
     } else if (groupOf(d.code) === 'brain'){
       note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
     } else if (d.code === 'I20'){
@@ -376,6 +389,9 @@
       note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 증권에 급성심근경색 진단금이 따로 있으면 그 금액을 적어 주세요.';
     }
     note.style.display = 'block';
+    var w2 = document.getElementById('now2Wrap');
+    w2.style.display = d.bleed ? 'block' : 'none';
+    if (!d.bleed) document.getElementById('now2').value = '';
     src.style.display = 'block';
     if (d.hosp !== null && d.hosp !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 입원 급여진료비 ' + d.hosp.toLocaleString('ko-KR') + '원' +
       ' (1년 전체 평균은 ' + d.won.toLocaleString('ko-KR') + '원).' +
@@ -416,7 +432,8 @@
   var specEl = document.getElementById('spec');
 
   function calc(){
-    var treat   = num('treat'),  now    = num('now');
+    var now2Shown = document.getElementById('now2Wrap').style.display !== 'none';
+    var treat   = num('treat'),  now    = num('now') + (now2Shown ? num('now2') : 0);
     var income  = num('income'), monthly = num('monthly'), care = num('care');
     var months  = num('months'), rate    = num('rate') / 100, onset = num('onset');
     var extra   = incExtra.checked ? num('extra') : 0;
@@ -474,7 +491,8 @@
     var dd = DISEASES[Number(sel.value)];
     set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정')
                         : ('직접 입력 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정'));
-    set('cNowLabel', dd && dd.cls === '유사암' ? '현재 유사암 진단금' : '현재 진단금');
+    set('cNowLabel', dd && dd.cls === '유사암' ? '현재 유사암 진단금'
+                    : (dd && dd.bleed && now2Shown ? '현재 뇌혈관+뇌출혈 진단금' : '현재 진단금'));
   }
 
   specEl.addEventListener('change', function(){
