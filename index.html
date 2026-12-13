@@ -149,7 +149,7 @@
       <div class="field">
         <label for="treat">예상 치료비 <span class="hint">고른 병의 평균 입원 치료비가 들어와요. 바꿔도 돼요</span></label>
         <p class="note" id="outpatientNote" style="display:none;margin:0 0 8px"></p>
-        <p class="msg err" id="treatMsg"></p>
+        <p class="msg" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
@@ -266,7 +266,7 @@
       <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
       <div class="gauge">
         <div class="donut" id="donut"><i id="donutText">0%</i></div>
-        <p id="gaugeP">필요한 금액 중<br><b id="coverText">0%</b>를 지금 진단금으로 채울 수 있어요.</p>
+        <p id="gaugeP"><span id="gaugeHead">필요한 금액 중</span><br><b id="coverText">0%</b><span id="gaugeRest">를 지금 진단금으로 채울 수 있어요.</span><span id="gaugeTail"></span></p>
       </div>
       <p class="note">직접 넣은 가정값으로 만든 참고 자료예요. 실제 보장과 지급 조건은 가입한 상품 약관을 따라요.</p>
     </div>
@@ -527,10 +527,10 @@
     var donut = document.getElementById('donut');
     donut.style.setProperty('--deg', (coverPct * 3.6) + 'deg');
     set('donutText', sums.unknown ? '?' : coverPct + '%');
-    set('coverText', coverPct + '%');
-    document.getElementById('gaugeP').innerHTML = sums.unknown
-      ? '가진 진단비를 아직 몰라요.<br>상담에서 같이 확인해요.'
-      : '필요한 금액 중<br><b id="coverText">' + coverPct + '%</b>를 지금 진단금으로 채울 수 있어요.';
+    set('coverText', sums.unknown ? '' : coverPct + '%');
+    set('gaugeRest', sums.unknown ? '' : '를 지금 진단금으로 채울 수 있어요.');
+    set('gaugeHead', sums.unknown ? '가진 진단비를 아직 몰라요.' : '필요한 금액 중');
+    set('gaugeTail', sums.unknown ? '상담에서 같이 확인해요.' : '');
 
     var box = document.getElementById('verdict');
     if (sums.unknown){
