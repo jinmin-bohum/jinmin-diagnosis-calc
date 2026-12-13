@@ -331,11 +331,12 @@
       </div>
 
       <div class="field">
-        <label>몇 년 동안 납입할까요? <span class="hint">달러연금은 3년·5년·10년 납이 있어요</span></label>
+        <label>몇 년 동안 납입할까요?</label>
         <div class="chips" id="pPayChips">
           <button type="button" class="chip" data-val="3">3년</button>
           <button type="button" class="chip" data-val="5">5년</button>
           <button type="button" class="chip on" data-val="10">10년</button>
+          <button type="button" class="chip" data-val="0">일시납</button>
         </div>
       </div>
 
@@ -385,7 +386,7 @@
 
       <div class="verdict enough">
         <div class="label" id="pVerdictLabel">목표 연금을 위한 월 납입 예시</div>
-        <div class="amount"><span style="font-size:19px;font-weight:800">매달 </span><b id="pMonthlyAmt">0</b><span>만원</span></div>
+        <div class="amount"><span id="pAmountPrefix" style="font-size:19px;font-weight:800">매달 </span><b id="pMonthlyAmt">0</b><span>만원</span></div>
         <div class="desc" id="pVerdictDesc"></div>
       </div>
 
@@ -886,7 +887,8 @@
       pStartEl.focus(); return;
     }
 
-    var payMonths = pPayYears * 12;
+    var isLump = (pPayYears === 0);
+    var payMonths = isLump ? 0 : pPayYears * 12;
     var deferYears = startAge - (age + pPayYears);
     var deferMonths = deferYears * 12;
     var M = pRecvYears * 12;
@@ -894,15 +896,20 @@
     var i = Math.pow(1 + r, 1 / 12) - 1;
 
     var fv = target * ((1 - Math.pow(1 + i, -M)) / i);
-    var monthlySave = fv / (((Math.pow(1 + i, payMonths) - 1) / i) * Math.pow(1 + i, deferMonths));
-    var totalPaid = monthlySave * payMonths;
+    var monthlySave = isLump ? 0
+      : fv / (((Math.pow(1 + i, payMonths) - 1) / i) * Math.pow(1 + i, deferMonths));
+    var lumpSum = isLump ? fv / Math.pow(1 + i, deferMonths) : 0;
+    var totalPaid = isLump ? lumpSum : monthlySave * payMonths;
     var totalRecv = target * M;
 
     var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
-    document.getElementById('pMonthlyAmt').textContent = fmt(monthlySave);
-    document.getElementById('pVerdictDesc').textContent =
-      pPayYears + '년 동안 납입하면 ' + startAge + '세부터 ' + pRecvYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
-    document.getElementById('pPayPeriod').textContent = pPayYears + '년 (' + payMonths + '개월)';
+    document.getElementById('pMonthlyAmt').textContent = fmt(isLump ? lumpSum : monthlySave);
+    document.getElementById('pAmountPrefix').textContent = isLump ? '지금 한 번에 ' : '매달 ';
+    document.getElementById('pVerdictLabel').textContent = isLump ? '목표 연금을 위한 일시납 예시' : '목표 연금을 위한 월 납입 예시';
+    document.getElementById('pVerdictDesc').textContent = isLump
+      ? '지금 한 번 넣으면 ' + startAge + '세부터 ' + pRecvYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.'
+      : pPayYears + '년 동안 납입하면 ' + startAge + '세부터 ' + pRecvYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
+    document.getElementById('pPayPeriod').textContent = isLump ? '일시납' : (pPayYears + '년 (' + payMonths + '개월)');
     document.getElementById('pDeferPeriod').textContent = deferYears > 0 ? (deferYears + '년 (' + deferMonths + '개월)') : '없음';
     document.getElementById('pTotalPaid').textContent = fmt(totalPaid) + '만원';
     document.getElementById('pTargetFV').textContent = fmt(fv) + '만원';
@@ -942,12 +949,12 @@
       '이름': name,
       '연락처': phone,
       '궁금한점': document.getElementById('pMemo').value.trim(),
-      '납입기간': pPayYears + '년',
+      '납입기간': pPayYears ? (pPayYears + '년') : '일시납',
       '현재나이': pAgeEl.value + '세',
       '연금시작나이': pStartEl.value + '세',
       '수령기간': pRecvYears + '년',
       '희망월연금': pTargetEl.value + '만원',
-      '월납입예시액': '매달 ' + document.getElementById('pMonthlyAmt').textContent + '만원',
+      '월납입예시액': document.getElementById('pAmountPrefix').textContent + document.getElementById('pMonthlyAmt').textContent + '만원',
       '적용이율': '연 ' + AIA_RATE.monthly + '% (' + AIA_RATE.month + ' AIA 달러연금 공시이율)',
       '_subject': '[노후 연금 계산기] 상담 신청 - ' + name,
       '_template': 'table'
