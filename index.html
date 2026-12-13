@@ -325,7 +325,7 @@
       <div class="field">
         <label for="pAge">지금 몇 살이에요?</label>
         <div class="ibox">
-          <input type="number" id="pAge" inputmode="numeric" placeholder="35" min="15" max="80">
+          <input type="number" id="pAge" inputmode="numeric" placeholder="35" min="0" max="80">
           <span class="u">세</span>
         </div>
       </div>
@@ -874,8 +874,8 @@
     pm.className = 'msg';
     pm.textContent = '';
 
-    if (isNaN(age) || age < 15 || age > 80){
-      pm.className = 'msg err'; pm.textContent = '현재 나이를 15~80세 사이로 넣어 주세요.'; pAgeEl.focus(); return;
+    if (isNaN(age) || age < 0 || age > 80){
+      pm.className = 'msg err'; pm.textContent = '나이를 0~80세 사이로 넣어 주세요.'; pAgeEl.focus(); return;
     }
     if (isNaN(startAge) || startAge <= age || startAge > 95){
       pm.className = 'msg err'; pm.textContent = '연금 시작 나이는 현재 나이보다 크게 넣어 주세요.'; pStartEl.focus(); return;
