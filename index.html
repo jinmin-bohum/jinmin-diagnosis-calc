@@ -59,6 +59,8 @@
   textarea:focus{background:#fff;box-shadow:0 0 0 4px rgba(91,75,255,.11)}
 
   .src{display:none;font-size:11px;color:var(--sub);line-height:1.65;margin:10px 0 0;padding:11px 13px;background:#f7f8fc;border-radius:12px}
+  .check{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:13.5px;font-weight:700;cursor:pointer;letter-spacing:-.02em}
+  .check input{width:20px;height:20px;flex:none;accent-color:var(--v1);margin:0}
 
   .nav{display:flex;gap:9px;margin-top:20px}
   .btn{flex:1;border:0;border-radius:15px;padding:17px;font-size:16px;font-weight:800;font-family:inherit;
@@ -127,6 +129,19 @@
         <label for="disease">질병</label>
         <div class="sbox"><select id="disease"><option value="">직접 입력</option></select></div>
         <p class="src" id="diseaseSrc"></p>
+      </div>
+
+      <label class="check" for="incExtra">
+        <input type="checkbox" id="incExtra">
+        <span>비급여·약값도 포함해서 계산</span>
+      </label>
+
+      <div class="field" id="extraBox" style="display:none">
+        <label for="extra">비급여·약값 (예상) <span class="hint">위 금액에 안 잡히는 몫. 모르면 0으로 두세요</span></label>
+        <div class="ibox">
+          <input type="number" id="extra" inputmode="numeric" placeholder="0" min="0" step="any">
+          <span class="u">만원</span>
+        </div>
       </div>
 
       <div class="field">
@@ -221,6 +236,7 @@
       <h3>필요한 돈</h3>
       <ul class="list">
         <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
+        <li id="rExtraRow" style="display:none"><span class="name"><b>비급여·약값</b></span><span class="val" id="rExtra">0만원</span></li>
         <li><span class="name"><b>생활비</b> <span id="rMonths"></span></span><span class="val" id="rMonthly">0만원</span></li>
         <li><span class="name"><b>간병비</b> <span id="rMonths2"></span></span><span class="val" id="rCare">0만원</span></li>
         <li><span class="name"><b>그동안 못 버는 소득</b></span><span class="val" id="rIncome">0만원</span></li>
@@ -303,6 +319,13 @@
   });
 
   var trackBar = document.getElementById('trackBar');
+  var incExtra = document.getElementById('incExtra');
+  var extraBox = document.getElementById('extraBox');
+  incExtra.addEventListener('change', function(){
+    extraBox.style.display = incExtra.checked ? 'block' : 'none';
+    document.getElementById('rExtraRow').style.display = incExtra.checked ? 'flex' : 'none';
+    if (incExtra.checked) setTimeout(function(){ document.getElementById('extra').focus(); }, 60);
+  });
   function show(n){
     document.querySelectorAll('.step').forEach(function(s){
       s.classList.toggle('on', s.dataset.step === String(n));
@@ -329,6 +352,7 @@
     var treat   = num('treat'),  now    = num('now');
     var income  = num('income'), monthly = num('monthly'), care = num('care');
     var months  = num('months'), rate    = num('rate') / 100;
+    var extra   = incExtra.checked ? num('extra') : 0;
 
     if (treat + now + income + monthly + months === 0){
       show(1);
@@ -344,10 +368,11 @@
     var careTotal    = care * months;
     var incomeLoss   = income * months;
 
-    var need = treatFuture + monthlyTotal + careTotal + incomeLoss;
+    var need = treatFuture + extra + monthlyTotal + careTotal + incomeLoss;
     var gap  = need - now;
 
     set('rTreat', won(treatFuture));
+    set('rExtra', won(extra));
     set('rMonthly', won(monthlyTotal));
     set('rCare', won(careTotal));
     set('rIncome', won(incomeLoss));
