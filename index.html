@@ -144,6 +144,16 @@
     </div>
 
     <div class="field">
+      <label for="income">한 달 소득
+        <span class="hint">일을 못 하면 사라지는 돈</span>
+      </label>
+      <div class="input-row">
+        <input type="number" id="income" inputmode="numeric" placeholder="0" min="0" step="10">
+        <span class="unit">만원</span>
+      </div>
+    </div>
+
+    <div class="field">
       <label for="monthly">한 달 생활비
         <span class="hint">대출·보험료·공과금 등 고정 지출 포함</span>
       </label>
@@ -235,6 +245,7 @@
 
     var now     = num('now');
     var treat   = num('treat');
+    var income  = num('income');
     var monthly = num('monthly');
     var care    = num('care');
     var months  = num('months');
@@ -246,7 +257,7 @@
     var treatFuture = treat * growth;
     var monthlyTotal = monthly * months;
     var careTotal = care * months;
-    var incomeLoss = monthly * months;
+    var incomeLoss = income * months;
 
     var need = treatFuture + monthlyTotal + careTotal + incomeLoss;
     var gap = need - now;
