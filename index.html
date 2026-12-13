@@ -344,9 +344,11 @@
       document.getElementById('treat').value = Math.round(d.won / 10000);
     }
     var g = GROUP[groupOf(d.code)];
-    document.getElementById('nowLabel').innerHTML = g.label + ' <span class="hint">' + g.range + '</span>';
-    document.getElementById('nowSub').textContent = g.sub;
-    document.getElementById('nowTitle').innerHTML = g.label + '은<br>얼마예요?';
+    var small = (d.cls === '유사암');
+    var qLabel = small ? '유사암 진단금' : g.label;
+    document.getElementById('nowLabel').innerHTML = qLabel + ' <span class="hint">' + (small ? '유사암 진단금' : g.range) + '</span>';
+    document.getElementById('nowSub').textContent = small ? '가입한 보험의 유사암 진단금을 더해 주세요. 일반암 진단금이 아닙니다.' : g.sub;
+    document.getElementById('nowTitle').innerHTML = qLabel + '은<br>얼마예요?';
     var note = document.getElementById('nowNote');
     if (d.cls === '유사암'){
       note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암 진단금이 아니라 유사암 진단금이 지급됩니다. 유사암 진단금을 적어 주세요. 보험사에 따라 일반암 진단금의 10~20%로 가입돼 있고, 별도 금액으로 가입한 경우도 있습니다.';
