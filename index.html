@@ -248,7 +248,7 @@
       </label>
       <ul class="list">
         <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
-        <li id="rExtraRow" style="display:none"><span class="name"><b>비급여·약값</b></span><span class="val" id="rExtra">0만원</span></li>
+        <li id="rExtraRow" style="display:none"><span class="name"><b>보험 적용 안 되는 비용·약값</b></span><span class="val" id="rExtra">0만원</span></li>
         <li><span class="name"><b>생활비</b> <span id="rMonths"></span></span><span class="val" id="rMonthly">0만원</span></li>
         <li><span class="name"><b>간병비</b> <span id="rMonths2"></span></span><span class="val" id="rCare">0만원</span></li>
         <li><span class="name"><b>그동안 못 버는 소득</b></span><span class="val" id="rIncome">0만원</span></li>
@@ -442,7 +442,7 @@
     if (d.hosp !== null && d.hosp !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 입원 급여진료비 ' + d.hosp.toLocaleString('ko-KR') + '원' +
       ' (1년 전체 평균은 ' + d.won.toLocaleString('ko-KR') + '원).' +
       (d.note ? '\n' + d.note : '') +
-      '\n건강보험 급여분만이라 비급여·전액본인부담·약값·간병비는 빠져 있어요. 출처: 건강보험심사평가원.';
+      '\n건강보험이 내주는 치료비만 들어 있어요. 보험 적용 안 되는 비용과 약값, 간병비는 빠져 있어요. 출처: 건강보험심사평가원.';
   });
 
   document.getElementById('treat').addEventListener('input', function(){
