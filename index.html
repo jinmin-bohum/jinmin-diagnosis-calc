@@ -148,6 +148,7 @@
 
       <div class="field">
         <label for="treat">예상 치료비 <span class="hint">고른 병의 평균 입원 치료비가 들어와요. 바꿔도 돼요</span></label>
+        <p class="note" id="outpatientNote" style="display:none;margin:0 0 8px"></p>
         <p class="msg err" id="treatMsg"></p>
         <div class="ibox">
           <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
@@ -444,6 +445,9 @@
       note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단금과 허혈성 심장질환 진단금을 둘 다 갖고 있으면 두 특약에서 다 지급돼요.';
     }
     note.style.display = 'block';
+    var outp = document.getElementById('outpatientNote');
+    outp.style.display = (d.cls === '유사암' || d.name.indexOf('기타피부암') >= 0) ? 'block' : 'none';
+    outp.textContent = d.name + '은 대부분 통원으로 치료해서, 실제로 드는 돈은 이 금액보다 적을 수 있어요.';
     src.style.display = 'block';
     if (d.hosp !== null && d.hosp !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 입원 급여진료비 ' + d.hosp.toLocaleString('ko-KR') + '원' +
       ' (1년 전체 평균은 ' + d.won.toLocaleString('ko-KR') + '원).' +
