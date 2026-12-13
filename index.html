@@ -103,6 +103,12 @@
 
   .card h3{font-size:15.5px;font-weight:800;margin:0 0 14px;letter-spacing:-.025em}
   .note{font-size:11.5px;color:var(--sub);line-height:1.7;margin:14px 0 0}
+  .consent{margin-top:14px;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09)}
+  .consent .ck{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.6;color:var(--sub);margin:0 0 10px;cursor:pointer;font-weight:500}
+  .consent .ck:last-of-type{margin-bottom:0}
+  .consent .ck input{flex:0 0 auto;width:17px;height:17px;margin:1px 0 0;accent-color:#7b5cff}
+  .consent .ck b{color:var(--ink);font-weight:700}
+  .consent a{color:#a893ff;text-decoration:underline}
   .msg{font-size:13px;font-weight:600;margin-top:12px;padding:11px 14px;border-radius:12px;display:none}
   .msg.ok{display:block;background:var(--cool-soft);color:var(--cool)}
   .msg.err{display:block;background:var(--hot-soft);color:var(--hot)}
@@ -361,12 +367,17 @@
           <div class="ibox"><input type="tel" id="cPhone" name="연락처" placeholder="010-0000-0000" maxlength="20" style="text-align:left;font-size:16px;font-weight:600;padding:14px 0"></div>
         </div>
         <div class="field">
-          <label for="cMemo">궁금한 점 <span class="hint">생략 가능</span></label>
+          <label for="cMemo">궁금한 점 <span class="hint">생략 가능 · 병명이나 진단 내용은 적지 마세요</span></label>
           <textarea id="cMemo" name="궁금한점" maxlength="300" placeholder="예: 수술비까지 보장받고 싶어요"></textarea>
+        </div>
+        <div class="consent">
+          <label class="ck"><input type="checkbox" id="cAgree1"><span><b>[필수]</b> 상담을 위해 이름·연락처·문의 내용·계산 결과를 수집·이용하는 데 동의합니다. (목적: 보험 상담 및 연락 / 보유: 상담 종료 후 1년)</span></label>
+          <label class="ck"><input type="checkbox" id="cAgree2"><span><b>[필수]</b> 상담 접수가 해외 서비스(FormSubmit)를 거쳐 이메일로 전달되는 데 동의합니다. (미국, 신청 즉시, 전달 즉시 파기)</span></label>
+          <label class="ck"><input type="checkbox" id="cAgree3"><span><b>[선택]</b> 계산할 때 고른 질병 이름도 함께 보내는 데 동의합니다. (거부해도 상담 신청은 됩니다)</span></label>
+          <p class="note" style="margin-top:10px">자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
         </div>
         <div class="nav" style="margin-top:10px"><button type="submit" class="btn" id="counselBtn">상담 신청 보내기</button></div>
         <p class="msg" id="counselMsg"></p>
-        <p class="note">보낸 내용은 상담 목적으로만 사용해요.</p>
       </form>
     </div>
   </div>
@@ -485,8 +496,13 @@
             <div class="ibox"><input type="tel" id="pPhone" name="연락처" placeholder="010-0000-0000" maxlength="20" style="text-align:left;font-size:16px;font-weight:600;padding:14px 0"></div>
           </div>
           <div class="field">
-            <label for="pMemo">궁금한 점 <span class="hint">생략 가능</span></label>
+            <label for="pMemo">궁금한 점 <span class="hint">생략 가능 · 병명이나 진단 내용은 적지 마세요</span></label>
             <textarea id="pMemo" name="궁금한점" maxlength="300" placeholder="예: 달러연금 일시납도 궁금해요"></textarea>
+          </div>
+          <div class="consent">
+            <label class="ck"><input type="checkbox" id="pAgree1"><span><b>[필수]</b> 상담을 위해 이름·연락처·문의 내용·계산 결과를 수집·이용하는 데 동의합니다. (목적: 보험 상담 및 연락 / 보유: 상담 종료 후 1년)</span></label>
+            <label class="ck"><input type="checkbox" id="pAgree2"><span><b>[필수]</b> 상담 접수가 해외 서비스(FormSubmit)를 거쳐 이메일로 전달되는 데 동의합니다. (미국, 신청 즉시, 전달 즉시 파기)</span></label>
+            <p class="note" style="margin-top:10px">자세한 내용은 <a href="privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
           </div>
           <div class="nav" style="margin-top:10px"><button type="submit" class="btn" id="pCounselBtn">상담 신청 보내기</button></div>
           <p class="msg" id="pCounselMsg"></p>
@@ -496,7 +512,13 @@
     </div>
   </div><!-- /pensionApp -->
 
-  <footer>계산 결과는 참고용이며 보험금 지급을 보장하지 않아요.</footer>
+  <footer>
+    <p>계산 결과는 참고용이며 보험금 지급을 보장하지 않아요.</p>
+    <p>보험상품을 권유·설명할 때에는 상품설명서와 약관을 꼭 읽어 보시길 권합니다.<br>기존 계약을 해지하고 새로 가입하면 보장이 줄거나 보험료가 오를 수 있고, 재가입이 거절될 수도 있습니다.</p>
+    <p>모집자: 김진민 · 소속: AIA프리미어 파트너스 시너지본부 헤리티지지점<br>취급 보험회사: AIA생명 한 곳만 취급합니다. 보험계약의 체결은 AIA생명이 합니다.</p>
+    <p><a href="privacy.html" style="color:inherit">개인정보 처리방침</a></p>
+    <!-- 광고심의필 번호는 준법감시인 심의를 받은 뒤 여기에 넣는다: (무)상품명 심의필 제 ○○호 -->
+  </footer>
 </div>
 
 <script>
@@ -872,17 +894,27 @@
     if (!name){ cm.textContent = '이름을 넣어 주세요.'; return; }
     if (phone.replace(/[^0-9]/g,'').length < 9){ cm.textContent = '연락처를 정확히 넣어 주세요.'; return; }
 
+    if (!document.getElementById('cAgree1').checked || !document.getElementById('cAgree2').checked){
+      cm.textContent = '필수 동의 두 가지를 체크해 주세요.'; return;
+    }
+
     var payload = {
       '이름': name,
       '연락처': phone,
       '궁금한점': document.getElementById('cMemo').value.trim(),
-      '질병': sel.options[sel.selectedIndex].textContent,
       '진단비확인': isUnknown() ? '진단비를 모른다고 체크한 분입니다' : '진단비 금액을 직접 넣은 분입니다',
       '부족금액': document.getElementById('cGap').textContent,
       '필요금액': document.getElementById('rNeed').textContent,
       '_subject': '[진단비 계산기] 상담 신청 - ' + name,
       '_template': 'table'
     };
+    if (document.getElementById('cAgree3').checked){
+      payload['질병'] = sel.options[sel.selectedIndex].textContent;
+    } else {
+      payload['질병'] = '질병 정보 전송에 동의하지 않음';
+    }
+    payload['개인정보동의'] = '수집이용 동의 / 해외이전 동의';
+    payload['접수시각'] = new Date().toLocaleString('ko-KR');
 
     cb.disabled = true;
     cb.textContent = '보내는 중...';
@@ -1039,6 +1071,10 @@
     if (!name){ pcm.textContent = '이름을 넣어 주세요.'; return; }
     if (phone.replace(/[^0-9]/g,'').length < 9){ pcm.textContent = '연락처를 정확히 넣어 주세요.'; return; }
 
+    if (!document.getElementById('pAgree1').checked || !document.getElementById('pAgree2').checked){
+      pcm.textContent = '필수 동의 두 가지를 체크해 주세요.'; return;
+    }
+
     var payload = {
       '이름': name,
       '연락처': phone,
@@ -1052,7 +1088,9 @@
       '월납입예시액': document.getElementById('pAmountPrefix').textContent + document.getElementById('pMonthlyAmt').textContent + '만원',
       '적용이율': '연 ' + rate + '% (' + AIA_RATE.month + ' 공시이율)',
       '_subject': '[노후 연금 계산기] 상담 신청 - ' + name,
-      '_template': 'table'
+      '_template': 'table',
+      '개인정보동의': '수집이용 동의 / 해외이전 동의',
+      '접수시각': new Date().toLocaleString('ko-KR')
     };
 
     pcb.disabled = true;
