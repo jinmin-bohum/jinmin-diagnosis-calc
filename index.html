@@ -59,6 +59,7 @@
   textarea:focus{background:#fff;box-shadow:0 0 0 4px rgba(91,75,255,.11)}
 
   .src{display:none;font-size:11px;color:var(--sub);line-height:1.65;margin:10px 0 0;padding:11px 13px;background:#f7f8fc;border-radius:12px}
+  .clsnote.good{color:#1a7f5a;background:#eefaf4}
   .clsnote{font-size:12px;color:var(--sub);line-height:1.6;margin:8px 0 0;padding:10px 12px;background:#f7f8fc;border-radius:10px;display:none}
   .check{display:flex;align-items:center;gap:10px;margin:16px 0 4px;font-size:13.5px;font-weight:700;cursor:pointer;letter-spacing:-.02em}
   .check input{width:20px;height:20px;flex:none;accent-color:var(--v1);margin:0}
@@ -163,20 +164,14 @@
       <h2 id="nowTitle">지금 가진 진단금은<br>얼마예요?</h2>
       <p class="sub" id="nowSub">같은 종류의 진단금끼리 더해 주세요.</p>
 
-      <div class="field">
-        <label for="now" id="nowLabel">진단금 합계</label>
-        <p class="clsnote" id="nowNote"></p>
-        <div class="ibox">
-          <input type="number" id="now" inputmode="numeric" placeholder="0" min="0" step="any">
-          <span class="u">만원</span>
-        </div>
-      </div>
+      <p class="clsnote" id="nowNote"></p>
 
-      <div class="field" id="now2Wrap" style="display:none">
-        <label for="now2">뇌출혈 진단금 <span class="hint">따로 가입했다면</span></label>
-        <p class="clsnote">뇌혈관 질환 진단금과 별개로 뇌출혈 진단금을 따로 가입한 경우에만 더해 주세요.</p>
+      <div id="coverFields"></div>
+
+      <div class="field" id="nowGeneralWrap">
+        <label for="nowGeneral" id="nowLabel">진단금 합계</label>
         <div class="ibox">
-          <input type="number" id="now2" inputmode="numeric" placeholder="0" min="0" step="any">
+          <input type="number" id="nowGeneral" inputmode="numeric" placeholder="0" min="0" step="any">
           <span class="u">만원</span>
         </div>
       </div>
@@ -268,9 +263,9 @@
 
     <div class="card">
       <h3>가진 것과 비교</h3>
-      <ul class="list">
+      <ul class="list" id="cmpList">
         <li><span class="name"><b>필요한 금액</b></span><span class="val" id="cNeed">0만원</span></li>
-        <li><span class="name"><b id="cNowLabel">현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
+        <li id="cNowRow"><span class="name"><b id="cNowLabel">현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
       </ul>
       <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
       <div class="gauge">
@@ -335,6 +330,59 @@
     heart: { label:'허혈성 심장질환 진단금', range:'허혈성 심장질환 기준', sub:'가입한 보험의 허혈성 심장질환 진단금을 더해 주세요. 상품에 따라 급성심근경색 진단금으로 따로 가입하기도 해요.' }
   };
   var HEART = ['I20','I21','I22','I23','I24','I25'];
+  // 진단금 특약은 범위가 좁은 것부터 넓은 것까지 따로 팔니다.
+  // 그 질병에 실제로 해당하는 특약만 계산에 넣습니다.
+  var COVERS = {
+    cancer: [
+      { label:'일반암 진단금', hint:'일반암', test:function(d){ return d.cls === '일반암'; } },
+      { label:'유사암 진단금', hint:'기·갑·경·제', test:function(d){ return d.cls === '유사암'; } }
+    ],
+    brain: [
+      { label:'뇌혈관 질환 진단금', hint:'I60~I69', test:function(d){ return true; } },
+      { label:'뇌출혈 진단금', hint:'I60~I62', test:function(d){ return ['I60','I61','I62'].indexOf(d.code) >= 0; } },
+      { label:'뇌경색 진단금', hint:'I63', test:function(d){ return d.code === 'I63'; } }
+    ],
+    heart: [
+      { label:'허혈성 심장질환 진단금', hint:'I20~I25', test:function(d){ return true; } },
+      { label:'급성심근경색 진단금', hint:'I21~I23', test:function(d){ return ['I21','I22','I23'].indexOf(d.code) >= 0; } },
+      { label:'협심증 진단금', hint:'I20', test:function(d){ return d.code === 'I20'; } }
+    ]
+  };
+  var covers = [];
+  function renderCovers(d){
+    covers = [];
+    var box = document.getElementById('coverFields');
+    box.innerHTML = '';
+    if (!d) return;
+    (COVERS[groupOf(d.code)] || []).forEach(function(cv, i){
+      var ok = cv.test(d);
+      covers.push({ id:'cv'+i, label:cv.label, applies:ok });
+      var w = document.createElement('div');
+      w.className = 'field';
+      w.innerHTML = '<label for="cv' + i + '">' + cv.label +
+        ' <span class="hint">' + cv.hint + '</span></label>' +
+        (ok ? '<p class="clsnote good" style="display:block">이 질병에 지급되는 특약이에요.</p>'
+            : '<p class="clsnote" style="display:block">이 질병에는 지급되지 않아요. 넣어도 계산에 들어가지 않습니다.</p>') +
+        '<div class="ibox"><input type="number" id="cv' + i + '" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">만원</span></div>';
+      box.appendChild(w);
+    });
+  }
+  function sumCovers(){
+    var total = 0, rows = [];
+    covers.forEach(function(c){
+      var v = 0;
+      var el = document.getElementById(c.id);
+      if (el) v = parseFloat(el.value);
+      if (isNaN(v)) v = 0;
+      rows.push({ label:c.label, amount:v, applies:c.applies });
+      if (c.applies) total += v;
+    });
+    if (!covers.length){
+      var g = parseFloat(document.getElementById('nowGeneral').value);
+      total = isNaN(g) ? 0 : g;
+    }
+    return { total:total, rows:rows };
+  }
   function groupOf(code){
     if (code.charAt(0) === 'C' || code.charAt(0) === 'D') return 'cancer';
     if (HEART.indexOf(code) >= 0) return 'heart';
@@ -353,12 +401,11 @@
     var d = DISEASES[Number(sel.value)];
     if (!d){
       src.style.display='none';
-      document.getElementById('nowLabel').innerHTML = '진단금 합계';
+      renderCovers(null);
+      document.getElementById('nowGeneralWrap').style.display = 'block';
       document.getElementById('nowSub').textContent = '같은 종류의 진단금끼리 더해 주세요.';
       document.getElementById('nowTitle').innerHTML = '지금 가진 진단금은<br>얼마예요?';
       document.getElementById('nowNote').style.display = 'none';
-      document.getElementById('now2Wrap').style.display = 'none';
-      document.getElementById('now2').value = '';
       return;
     }
     if (d.won === null || d.won === undefined){
@@ -368,30 +415,25 @@
     } else {
       document.getElementById('treat').value = Math.round(d.hosp / 1000) / 10;
     }
-    var g = GROUP[groupOf(d.code)];
-    var small = (d.cls === '유사암');
-    var qLabel = small ? '유사암 진단금' : g.label;
-    document.getElementById('nowLabel').innerHTML = qLabel + ' <span class="hint">' + (small ? '일반암이 아닌 유사암 기준' : g.range) + '</span>';
-    document.getElementById('nowSub').textContent = small ? '가입한 보험의 유사암 진단금을 더해 주세요. 일반암 진단금이 아닙니다.' : g.sub;
-    document.getElementById('nowTitle').innerHTML = qLabel + '은<br>얼마예요?';
+    renderCovers(d);
+    document.getElementById('nowGeneralWrap').style.display = 'none';
+    document.getElementById('nowSub').textContent = '가진 특약 중 이 질병에 지급되는 것만 적어 주세요. 여러 개면 다 더해요.';
+    document.getElementById('nowTitle').innerHTML = '지금 가진 특약은<br>얼마예요?';
     var note = document.getElementById('nowNote');
     if (d.cls === '유사암'){
       note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암 진단금이 아니라 유사암 진단금이 지급됩니다. 유사암 진단금을 적어 주세요. 보험사에 따라 일반암 진단금의 10~20%로 가입돼 있고, 별도 금액으로 가입한 경우도 있습니다.';
     } else if (d.cls === '일반암'){
       note.textContent = d.name + '은 일반암으로 분류됩니다.';
     } else if (d.bleed){
-      note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다. 보험사가 뇌출혈 진단금을 따로 팔기도 하니, 그 특약에 가입돼 있으면 아래에 따로 적어 주세요.';
+      note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다. 뇌혈관 질환 진단금과 뇌출혈 진단금을 둘 다 갖고 있으면 두 특약에서 다 지급돼요.';
     } else if (groupOf(d.code) === 'brain'){
       note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
     } else if (d.code === 'I20'){
       note.textContent = '협심증은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단금에는 들어가지 않아요.';
     } else {
-      note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 증권에 급성심근경색 진단금이 따로 있으면 그 금액을 적어 주세요.';
+      note.textContent = '급성심근경색은 허혈성 심장질환(I20~I25)에 들어요. 급성심근경색 진단금과 허혈성 심장질환 진단금을 둘 다 갖고 있으면 두 특약에서 다 지급돼요.';
     }
     note.style.display = 'block';
-    var w2 = document.getElementById('now2Wrap');
-    w2.style.display = d.bleed ? 'block' : 'none';
-    if (!d.bleed) document.getElementById('now2').value = '';
     src.style.display = 'block';
     if (d.hosp !== null && d.hosp !== undefined) src.textContent = '2025년 심사분 · 상병 ' + d.code + ' · 1인당 입원 급여진료비 ' + d.hosp.toLocaleString('ko-KR') + '원' +
       ' (1년 전체 평균은 ' + d.won.toLocaleString('ko-KR') + '원).' +
@@ -432,8 +474,8 @@
   var specEl = document.getElementById('spec');
 
   function calc(){
-    var now2Shown = document.getElementById('now2Wrap').style.display !== 'none';
-    var treat   = num('treat'),  now    = num('now') + (now2Shown ? num('now2') : 0);
+    var sums = sumCovers();
+    var treat   = num('treat'),  now    = sums.total;
     var income  = num('income'), monthly = num('monthly'), care = num('care');
     var months  = num('months'), rate    = num('rate') / 100, onset = num('onset');
     var extra   = incExtra.checked ? num('extra') : 0;
@@ -491,8 +533,20 @@
     var dd = DISEASES[Number(sel.value)];
     set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정')
                         : ('직접 입력 · 발병까지 ' + onset + '년, 회복 ' + months + '개월 가정'));
-    set('cNowLabel', dd && dd.cls === '유사암' ? '현재 유사암 진단금'
-                    : (dd && dd.bleed && now2Shown ? '현재 뇌혈관+뇌출혈 진단금' : '현재 진단금'));
+    set('cNowLabel', sums.rows.length ? '받을 수 있는 진단금' : '현재 진단금');
+    var list = document.getElementById('cmpList');
+    list.querySelectorAll('li.dyn').forEach(function(n){ n.remove(); });
+    var anchor = document.getElementById('cNowRow');
+    sums.rows.forEach(function(r){
+      if (!r.applies && r.amount <= 0) return;
+      var li = document.createElement('li');
+      li.className = 'dyn';
+      li.style.paddingLeft = '10px';
+      li.innerHTML = '<span class="name"><b>' + r.label + '</b> <span class="hint">' +
+        (r.applies ? '지급' : '이 질병엔 지급 안 됨') + '</span></span><span class="val">' +
+        (r.applies ? won(r.amount) : '0만원') + '</span>';
+      list.insertBefore(li, anchor);
+    });
   }
 
   specEl.addEventListener('change', function(){
