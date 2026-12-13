@@ -294,7 +294,10 @@
     {name:'대장암(결장)',    code:'C18', won:14764857, cls:'일반암' },
     {name:'대장암(직장)',    code:'C20', won:11917378, cls:'일반암' },
     {name:'유방암',          code:'C50', won:11519086, cls:'일반암' },
-    {name:'갑상선암',        code:'C73', won:4911642, cls:'소액암(상품에 따라)' },
+    {name:'갑상선암',        code:'C73', won:4911642, cls:'유사암' },
+    {name:'기타피부암',      code:'C44', won:null,    cls:'유사암' },
+    {name:'제자리암(상피내암)', code:'D00~D09', won:null, cls:'유사암' },
+    {name:'경계성종양',      code:'D37~D48', won:null, cls:'유사암' },
     {name:'뇌경색',          code:'I63', won:16646879, cls:'뇌혈관 질환' },
     {name:'뇌내출혈',        code:'I61', won:30718232, cls:'뇌혈관 질환' },
     {name:'거미막하출혈',    code:'I60', won:34911031, cls:'뇌혈관 질환' },
@@ -310,7 +313,7 @@
   };
   var HEART = ['I20','I21','I22','I23','I24','I25'];
   function groupOf(code){
-    if (code.charAt(0) === 'C') return 'cancer';
+    if (code.charAt(0) === 'C' || code.charAt(0) === 'D') return 'cancer';
     if (HEART.indexOf(code) >= 0) return 'heart';
     return 'brain';
   }
@@ -333,15 +336,21 @@
       document.getElementById('nowNote').style.display = 'none';
       return;
     }
-    document.getElementById('treat').value = Math.round(d.won / 10000);
+    if (d.won === null || d.won === undefined){
+      document.getElementById('treat').value = '';
+      document.getElementById('diseaseSrc').style.display = 'block';
+      document.getElementById('diseaseSrc').textContent = '이 질병은 평균 치료비 자료를 아직 넣지 못했어요. 아시는 금액을 직접 넣어 주세요.';
+    } else {
+      document.getElementById('treat').value = Math.round(d.won / 10000);
+    }
     var g = GROUP[groupOf(d.code)];
     document.getElementById('nowLabel').innerHTML = g.label + ' <span class="hint">' + g.range + '</span>';
     document.getElementById('nowSub').textContent = g.sub;
     document.getElementById('nowTitle').innerHTML = g.label + '은<br>얼마예요?';
     var note = document.getElementById('nowNote');
-    if (d.code === 'C73'){
-      note.textContent = '갑상선암은 소액암으로 분류하는 상품이 많습니다.';
-    } else if (d.code.charAt(0) === 'C'){
+    if (d.cls === '유사암'){
+      note.textContent = d.name + '은 유사암(소액암)으로 분류돼 일반암 진단금이 아니라 유사암 진단금이 지급됩니다. 유사암 진단금을 적어 주세요. 보험사에 따라 일반암 진단금의 10~20%로 가입돼 있고, 별도 금액으로 가입한 경우도 있습니다.';
+    } else if (d.cls === '일반암'){
       note.textContent = d.name + '은 일반암으로 분류됩니다.';
     } else if (groupOf(d.code) === 'brain'){
       note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
@@ -350,7 +359,7 @@
     }
     note.style.display = 'block';
     src.style.display = 'block';
-    src.textContent = '건강보험 급여분 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
+    if (d.won !== null && d.won !== undefined) src.textContent = '건강보험 급여분 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
       '\n비급여·전액본인부담·약값은 빠져 있어 실제 부담보다 적어요. 출처: 건강보험심사평가원.';
   });
 
