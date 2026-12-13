@@ -354,12 +354,13 @@
       </div>
 
       <div class="field">
-        <label>몇 년 동안 받을까요?</label>
-        <div class="chips" id="pYearChips">
-          <button type="button" class="chip" data-val="10">10년</button>
-          <button type="button" class="chip on" data-val="20">20년</button>
-          <button type="button" class="chip" data-val="30">30년</button>
+        <label>받는 기간</label>
+        <div class="chips" id="pLifeChips">
+          <button type="button" class="chip" data-val="100">100세까지</button>
+          <button type="button" class="chip" data-val="105">105세까지</button>
+          <button type="button" class="chip on" data-val="120">120세까지</button>
         </div>
+        <p class="hint" style="margin-top:6px">종신연금형이라 평생 받아요. 계산은 위 나이까지 받는 걸로 잡아요.</p>
       </div>
 
       <div class="field">
@@ -836,6 +837,7 @@
   var pTargetEl = document.getElementById('pTarget');
   var pPayYears = 10;
   var pRecvYears = 20;
+  var pEndAge = 120;
 
   function bindChips(wrapId, inputEl, onPick){
     var btns = document.querySelectorAll('#' + wrapId + ' .chip');
@@ -856,7 +858,7 @@
   }
   bindChips('pStartChips', pStartEl);
   bindChips('pTargetChips', pTargetEl);
-  bindChips('pYearChips', null, function(v){ pRecvYears = v; });
+  bindChips('pLifeChips', null, function(v){ pEndAge = v; });
   bindChips('pPayChips', null, function(v){ pPayYears = v; });
 
   pStartEl.value = '65';
@@ -891,6 +893,7 @@
     var payMonths = isLump ? 0 : pPayYears * 12;
     var deferYears = startAge - (age + pPayYears);
     var deferMonths = deferYears * 12;
+    pRecvYears = Math.max(pEndAge - startAge, 1);
     var M = pRecvYears * 12;
     var r = AIA_RATE.monthly / 100;
     var i = Math.pow(1 + r, 1 / 12) - 1;
@@ -908,7 +911,7 @@
     document.getElementById('pVerdictLabel').textContent = isLump ? '목표 연금을 위한 일시납 예시' : '목표 연금을 위한 월 납입 예시';
     document.getElementById('pVerdictDesc').textContent = isLump
       ? '지금 한 번 넣으면 ' + startAge + '세부터 ' + pRecvYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.'
-      : pPayYears + '년 동안 납입하면 ' + startAge + '세부터 ' + pRecvYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
+      : pPayYears + '년 동안 납입하면 ' + startAge + '세부터 ' + pEndAge + '세까지 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
     document.getElementById('pPayPeriod').textContent = isLump ? '일시납' : (pPayYears + '년 (' + payMonths + '개월)');
     document.getElementById('pDeferPeriod').textContent = deferYears > 0 ? (deferYears + '년 (' + deferMonths + '개월)') : '없음';
     document.getElementById('pTotalPaid').textContent = fmt(totalPaid) + '만원';
@@ -952,7 +955,7 @@
       '납입기간': pPayYears ? (pPayYears + '년') : '일시납',
       '현재나이': pAgeEl.value + '세',
       '연금시작나이': pStartEl.value + '세',
-      '수령기간': pRecvYears + '년',
+      '수령기간': '종신(' + pEndAge + '세까지 계산)',
       '희망월연금': pTargetEl.value + '만원',
       '월납입예시액': document.getElementById('pAmountPrefix').textContent + document.getElementById('pMonthlyAmt').textContent + '만원',
       '적용이율': '연 ' + AIA_RATE.monthly + '% (' + AIA_RATE.month + ' AIA 달러연금 공시이율)',
