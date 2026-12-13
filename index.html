@@ -3,230 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>3대 질병 진단금, 지금으로 충분할까?</title>
-<meta name="description" content="3대 질병에 걸렸을 때 필요한 돈과 지금 가진 진단금을 비교해 부족한 금액을 계산해 봅니다.">
+<title>3대 질병 진단금 점검</title>
+<meta name="description" content="3대 질병에 걸렸을 때 필요한 돈과 지금 가진 진단금을 비교해 부족한 금액을 확인합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#f4f6f8; --card:#ffffff; --ink:#1b2430; --sub:#6b7684; --line:#e3e8ee;
-    --point:#0f766e; --point-soft:#e6f4f1;
-    --warn:#c2410c; --warn-soft:#fff2e8;
-    --ok:#15803d; --ok-soft:#e9f7ec;
+    --navy:#0f2240; --navy-2:#1b3660; --gold:#b08d57; --gold-soft:#f3ead9;
+    --ink:#16202f; --sub:#6d7787; --line:#e7e3da; --bg:#faf8f4; --card:#fff;
+    --warn:#a33b1f; --warn-soft:#fdf1ec; --ok:#1d6b46; --ok-soft:#eaf4ee;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     background:var(--bg); color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
-    line-height:1.55; padding:0 0 40px; -webkit-text-size-adjust:100%;
+    font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.6; -webkit-text-size-adjust:100%; padding-bottom:48px;
   }
-  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
-  header{padding:32px 0 20px}
-  h1{font-size:24px;line-height:1.35;margin:0 0 10px;letter-spacing:-0.02em}
-  .lead{margin:0;color:var(--sub);font-size:14.5px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin-bottom:14px}
-  .card h2{font-size:15px;margin:0 0 14px;letter-spacing:-0.01em;display:flex;align-items:center;gap:8px}
-  .card h2 .num{width:22px;height:22px;border-radius:50%;background:var(--point-soft);color:var(--point);font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:none}
-  .field{margin-bottom:14px}
-  .field:last-child{margin-bottom:0}
-  .field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
-  .field .hint{display:block;font-weight:400;color:var(--sub);font-size:12px;margin-top:3px}
-  .input-row{display:flex;align-items:center;gap:8px}
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px}
+
+  header{background:var(--navy);color:#fff;padding:34px 0 26px;margin-bottom:-22px}
+  header .wrap{position:relative}
+  .brand{font-size:11px;letter-spacing:.24em;color:var(--gold);font-weight:700;margin-bottom:14px}
+  h1{font-family:"Noto Serif KR",serif;font-size:23px;line-height:1.45;margin:0 0 10px;letter-spacing:-.01em;font-weight:700}
+  .lead{margin:0;font-size:13.5px;color:#c9d2e0;line-height:1.7}
+
+  .bar{display:flex;gap:6px;margin:0 0 18px}
+  .bar i{flex:1;height:3px;background:var(--line);border-radius:2px;transition:background .3s}
+  .bar i.on{background:var(--gold)}
+
+  main{padding-top:22px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 18px 20px;
+        box-shadow:0 2px 14px rgba(15,34,64,.045)}
+  .step{display:none}
+  .step.on{display:block}
+  .step .eyebrow{font-size:11px;letter-spacing:.16em;color:var(--gold);font-weight:700;margin-bottom:8px}
+  .step h2{font-family:"Noto Serif KR",serif;font-size:19px;margin:0 0 6px;line-height:1.45;font-weight:700}
+  .step .sub{font-size:13px;color:var(--sub);margin:0 0 20px;line-height:1.6}
+
+  .field{margin-bottom:16px}
+  .field:last-of-type{margin-bottom:0}
+  .field label{display:block;font-size:13px;font-weight:700;margin-bottom:7px;letter-spacing:-.01em}
+  .field .hint{display:block;font-weight:400;color:var(--sub);font-size:11.5px;margin-top:4px;letter-spacing:0}
+  .input-row{display:flex;align-items:center;gap:10px}
   input[type=number],input[type=text],input[type=tel],select,textarea{
-    flex:1;min-width:0;font-size:17px;font-weight:600;font-family:inherit;
-    padding:12px 14px;border:1px solid var(--line);border-radius:12px;
-    background:#fbfcfd;color:var(--ink);text-align:right;
+    flex:1;min-width:0;font-size:18px;font-weight:700;font-family:inherit;color:var(--ink);
+    padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#fcfbf8;
   }
-  select{text-align:left;font-size:15px;appearance:none;background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7684' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+  select{font-size:15px;font-weight:500;text-align:left;appearance:none;padding-right:38px;
+    background-image:url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236d7787' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 15px center}
   input[type=text],input[type=tel],textarea{text-align:left;font-size:16px;font-weight:500}
-  textarea{resize:vertical;min-height:64px}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--point);outline-offset:1px;background:#fff}
-  .unit{font-size:14px;color:var(--sub);flex:none;width:32px}
-  .btn{width:100%;border:0;border-radius:14px;padding:17px;font-size:16.5px;font-weight:700;font-family:inherit;background:var(--point);color:#fff;cursor:pointer}
-  .btn:active{opacity:.85}
-  .btn:disabled{opacity:.55}
-  .btn.ghost{background:#fff;color:var(--point);border:1.5px solid var(--point);margin-top:10px}
-  #result{display:none}
-  #result.show{display:block}
-  .verdict{border-radius:16px;padding:20px 16px;margin-bottom:14px}
-  .verdict.short{background:var(--warn-soft);border:1px solid #fbd9bf}
-  .verdict.enough{background:var(--ok-soft);border:1px solid #c6e6ce}
-  .verdict .label{font-size:13.5px;font-weight:700;margin-bottom:4px}
+  textarea{resize:vertical;min-height:68px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 3px rgba(176,141,87,.13)}
+  input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input[type=number]{-moz-appearance:textfield}
+  .unit{font-size:13px;color:var(--sub);flex:none;width:34px;text-align:left}
+
+  .src{display:none;font-size:11px;color:var(--sub);line-height:1.65;margin:10px 0 0;
+       padding:11px 12px;background:#f7f4ee;border-radius:8px}
+
+  .nav{display:flex;gap:10px;margin-top:22px}
+  .btn{flex:1;border:0;border-radius:10px;padding:16px;font-size:15.5px;font-weight:700;
+       font-family:inherit;background:var(--navy);color:#fff;cursor:pointer;letter-spacing:-.01em}
+  .btn:active{opacity:.86}
+  .btn:disabled{opacity:.5}
+  .btn.line{background:#fff;color:var(--navy);border:1px solid #cfd6e2;flex:0 0 108px}
+
+  .verdict{border-radius:14px;padding:26px 20px;margin-bottom:16px;text-align:center}
+  .verdict.short{background:var(--warn-soft);border:1px solid #efd7cb}
+  .verdict.enough{background:var(--ok-soft);border:1px solid #cfe4d8}
+  .verdict .label{font-size:12px;font-weight:700;letter-spacing:.1em;margin-bottom:8px}
   .verdict.short .label{color:var(--warn)}
   .verdict.enough .label{color:var(--ok)}
-  .verdict .amount{font-size:30px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+  .verdict .amount{font-family:"Noto Serif KR",serif;font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1.15}
   .verdict.short .amount{color:var(--warn)}
   .verdict.enough .amount{color:var(--ok)}
-  .verdict .desc{font-size:13.5px;color:var(--sub);margin-top:8px}
-  .breakdown{list-style:none;margin:0;padding:0}
-  .breakdown li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-  .breakdown li:last-child{border-bottom:0}
-  .breakdown .name{color:var(--sub)}
-  .breakdown .name b{color:var(--ink);font-weight:600}
-  .breakdown .val{font-weight:700;white-space:nowrap}
-  .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;margin-top:4px;border-top:2px solid var(--ink);font-size:15px;font-weight:700}
-  .total .val{font-size:19px}
-  .note{font-size:12px;color:var(--sub);line-height:1.6;margin:14px 0 0}
-  .src{font-size:11.5px;color:var(--sub);line-height:1.6;margin:10px 0 0;padding-top:10px;border-top:1px dashed var(--line)}
-  .msg{font-size:13.5px;margin-top:12px;padding:11px 13px;border-radius:10px;display:none}
+  .verdict .desc{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.6}
+
+  ul.list{list-style:none;margin:0;padding:0}
+  ul.list li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #efece5;font-size:14px}
+  ul.list li:last-child{border-bottom:0}
+  ul.list .name{color:var(--sub)}
+  ul.list .name b{color:var(--ink);font-weight:700}
+  ul.list .val{font-weight:700;white-space:nowrap;letter-spacing:-.01em}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;margin-top:6px;
+         border-top:1.5px solid var(--navy);font-size:14px;font-weight:700}
+  .total .val{font-family:"Noto Serif KR",serif;font-size:20px}
+
+  .card h3{font-family:"Noto Serif KR",serif;font-size:15.5px;margin:0 0 14px;font-weight:700}
+  .note{font-size:11.5px;color:var(--sub);line-height:1.7;margin:14px 0 0}
+  .msg{font-size:13px;margin-top:12px;padding:11px 13px;border-radius:8px;display:none}
   .msg.ok{display:block;background:var(--ok-soft);color:var(--ok)}
   .msg.err{display:block;background:var(--warn-soft);color:var(--warn)}
-  footer{text-align:center;color:var(--sub);font-size:11.5px;padding:18px 8px 0;line-height:1.7}
+  footer{text-align:center;color:#a7a296;font-size:11px;padding:26px 10px 0;line-height:1.8;letter-spacing:.01em}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <h1>3대 질병 진단금,<br>지금으로 충분할까?</h1>
-    <p class="lead">몇 가지만 넣으면 필요한 금액과 지금 가진 진단금을 비교해 드립니다.</p>
-  </header>
-
-  <form id="form" class="card" autocomplete="off">
-    <h2 style="display:none"></h2>
-    <h2><span class="num">1</span>어떤 병을 생각하고 있나요</h2>
-
-    <div class="field">
-      <label for="disease">질병 선택
-        <span class="hint">고르면 평균 치료비가 자동으로 들어갑니다</span>
-      </label>
-      <select id="disease">
-        <option value="">직접 입력</option>
-      </select>
-      <p class="src" id="diseaseSrc" style="display:none"></p>
-    </div>
-
-    <div class="field">
-      <label for="treat">예상 치료비
-        <span class="hint">자동으로 들어온 금액을 고쳐도 됩니다</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
-        <span class="unit">만원</span>
-      </div>
-    </div>
-
-    <h2 style="margin-top:22px"><span class="num">2</span>지금 가진 진단금</h2>
-    <div class="field">
-      <label for="now">3대 질병 진단금
-        <span class="hint">가입한 보험의 진단금을 모두 더한 금액</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="now" inputmode="numeric" placeholder="0" min="0" step="any">
-        <span class="unit">만원</span>
-      </div>
-    </div>
-
-    <h2 style="margin-top:22px"><span class="num">3</span>치료 중에 드는 돈</h2>
-
-    <div class="field">
-      <label for="income">한 달 소득
-        <span class="hint">일을 못 하면 사라지는 돈</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="income" inputmode="numeric" placeholder="0" min="0" step="any">
-        <span class="unit">만원</span>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="monthly">한 달 생활비
-        <span class="hint">대출·보험료·공과금 등 고정 지출 포함</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="monthly" inputmode="numeric" placeholder="0" min="0" step="any">
-        <span class="unit">만원</span>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="care">한 달 간병비
-        <span class="hint">간병인·요양 보호 비용 (없으면 0)</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="care" inputmode="numeric" placeholder="0" min="0" step="any">
-        <span class="unit">만원</span>
-      </div>
-    </div>
-
-    <h2 style="margin-top:22px"><span class="num">4</span>기간과 물가</h2>
-
-    <div class="field">
-      <label for="months">치료·회복 기간
-        <span class="hint">일을 못 하고 지내는 기간</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="months" inputmode="numeric" placeholder="0" min="0" step="any">
-        <span class="unit">개월</span>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="rate">물가·의료비 상승률 (연)
-        <span class="hint">치료를 미룰수록 늘어나는 몫. 모르면 3% 그대로 두세요</span>
-      </label>
-      <div class="input-row">
-        <input type="number" id="rate" inputmode="decimal" value="3" min="0" max="20" step="0.5">
-        <span class="unit">%</span>
-      </div>
-    </div>
-
-    <button type="submit" class="btn" style="margin-top:20px">계산해 보기</button>
-  </form>
-
-  <div id="result">
-    <div id="verdict" class="verdict short">
-      <div class="label" id="verdictLabel">부족 금액</div>
-      <div class="amount"><span id="verdictAmount">0</span>만원</div>
-      <div class="desc" id="verdictDesc"></div>
-    </div>
-
-    <div class="card">
-      <h2>필요한 돈은 이렇게 나왔어요</h2>
-      <ul class="breakdown">
-        <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
-        <li><span class="name"><b>생활비</b> <span id="rMonths"></span></span><span class="val" id="rMonthly">0만원</span></li>
-        <li><span class="name"><b>간병비</b> <span id="rMonths2"></span></span><span class="val" id="rCare">0만원</span></li>
-        <li><span class="name"><b>그동안 못 버는 소득</b></span><span class="val" id="rIncome">0만원</span></li>
-      </ul>
-      <div class="total"><span>필요한 금액</span><span class="val" id="rNeed">0만원</span></div>
-    </div>
-
-    <div class="card">
-      <h2>지금 가진 것과 비교</h2>
-      <ul class="breakdown">
-        <li><span class="name"><b>필요한 금액</b></span><span class="val" id="cNeed">0만원</span></li>
-        <li><span class="name"><b>현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
-      </ul>
-      <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
-    </div>
-
-    <p class="note">
-      ※ 이 계산은 직접 넣은 가정값으로 만든 참고 자료입니다. 실제 보장 내용과 지급 조건은 가입하신 상품의 약관에 따릅니다.
-    </p>
-
-    <div class="card" id="counselCard">
-      <h2>부족하다면 상담을 신청해 보세요</h2>
-      <form id="counselForm" autocomplete="on">
-        <div class="field">
-          <label for="cName">이름</label>
-          <div class="input-row"><input type="text" id="cName" name="이름" placeholder="홍길동" maxlength="20"></div>
-        </div>
-        <div class="field">
-          <label for="cPhone">연락처</label>
-          <div class="input-row"><input type="tel" id="cPhone" name="연락처" placeholder="010-0000-0000" maxlength="20"></div>
-        </div>
-        <div class="field">
-          <label for="cMemo">궁금한 점 <span class="hint">생략해도 됩니다</span></label>
-          <textarea id="cMemo" name="궁금한점" maxlength="300" placeholder="예: 수술비까지 보장받고 싶어요"></textarea>
-        </div>
-        <button type="submit" class="btn" id="counselBtn" style="margin-top:6px">상담 신청 보내기</button>
-        <p class="msg" id="counselMsg"></p>
-        <p class="note">보낸 내용은 상담 목적으로만 사용합니다.</p>
-      </form>
-    </div>
+<header>
+  <div class="wrap">
+    <div class="brand">HERITAGE · 진단금 점검</div>
+    <h1>3대 질병 진단금,<br>지금으로 충분할까요?</h1>
+    <p class="lead">몇 가지만 입력하시면 필요한 금액과<br>지금 가진 진단금을 비교해 드립니다.</p>
   </div>
+</header>
 
-  <footer>계산 결과는 참고용이며, 보험금 지급을 보장하지 않습니다.</footer>
+<div class="wrap">
+  <main>
+    <div class="bar" id="bar"><i class="on"></i><i></i><i></i></div>
+
+    <form id="form" class="card" autocomplete="off">
+
+      <!-- STEP 1 -->
+      <section class="step on" data-step="1">
+        <div class="eyebrow">STEP 1</div>
+        <h2>걱정되는 질병을 골라 주세요</h2>
+        <p class="sub">질병을 고르면 평균 치료비가 자동으로 들어갑니다.</p>
+
+        <div class="field">
+          <label for="disease">질병</label>
+          <div class="input-row">
+            <select id="disease"><option value="">직접 입력</option></select>
+          </div>
+          <p class="src" id="diseaseSrc"></p>
+        </div>
+
+        <div class="field">
+          <label for="treat">예상 치료비 <span class="hint">자동으로 들어온 금액을 고치셔도 됩니다</span></label>
+          <div class="input-row">
+            <input type="number" id="treat" inputmode="numeric" placeholder="0" min="0" step="any">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn" data-next="2">다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section class="step" data-step="2">
+        <div class="eyebrow">STEP 2</div>
+        <h2>지금 가진 진단금은<br>얼마인가요?</h2>
+        <p class="sub">가입하신 보험의 3대 질병 진단금을 모두 더해 주세요.</p>
+
+        <div class="field">
+          <label for="now">3대 질병 진단금 합계</label>
+          <div class="input-row">
+            <input type="number" id="now" inputmode="numeric" placeholder="0" min="0" step="any">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn line" data-prev="1">이전</button>
+          <button type="button" class="btn" data-next="3">다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section class="step" data-step="3">
+        <div class="eyebrow">STEP 3</div>
+        <h2>치료를 받는 동안<br>나가는 돈입니다</h2>
+        <p class="sub">일을 못 하면 사라지는 소득도 함께 계산합니다.</p>
+
+        <div class="field">
+          <label for="income">한 달 소득 <span class="hint">일을 못 하면 사라지는 돈</span></label>
+          <div class="input-row">
+            <input type="number" id="income" inputmode="numeric" placeholder="0" min="0" step="any">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="monthly">한 달 생활비 <span class="hint">대출·보험료·공과금 등 고정 지출 포함</span></label>
+          <div class="input-row">
+            <input type="number" id="monthly" inputmode="numeric" placeholder="0" min="0" step="any">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="care">한 달 간병비 <span class="hint">간병인·요양 보호 비용 (없으면 0)</span></label>
+          <div class="input-row">
+            <input type="number" id="care" inputmode="numeric" placeholder="0" min="0" step="any">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn line" data-prev="2">이전</button>
+          <button type="button" class="btn" data-next="4">다음</button>
+        </div>
+      </section>
+
+      <!-- STEP 4 -->
+      <section class="step" data-step="4">
+        <div class="eyebrow">STEP 4</div>
+        <h2>얼마나 지날 것 같나요?</h2>
+        <p class="sub">치료를 미룰수록 의료비는 더 늘어납니다.</p>
+
+        <div class="field">
+          <label for="months">치료·회복 기간 <span class="hint">일을 못 하고 지내는 기간</span></label>
+          <div class="input-row">
+            <input type="number" id="months" inputmode="numeric" placeholder="0" min="0" step="any">
+            <span class="unit">개월</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="rate">물가·의료비 상승률 (연) <span class="hint">모르시면 3% 그대로 두세요</span></label>
+          <div class="input-row">
+            <input type="number" id="rate" inputmode="decimal" value="3" min="0" max="20" step="any">
+            <span class="unit">%</span>
+          </div>
+        </div>
+
+        <div class="nav">
+          <button type="button" class="btn line" data-prev="3">이전</button>
+          <button type="submit" class="btn" id="goBtn">결과 보기</button>
+        </div>
+      </section>
+    </form>
+
+    <div id="result" style="display:none">
+      <div id="verdict" class="verdict short">
+        <div class="label" id="verdictLabel">부족 금액</div>
+        <div class="amount"><span id="verdictAmount">0</span>만원</div>
+        <div class="desc" id="verdictDesc"></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>필요한 돈은 이렇게 나옵니다</h3>
+        <ul class="list">
+          <li><span class="name"><b>치료비</b> <span id="tYears"></span></span><span class="val" id="rTreat">0만원</span></li>
+          <li><span class="name"><b>생활비</b> <span id="rMonths"></span></span><span class="val" id="rMonthly">0만원</span></li>
+          <li><span class="name"><b>간병비</b> <span id="rMonths2"></span></span><span class="val" id="rCare">0만원</span></li>
+          <li><span class="name"><b>그동안 못 버는 소득</b></span><span class="val" id="rIncome">0만원</span></li>
+        </ul>
+        <div class="total"><span>필요한 금액</span><span class="val" id="rNeed">0만원</span></div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>지금 가진 것과 비교</h3>
+        <ul class="list">
+          <li><span class="name"><b>필요한 금액</b></span><span class="val" id="cNeed">0만원</span></li>
+          <li><span class="name"><b>현재 진단금</b></span><span class="val" id="cNow">0만원</span></li>
+        </ul>
+        <div class="total"><span id="cGapLabel">부족한 금액</span><span class="val" id="cGap">0만원</span></div>
+        <p class="note">이 계산은 직접 넣으신 가정값으로 만든 참고 자료입니다. 실제 보장 내용과 지급 조건은 가입하신 상품의 약관을 따릅니다.</p>
+      </div>
+
+      <div class="card" id="counselCard">
+        <h3>부족하다면 상담을 신청해 보세요</h3>
+        <form id="counselForm" autocomplete="on">
+          <div class="field">
+            <label for="cName">이름</label>
+            <div class="input-row"><input type="text" id="cName" name="이름" placeholder="홍길동" maxlength="20"></div>
+          </div>
+          <div class="field">
+            <label for="cPhone">연락처</label>
+            <div class="input-row"><input type="tel" id="cPhone" name="연락처" placeholder="010-0000-0000" maxlength="20"></div>
+          </div>
+          <div class="field">
+            <label for="cMemo">궁금하신 점 <span class="hint">생략하셔도 됩니다</span></label>
+            <textarea id="cMemo" name="궁금한점" maxlength="300" placeholder="예: 수술비까지 보장받고 싶어요"></textarea>
+          </div>
+          <div class="nav" style="margin-top:8px">
+            <button type="submit" class="btn" id="counselBtn">상담 신청 보내기</button>
+          </div>
+          <p class="msg" id="counselMsg"></p>
+          <p class="note">보내신 내용은 상담 목적으로만 사용합니다.</p>
+        </form>
+      </div>
+    </div>
+
+    <footer>계산 결과는 참고용이며, 보험금 지급을 보장하지 않습니다.</footer>
+  </main>
 </div>
 
 <script>
@@ -261,8 +316,27 @@
     if (!d){ src.style.display='none'; return; }
     document.getElementById('treat').value = Math.round(d.won / 10000);
     src.style.display = 'block';
-    src.textContent = '건강보험(급여분) 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분, 상병 ' + d.code +
-      '. 비급여·전액본인부담금·약값은 포함되지 않아 실제 환자 부담보다 적습니다. 출처: 건강보험심사평가원 보건의료빅데이터개방시스템.';
+    src.textContent = '건강보험(급여분) 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
+      '. 비급여·전액본인부담금·약값은 포함되지 않아 실제 부담보다 적습니다. 출처: 건강보험심사평가원 보건의료빅데이터개방시스템.';
+  });
+
+  // 스텝 이동
+  var bar = document.getElementById('bar');
+  function show(n){
+    document.querySelectorAll('.step').forEach(function(s){
+      s.classList.toggle('on', s.dataset.step === String(n));
+    });
+    Array.prototype.forEach.call(bar.children, function(el, i){
+      el.classList.toggle('on', i < Math.min(n, 3));
+    });
+    document.getElementById('result').style.display = 'none';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.querySelectorAll('[data-next]').forEach(function(b){
+    b.addEventListener('click', function(){ show(Number(b.dataset.next)); });
+  });
+  document.querySelectorAll('[data-prev]').forEach(function(b){
+    b.addEventListener('click', function(){ show(Number(b.dataset.prev)); });
   });
 
   var form = document.getElementById('form');
@@ -282,20 +356,21 @@
     var rate    = num('rate') / 100;
 
     if (treat + now + income + monthly + months === 0){
-      document.getElementById('treat').focus();
+      show(1);
+      setTimeout(function(){ document.getElementById('treat').focus(); }, 400);
       return;
     }
 
     var years = months / 12;
     var growth = Math.pow(1 + rate, years);
 
-    var treatFuture = treat * growth;
+    var treatFuture  = treat * growth;
     var monthlyTotal = monthly * months;
-    var careTotal = care * months;
-    var incomeLoss = income * months;
+    var careTotal    = care * months;
+    var incomeLoss   = income * months;
 
     var need = treatFuture + monthlyTotal + careTotal + incomeLoss;
-    var gap = need - now;
+    var gap  = need - now;
 
     set('rTreat', won(treatFuture));
     set('rMonthly', won(monthlyTotal));
@@ -325,18 +400,21 @@
       document.getElementById('cGapLabel').textContent = '남는 금액';
     }
 
-    document.getElementById('result').classList.add('show');
-    document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+    document.querySelectorAll('.step').forEach(function(s){ s.classList.remove('on'); });
+    Array.prototype.forEach.call(bar.children, function(el){ el.classList.remove('on'); });
+    var res = document.getElementById('result');
+    res.style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
   });
 
-  // 상담 신청 — FormSubmit을 통해 메일로 전송
+  // 상담 신청
   var cf = document.getElementById('counselForm');
   var cb = document.getElementById('counselBtn');
   var cm = document.getElementById('counselMsg');
 
   cf.addEventListener('submit', function(e){
     e.preventDefault();
-    var name = document.getElementById('cName').value.trim();
+    var name  = document.getElementById('cName').value.trim();
     var phone = document.getElementById('cPhone').value.trim();
 
     cm.className = 'msg err';
@@ -364,7 +442,7 @@
       body: JSON.stringify(payload)
     }).then(function(r){ return r.json(); }).then(function(){
       cm.className = 'msg ok';
-      cm.textContent = '상담 신청을 보냈습니다. 곧 연락드릴게요.';
+      cm.textContent = '상담 신청을 보냈습니다. 곧 연락드리겠습니다.';
       cf.reset();
     }).catch(function(){
       cm.className = 'msg err';
