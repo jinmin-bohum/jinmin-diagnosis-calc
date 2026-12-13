@@ -306,9 +306,10 @@
     brain: { label:'뇌혈관 질환 진단금', range:'뇌경색·뇌출혈 등 뇌혈관 질환' },
     heart: { label:'심장 질환 진단금', range:'급성심근경색 등 심장 질환' }
   };
+  var HEART = ['I20','I21','I22','I23','I24','I25'];
   function groupOf(code){
     if (code.charAt(0) === 'C') return 'cancer';
-    if (code.charAt(0) === 'I' && (code === 'I21' || code === 'I22')) return 'heart';
+    if (HEART.indexOf(code) >= 0) return 'heart';
     return 'brain';
   }
   var sel = document.getElementById('disease');
