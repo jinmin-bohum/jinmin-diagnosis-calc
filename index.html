@@ -300,6 +300,16 @@
     {name:'급성심근경색',    code:'I21', won:17776962}
   ];
 
+  var GROUP = {
+    cancer:{ label:'암 진단금', range:'위암·폐암·대장암·유방암·갑상선암 등 암 전체' },
+    brain: { label:'뇌혈관 질환 진단금', range:'뇌경색·뇌출혈 등 뇌혈관 질환' },
+    heart: { label:'심장 질환 진단금', range:'급성심근경색 등 심장 질환' }
+  };
+  function groupOf(code){
+    if (code.charAt(0) === 'C') return 'cancer';
+    if (code.charAt(0) === 'I' && (code === 'I21' || code === 'I22')) return 'heart';
+    return 'brain';
+  }
   var sel = document.getElementById('disease');
   DISEASES.forEach(function(d, i){
     var o = document.createElement('option');
@@ -311,8 +321,18 @@
   var src = document.getElementById('diseaseSrc');
   sel.addEventListener('change', function(){
     var d = DISEASES[Number(sel.value)];
-    if (!d){ src.style.display='none'; return; }
+    if (!d){
+      src.style.display='none';
+      document.getElementById('nowLabel').innerHTML = '진단금 합계';
+      document.getElementById('nowSub').textContent = '가입한 보험의 진단금을 다 더해 주세요.';
+      document.getElementById('nowTitle').innerHTML = '지금 가진 진단금은<br>얼마예요?';
+      return;
+    }
     document.getElementById('treat').value = Math.round(d.won / 10000);
+    var g = GROUP[groupOf(d.code)];
+    document.getElementById('nowLabel').innerHTML = g.label + ' <span class="hint">' + g.range + ' 보장 금액을 다 더해 주세요</span>';
+    document.getElementById('nowSub').textContent = '고르신 ' + d.name + '에 해당하는 진단금만 넣어 주세요. 암·뇌·심장을 합치지 않습니다.';
+    document.getElementById('nowTitle').innerHTML = d.name + ' 진단금은<br>얼마예요?';
     src.style.display = 'block';
     src.textContent = '건강보험 급여분 1인당 입원진료비 ' + d.won.toLocaleString('ko-KR') + '원 · 2025년 심사분 · 상병 ' + d.code +
       '\n비급여·전액본인부담·약값은 빠져 있어 실제 부담보다 적어요. 출처: 건강보험심사평가원.';
