@@ -331,6 +331,15 @@
       </div>
 
       <div class="field">
+        <label>몇 년 동안 납입할까요? <span class="hint">달러연금은 3년·5년·10년 납이 있어요</span></label>
+        <div class="chips" id="pPayChips">
+          <button type="button" class="chip" data-val="3">3년</button>
+          <button type="button" class="chip" data-val="5">5년</button>
+          <button type="button" class="chip on" data-val="10">10년</button>
+        </div>
+      </div>
+
+      <div class="field">
         <label for="pStart">몇 살부터 연금을 받고 싶어요?</label>
         <div class="ibox">
           <input type="number" id="pStart" inputmode="numeric" placeholder="65" min="45" max="90">
@@ -383,7 +392,8 @@
       <div class="card">
         <h3>한눈에 보기</h3>
         <ul class="list">
-          <li><span class="name"><b>모으는 기간</b></span><span class="val" id="pAccPeriod">0년</span></li>
+          <li><span class="name"><b>납입 기간</b></span><span class="val" id="pPayPeriod">0년</span></li>
+          <li><span class="name"><b>납입 끝나고 연금 시작까지</b></span><span class="val" id="pDeferPeriod">0년</span></li>
           <li><span class="name"><b>총 넣는 원금</b></span><span class="val" id="pTotalPaid">0만원</span></li>
           <li><span class="name"><b>연금 시작 시 필요 목돈</b></span><span class="val" id="pTargetFV">0만원</span></li>
           <li><span class="name"><b>총 받는 연금 합계</b></span><span class="val" id="pTotalRecv">0만원</span></li>
@@ -823,7 +833,8 @@
   var pAgeEl = document.getElementById('pAge');
   var pStartEl = document.getElementById('pStart');
   var pTargetEl = document.getElementById('pTarget');
-  var pPayYears = 20;
+  var pPayYears = 10;
+  var pRecvYears = 20;
 
   function bindChips(wrapId, inputEl, onPick){
     var btns = document.querySelectorAll('#' + wrapId + ' .chip');
@@ -844,7 +855,8 @@
   }
   bindChips('pStartChips', pStartEl);
   bindChips('pTargetChips', pTargetEl);
-  bindChips('pYearChips', null, function(v){ pPayYears = v; });
+  bindChips('pYearChips', null, function(v){ pRecvYears = v; });
+  bindChips('pPayChips', null, function(v){ pPayYears = v; });
 
   pStartEl.value = '65';
   pTargetEl.value = '200';
@@ -867,22 +879,31 @@
       pm.className = 'msg err'; pm.textContent = '매달 받고 싶은 연금액을 넣어 주세요.'; pTargetEl.focus(); return;
     }
 
-    var accYears = startAge - age;
-    var N = accYears * 12;
-    var M = pPayYears * 12;
+    var minStart = Math.max(age + 20, 45);
+    if (startAge < minStart){
+      pm.className = 'msg err';
+      pm.textContent = '이 상품은 연금 시작 나이가 ' + minStart + '세부터예요. 그보다 크게 넣어 주세요.';
+      pStartEl.focus(); return;
+    }
+
+    var payMonths = pPayYears * 12;
+    var deferYears = startAge - (age + pPayYears);
+    var deferMonths = deferYears * 12;
+    var M = pRecvYears * 12;
     var r = AIA_RATE.monthly / 100;
     var i = Math.pow(1 + r, 1 / 12) - 1;
 
     var fv = target * ((1 - Math.pow(1 + i, -M)) / i);
-    var monthlySave = fv * (i / (Math.pow(1 + i, N) - 1));
-    var totalPaid = monthlySave * N;
+    var monthlySave = fv / (((Math.pow(1 + i, payMonths) - 1) / i) * Math.pow(1 + i, deferMonths));
+    var totalPaid = monthlySave * payMonths;
     var totalRecv = target * M;
 
     var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
     document.getElementById('pMonthlyAmt').textContent = fmt(monthlySave);
     document.getElementById('pVerdictDesc').textContent =
-      accYears + '년 동안 모으면 ' + startAge + '세부터 ' + pPayYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
-    document.getElementById('pAccPeriod').textContent = accYears + '년 (' + N + '개월)';
+      pPayYears + '년 동안 납입하면 ' + startAge + '세부터 ' + pRecvYears + '년간 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
+    document.getElementById('pPayPeriod').textContent = pPayYears + '년 (' + payMonths + '개월)';
+    document.getElementById('pDeferPeriod').textContent = deferYears > 0 ? (deferYears + '년 (' + deferMonths + '개월)') : '없음';
     document.getElementById('pTotalPaid').textContent = fmt(totalPaid) + '만원';
     document.getElementById('pTargetFV').textContent = fmt(fv) + '만원';
     document.getElementById('pTotalRecv').textContent = fmt(totalRecv) + '만원';
@@ -921,9 +942,10 @@
       '이름': name,
       '연락처': phone,
       '궁금한점': document.getElementById('pMemo').value.trim(),
+      '납입기간': pPayYears + '년',
       '현재나이': pAgeEl.value + '세',
       '연금시작나이': pStartEl.value + '세',
-      '수령기간': pPayYears + '년',
+      '수령기간': pRecvYears + '년',
       '희망월연금': pTargetEl.value + '만원',
       '월납입예시액': '매달 ' + document.getElementById('pMonthlyAmt').textContent + '만원',
       '적용이율': '연 ' + AIA_RATE.monthly + '% (' + AIA_RATE.month + ' AIA 달러연금 공시이율)',
