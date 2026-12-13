@@ -304,7 +304,7 @@
   ];
 
   var GROUP = {
-    cancer:{ label:'암 진단금', range:'일반암 진단금만', sub:'일반암 진단금만 넣어 주세요. 소액암(갑상선암 등) 진단금은 빼 주세요.' },
+    cancer:{ label:'암 진단금', range:'일반암 진단금', sub:'가입한 보험의 일반암 진단금을 더해 주세요.' },
     brain: { label:'뇌혈관 질환 진단금', range:'뇌혈관 진단금만', sub:'가입한 보험의 뇌혈관 질환 진단금을 더해 주세요.' },
     heart: { label:'심장 질환 진단금', range:'심장 질환 진단금만', sub:'가입한 보험의 심장 질환 진단금을 더해 주세요.' }
   };
@@ -340,9 +340,9 @@
     document.getElementById('nowTitle').innerHTML = g.label + '은<br>얼마예요?';
     var note = document.getElementById('nowNote');
     if (d.code === 'C73'){
-      note.textContent = '갑상선암은 소액암으로 분류하는 상품이 많습니다. 일반암 진단금의 10~20%만 지급되는 경우가 많아, 일반암 진단금과 따로 더하지 않습니다.';
+      note.textContent = '갑상선암은 소액암으로 분류하는 상품이 많습니다.';
     } else if (d.code.charAt(0) === 'C'){
-      note.textContent = d.name + '은 일반암으로 분류됩니다. 소액암 진단금(일반암의 10~20%)은 더하지 말고 일반암 진단금만 넣어 주세요.';
+      note.textContent = d.name + '은 일반암으로 분류됩니다.';
     } else if (groupOf(d.code) === 'brain'){
       note.textContent = d.name + '은 뇌혈관 질환으로 분류됩니다.';
     } else {
