@@ -397,9 +397,9 @@
         <ul class="list">
           <li><span class="name"><b>납입 기간</b></span><span class="val" id="pPayPeriod">0년</span></li>
           <li><span class="name"><b>납입 끝나고 연금 시작까지</b></span><span class="val" id="pDeferPeriod">0년</span></li>
-          <li><span class="name"><b>총 넣는 원금</b></span><span class="val" id="pTotalPaid">0만원</span></li>
-          <li><span class="name"><b>연금 시작 시 필요 목돈</b></span><span class="val" id="pTargetFV">0만원</span></li>
-          <li><span class="name"><b>총 받는 연금 합계</b></span><span class="val" id="pTotalRecv">0만원</span></li>
+          <li><span class="name"><b>총 넣는 원금</b></span><span class="val" id="pTotalPaid">0</span></li>
+          <li><span class="name"><b>연금 시작 시 필요 목돈</b></span><span class="val" id="pTargetFV">0</span></li>
+          <li><span class="name"><b>총 받는 연금 합계</b></span><span class="val" id="pTotalRecv">0</span></li>
           <li><span class="name"><b>적용 이율</b> <span class="hint" id="pRateHint" style="display:inline"></span></span><span class="val" id="pRateVal">연 5.31%</span></li>
         </ul>
         <p class="note" id="pRateNote"></p>
@@ -908,6 +908,14 @@
     var totalRecv = target * M;
 
     var fmt = function(n){ return Math.round(n).toLocaleString('ko-KR'); };
+    var big = function(n){
+      n = Math.round(n);
+      if (n >= 10000){
+        var eok = Math.floor(n / 10000), man = n % 10000;
+        return eok.toLocaleString('ko-KR') + '억' + (man ? ' ' + man.toLocaleString('ko-KR') + '만' : '') + '원';
+      }
+      return fmt(n) + '만원';
+    };
     document.getElementById('pMonthlyAmt').textContent = fmt(isLump ? lumpSum : monthlySave);
     document.getElementById('pAmountPrefix').textContent = isLump ? '지금 한 번에 ' : '매달 ';
     document.getElementById('pVerdictLabel').textContent = isLump ? '목표 연금을 위한 일시납 예시' : '목표 연금을 위한 월 납입 예시';
@@ -916,9 +924,9 @@
       : pPayYears + '년 동안 납입하면 ' + startAge + '세부터 ' + (pFixedYears ? pFixedYears + '년 확정으로' : pEndAge + '세까지(종신)') + ' 매달 ' + fmt(target) + '만원씩 받을 수 있어요.';
     document.getElementById('pPayPeriod').textContent = isLump ? '일시납' : (pPayYears + '년 (' + payMonths + '개월)');
     document.getElementById('pDeferPeriod').textContent = deferYears > 0 ? (deferYears + '년 (' + deferMonths + '개월)') : '없음';
-    document.getElementById('pTotalPaid').textContent = fmt(totalPaid) + '만원';
-    document.getElementById('pTargetFV').textContent = fmt(fv) + '만원';
-    document.getElementById('pTotalRecv').textContent = fmt(totalRecv) + '만원';
+    document.getElementById('pTotalPaid').textContent = big(totalPaid);
+    document.getElementById('pTargetFV').textContent = big(fv);
+    document.getElementById('pTotalRecv').textContent = big(totalRecv);
     document.getElementById('pRateVal').textContent = '연 ' + AIA_RATE.monthly + '%';
     document.getElementById('pRateHint').textContent = '(' + AIA_RATE.month + ' 기준)';
     document.getElementById('pRateNote').textContent =
