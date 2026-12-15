@@ -395,8 +395,8 @@
       <div class="field" id="pLumpField" style="display:none">
         <label>이율확정형을 골라 주세요 <span class="hint">일시납 전용</span></label>
         <div class="chips" id="pLumpChips">
-          <button type="button" class="chip on" data-val="6.27">10년 확정 (연 6.27%)</button>
-          <button type="button" class="chip" data-val="6.05">20년 확정 (연 6.05%)</button>
+          <button type="button" class="chip on" data-term="10">10년 확정 (연 <span class="chipRate"></span>%)</button>
+          <button type="button" class="chip" data-term="20">20년 확정 (연 <span class="chipRate"></span>%)</button>
         </div>
       </div>
 
@@ -460,7 +460,7 @@
           <li><span class="name"><b>총 넣는 원금</b></span><span class="val" id="pTotalPaid">0</span></li>
           <li><span class="name"><b>연금 시작 시 필요 목돈</b></span><span class="val" id="pTargetFV">0</span></li>
           <li><span class="name"><b>총 받는 연금 합계</b></span><span class="val" id="pTotalRecv">0</span></li>
-          <li><span class="name"><b>적용 이율</b> <span class="hint" id="pRateHint" style="display:inline"></span></span><span class="val" id="pRateVal">연 5.31%</span></li>
+          <li><span class="name"><b>적용 이율</b> <span class="hint" id="pRateHint" style="display:inline"></span></span><span class="val" id="pRateVal"></span></li>
         </ul>
         <p class="note" id="pRateNote"></p>
       </div>
@@ -911,7 +911,9 @@
   var pRecvYears = 20;
   var pEndAge = 100;
   var pFixedYears = null;
-  var pLumpRate = AIA_RATE.lump10;
+  var pLumpTerm = 10;              // 일시납 이율확정형 기간(10년/20년)
+  var pLumpRate = AIA_RATE.lump10; // 일시납 계산 이율은 항상 AIA_RATE에서 읽는다
+  function rateText(v){ return String(v); }  // 반올림 없이 AIA_RATE 값 그대로 보여 준다
 
   function bindChips(wrapId, inputEl, onPick){
     var btns = document.querySelectorAll('#' + wrapId + ' .chip');
@@ -920,7 +922,7 @@
         btns.forEach(function(x){ x.classList.remove('on'); });
         b.classList.add('on');
         if (inputEl) inputEl.value = b.dataset.val;
-        if (onPick) onPick(Number(b.dataset.val));
+        if (onPick) onPick(Number(b.dataset.val), b);
       });
     });
     if (inputEl){
@@ -937,10 +939,23 @@
     pPayYears = v;
     document.getElementById('pLumpField').style.display = (v === 0) ? 'block' : 'none';
   });
-  bindChips('pLumpChips', null, function(v){ pLumpRate = v; });
+  // 일시납 이율확정형 칩: 표시 문구와 계산 이율을 AIA_RATE 하나에서 채운다.
+  // (공시이율이 바뀌면 scripts/update_annuity_rate.py가 AIA_RATE만 고쳐도 3개 페이지가 함께 바뀐다)
+  document.querySelectorAll('#pLumpChips .chip').forEach(function(b){
+    var term = Number(b.dataset.term) === 20 ? 20 : 10;
+    var r = (term === 20) ? AIA_RATE.lump20 : AIA_RATE.lump10;
+    b.dataset.val = r;
+    var span = b.querySelector('.chipRate');
+    if (span) span.textContent = rateText(r);
+  });
+  bindChips('pLumpChips', null, function(v, b){
+    pLumpTerm = (b && Number(b.dataset.term) === 20) ? 20 : 10;
+    pLumpRate = v;
+  });
 
   pStartEl.value = '65';
   pTargetEl.value = '200';
+  document.getElementById('pRateVal').textContent = '연 ' + rateText(AIA_RATE.monthly) + '%';
 
   document.getElementById('pCalcBtn').addEventListener('click', function(){
     var age = parseInt(pAgeEl.value, 10);
@@ -1004,14 +1019,14 @@
     document.getElementById('pTotalPaid').textContent = big(totalPaid);
     document.getElementById('pTargetFV').textContent = big(fv);
     document.getElementById('pTotalRecv').textContent = big(totalRecv);
-    document.getElementById('pRateVal').textContent = '연 ' + rate + '%' + (isLump ? ' (' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') + ' 확정)' : '');
+    document.getElementById('pRateVal').textContent = '연 ' + rateText(rate) + '%' + (isLump ? ' (' + pLumpTerm + '년 확정)' : '');
     document.getElementById('pRateHint').textContent = '(' + AIA_RATE.month + ' 기준)';
     document.getElementById('pRateNote').textContent = isLump
-      ? '※ ' + AIA_RATE.month + ' 기준 ' + (pLumpRate === AIA_RATE.lump10 ? '10년' : '20년') +
-        ' 이율확정형 공시이율 연 ' + pLumpRate + '%를 단순 복리로 계산한 예시예요. 확정기간이 지나면 이후 공시이율이 적용되고, 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (' + AIA_RATE.date + ' 기준)'
-      : '※ ' + AIA_RATE.month + ' 기준 공시이율 연 ' + AIA_RATE.monthly +
+      ? '※ ' + AIA_RATE.month + ' 기준 ' + pLumpTerm +
+        '년 이율확정형 공시이율 연 ' + rateText(pLumpRate) + '%를 단순 복리로 계산한 예시예요. 확정기간이 지나면 이후 공시이율이 적용되고, 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (' + AIA_RATE.date + ' 기준)'
+      : '※ ' + AIA_RATE.month + ' 기준 공시이율 연 ' + rateText(AIA_RATE.monthly) +
         '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
-        AIA_RATE.lump10 + '%, 20년형 연 ' + AIA_RATE.lump20 + '% · ' + AIA_RATE.date + ' 기준)';
+        rateText(AIA_RATE.lump10) + '%, 20년형 연 ' + rateText(AIA_RATE.lump20) + '% · ' + AIA_RATE.date + ' 기준)';
 
     document.getElementById('pFormCard').style.display = 'none';
     document.getElementById('pResult').style.display = 'block';

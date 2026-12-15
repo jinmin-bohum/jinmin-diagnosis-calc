@@ -1,13 +1,21 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""AIA 공시실에서 달러연금 공시이율을 읽어 index.html의 AIA_RATE를 갱신한다.
+"""AIA 공시실에서 달러연금 공시이율을 읽어 세 페이지의 AIA_RATE를 갱신한다.
+
+  index.html  (진민 님 메인 계산기)
+  juwon/index.html  (김주원 님 전용)
+  jinseok/index.html (박진석 님 전용)
+
+세 페이지 모두 같은 `var AIA_RATE = { ... };` 한 줄에서 이율을 읽으므로,
+이 스크립트가 세 파일의 AIA_RATE를 같은 값으로 맞춘다. 개인 페이지가 아직 없는
+체크아웃에서는 그 파일만 건너뛴다.
 
 - 표준 라이브러리만 사용한다 (외부 패키지 금지).
 - GitHub Actions(.github/workflows/annuity-rate.yml)에서 매월 1일·16일 09:10 KST에 실행된다.
 
 종료코드
-  0 : 값이 같아 변경 없음, 또는 값이 바뀌어 index.html을 고침
-  1 : 수집·파싱 실패 (index.html은 건드리지 않음)
+  0 : 값이 같아 변경 없음, 또는 값이 바뀌어 페이지를 고침
+  1 : 수집·파싱 실패 (페이지는 건드리지 않음), 또는 AIA_RATE 객체를 찾지 못함
 """
 
 import re
@@ -22,7 +30,12 @@ URL = (
     "https://mypage.aia.co.kr/AIAHomepage/disclosure/our-products/"
     "interest-rate/interest-rate-linked.do"
 )
-INDEX_PATH = Path(__file__).resolve().parent.parent / "index.html"
+BASE_DIR = Path(__file__).resolve().parent.parent
+INDEX_PATHS = [
+    Path("index.html"),
+    Path("juwon") / "index.html",
+    Path("jinseok") / "index.html",
+]
 USER_AGENT = "Mozilla/5.0 (compatible; jinmin-diagnosis-calc rate bot)"
 
 MONTHLY_KEYWORD = "매월준비하는"          # (무) AIA 글로벌 (파워) 매월준비하는 미국달러 연금보험
@@ -268,28 +281,47 @@ def main():
     page = fetch(URL)
     rates = read_rates(page)
 
-    if not INDEX_PATH.exists():
-        fail("index.html을 찾지 못했습니다: %s" % INDEX_PATH)
-    html = INDEX_PATH.read_text(encoding="utf-8")
-    match = RATE_OBJECT_RE.search(html)
-    if not match:
-        fail("index.html에서 var AIA_RATE = { ... }; 를 찾지 못했습니다")
+    targets = []
+    for rel in INDEX_PATHS:
+        path = BASE_DIR / rel
+        if path.is_file():
+            targets.append((rel, path))
+        else:
+            print("건너뜀: %s 이(가) 없습니다" % rel)
+    if not targets:
+        fail("갱신할 index.html을 하나도 찾지 못했습니다: %s" % BASE_DIR)
 
-    current = " ".join(match.group(2).split())
     updated = "{ " + render(rates) + " }"
-    if current == " ".join(updated.split()):
-        print("변경 없음: index.html의 AIA_RATE가 이미 공시실 값과 같습니다")
-        return 0
+    dry_run = "--dry-run" in sys.argv
+    changed, broken = [], []
 
-    print("현재 값: " + current)
-    print("새 값  : " + updated)
-    if "--dry-run" in sys.argv:
+    for rel, path in targets:
+        html = path.read_text(encoding="utf-8")
+        match = RATE_OBJECT_RE.search(html)
+        if not match:
+            broken.append(str(rel))
+            print("주의: %s에서 var AIA_RATE = { ... }; 를 찾지 못했습니다" % rel)
+            continue
+        current = " ".join(match.group(2).split())
+        if current == " ".join(updated.split()):
+            print("변경 없음: %s" % rel)
+            continue
+        print("%s 현재: %s" % (rel, current))
+        print("%s 새 값 : %s" % (rel, updated))
+        if dry_run:
+            continue
+        path.write_text(html[: match.start(2)] + updated + html[match.end(2):], encoding="utf-8")
+        changed.append(str(rel))
+        print("%s의 AIA_RATE를 고쳤습니다" % rel)
+
+    if broken:
+        fail("AIA_RATE 객체를 찾지 못한 파일이 있습니다: %s" % ", ".join(broken))
+    if dry_run:
         print("--dry-run: 파일을 고치지 않았습니다")
-        return 0
-
-    new_html = html[: match.start(2)] + updated + html[match.end(2):]
-    INDEX_PATH.write_text(new_html, encoding="utf-8")
-    print("index.html의 AIA_RATE를 고쳤습니다")
+    elif changed:
+        print("고친 파일 %d곳: %s" % (len(changed), ", ".join(changed)))
+    else:
+        print("변경 없음: 세 페이지의 AIA_RATE가 이미 공시실 값과 같습니다")
     return 0
 
 
