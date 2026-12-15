@@ -31,12 +31,12 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          if git diff --quiet -- index.html; then
+          if git diff --quiet -- index.html juwon/index.html jinseok/index.html; then
             echo "index.html 변경 없음 - 커밋하지 않습니다"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html
+          git add index.html juwon/index.html jinseok/index.html
           git commit -m "Update AIA annuity rates"
           git push
