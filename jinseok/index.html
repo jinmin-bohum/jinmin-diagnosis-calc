@@ -74,12 +74,18 @@
   .verdict{border-radius:22px;padding:28px 20px;margin-bottom:14px;text-align:center}
   .verdict.short{background:var(--hot-soft)}
   .verdict.enough{background:var(--cool-soft)}
+  .verdict.warn{background:#fff6e3}
+  .verdict.unknown{background:#f1edff}
   .verdict .label{font-size:13px;font-weight:800;margin-bottom:10px}
   .verdict.short .label{color:var(--hot)}
   .verdict.enough .label{color:var(--cool)}
+  .verdict.warn .label{color:#b26a00}
+  .verdict.unknown .label{color:#5b4bff}
   .verdict .amount{font-size:42px;font-weight:900;letter-spacing:-.045em;line-height:1.1}
   .verdict.short .amount{color:var(--hot)}
   .verdict.enough .amount{color:var(--cool)}
+  .verdict.warn .amount{color:#b26a00}
+  .verdict.unknown .amount{color:#5b4bff}
   .verdict .amount span{font-size:19px;font-weight:800;letter-spacing:-.02em}
   .verdict .desc{font-size:13px;color:var(--sub);margin-top:12px;line-height:1.6}
 
@@ -157,6 +163,44 @@
   .pickcard:active .arrow{background:var(--v1);color:#fff}
   .backbar{padding:16px 0 0}
   .backbtn{border:0;background:transparent;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--sub);cursor:pointer;padding:6px 0;letter-spacing:-.02em}
+
+  /* ---- 간병비 점검 ---- */
+  .pickcard.care .ico{background:linear-gradient(150deg,#e2f8ee,#c2efdb)}
+  .pickcard.care .tag{color:#0a8a60}
+  .optwrap{display:grid;gap:8px}
+  .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#f7f8fc;border:1.5px solid transparent;border-radius:16px;padding:12px 13px;font-family:inherit;cursor:pointer;transition:.12s}
+  .opt .dot{width:20px;height:20px;border-radius:99px;border:2px solid #c5cad9;background:#fff;flex:none;display:grid;place-items:center;transition:.12s}
+  .opt.on{border-color:var(--v1);background:#f3f1ff}
+  .opt.on .dot{border-color:var(--v1)}
+  .opt.on .dot::after{content:"";width:10px;height:10px;border-radius:99px;background:var(--v1)}
+  .opt .otxt{flex:1;min-width:0}
+  .opt .otxt b{display:block;font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .opt .otxt small{display:block;font-size:11.5px;color:var(--sub);line-height:1.45;margin-top:2px;font-weight:600}
+  .opt .price{flex:none;font-size:14px;font-weight:900;letter-spacing:-.02em;color:var(--ink)}
+  .dchips{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+  .dchip{display:flex;align-items:center;justify-content:space-between;gap:6px;border:1.5px solid var(--line);background:#f7f8fc;border-radius:14px;padding:10px 11px;font-family:inherit;cursor:pointer;text-align:left;transition:.12s}
+  .dchip .dt{min-width:0}
+  .dchip .dt b{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+  .dchip .dt small{display:block;font-size:10.5px;color:var(--sub);font-weight:600;margin-top:1px}
+  .dchip em{font-style:normal;flex:none;font-size:13px;font-weight:900;color:var(--v1);letter-spacing:-.02em}
+  .dchip.on{border-color:var(--v1);background:var(--v1)}
+  .dchip.on .dt b,.dchip.on em{color:#fff}
+  .dchip.on .dt small{color:rgba(255,255,255,.78)}
+  .freenote{font-size:12px;line-height:1.6;color:#7a5200;background:#fff8e6;border-radius:12px;padding:11px 13px;margin:10px 0 0;font-weight:600}
+  .signal{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 11px;border-radius:999px;font-weight:900;font-size:14px;letter-spacing:-.02em;margin:0 0 12px}
+  .signal .lamps{display:inline-flex;gap:4px}
+  .signal .lamps i{width:10px;height:10px;border-radius:99px;display:block;background:#c9cddb;opacity:.35}
+  .signal.safe{background:#e6f8f0;color:#08835a}
+  .signal.safe .lamps i:nth-child(3){background:#0aa06e;opacity:1;box-shadow:0 0 0 3px rgba(10,160,110,.18)}
+  .signal.warn{background:#fff4dc;color:#a66300}
+  .signal.warn .lamps i:nth-child(2){background:#f59e0b;opacity:1;box-shadow:0 0 0 3px rgba(245,158,11,.20)}
+  .signal.danger{background:#ffe9ea;color:#d62f3d}
+  .signal.danger .lamps i:nth-child(1){background:#f04452;opacity:1;box-shadow:0 0 0 3px rgba(240,68,82,.18)}
+  .signal.unknown{background:#efeaff;color:#5b4bff}
+  .signal.unknown .lamps i{background:#b9b0ff;opacity:.85}
+  .sigcmt{font-size:13px;font-weight:700;color:#3b3f4d;line-height:1.55;margin:12px 0 0}
+  .btn.save{background:#efeaff;color:#5b4bff}
+  .btn.share{background:#f0f1f8;color:#5f6577;font-size:13px;padding:12px;margin-top:8px;width:100%}
 </style>
 </head>
 <body>
@@ -181,9 +225,15 @@
         <span class="txt"><span class="tag">노후 준비</span><b>연금 역산 계산기</b><span>받고 싶은 연금에 매달 얼마씩 준비하면 되는지 계산해요</span></span>
         <span class="arrow">›</span>
       </button>
+
+      <button type="button" class="pickcard care" id="pickCare">
+        <span class="ico">🛏️</span>
+        <span class="txt"><span class="tag">간병비</span><b>노후 간병비 점검</b><span>입원하면 드는 간병비와 내 간병인 특약을 비교해요</span></span>
+        <span class="arrow">›</span>
+      </button>
     </div>
 
-    <p class="home-note"><b>2026.12</b> 기준 자료로 계산합니다<br>평균 치료비는 건강보험심사평가원 1차 자료를 씁니다</p>
+    <p class="home-note"><b>2026.12</b> 기준 자료로 계산합니다<br>치료비·입원일수는 건강보험심사평가원, 간병비 시세는 보건복지부 1차 자료를 씁니다</p>
   </div>
 
   <div id="diagApp" style="display:none">
@@ -311,13 +361,15 @@
 
   <div id="result" style="display:none">
     <div class="nav" style="margin-top:0">
-      <button type="button" class="btn line" id="recalcBtn">값 고치기</button>
-      <button type="button" class="btn line" id="restartBtn">처음부터</button>
+      <button type="button" class="btn line" id="recalcBtn" style="flex:1">값 고치기</button>
+      <button type="button" class="btn line" id="restartBtn" style="flex:1">처음부터</button>
     </div>
     <p class="src" id="resultSrc" style="display:block"></p>
     <div id="verdict" class="verdict short">
+      <div class="signal unknown" id="diagSignal"><span class="lamps"><i></i><i></i><i></i></span><b id="diagSignalLabel">확인 필요</b></div>
       <div class="label" id="verdictLabel">부족 금액</div>
       <div class="amount"><span id="verdictAmount">0</span><span>만원</span></div>
+      <p class="sigcmt" id="diagSignalCmt"></p>
       <div class="desc" id="verdictDesc"></div>
     </div>
 
@@ -357,7 +409,10 @@
     <div class="card" id="counselCard">
       <h3>부족하다면 상담 신청</h3>
       <p class="sub" style="margin-top:-6px">부족하지 않아도, 다른 보장이 궁금하면 물어보세요.</p>
-      <button type="button" class="btn line" id="copyResultBtn" style="flex:none;width:100%;margin-bottom:9px">계산 결과 복사하기</button>
+      <button type="button" class="btn save" id="diagSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+      <button type="button" class="btn share" id="diagShareImg" style="display:none">가족에게 공유하기</button>
+      <p class="note" id="diagImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+      <button type="button" class="btn line" id="copyResultBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
       <a class="btn" href="https://naver.me/5Vxw3Zhp" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
       <p class="note" id="copyResultMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
       <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 병명이나 진단 내용은 적지 마세요. 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
@@ -468,13 +523,119 @@
       <div class="card">
         <h3>이 조건으로 맞춤 설계 받아보기</h3>
         <p class="sub" style="margin-top:-6px">실제 상품 기준 정확한 예시표와 환급률을 보내드려요.</p>
-        <button type="button" class="btn line" id="copyPensionBtn" style="flex:none;width:100%;margin-bottom:9px">계산 결과 복사하기</button>
+        <button type="button" class="btn save" id="pSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+        <button type="button" class="btn share" id="pShareImg" style="display:none">가족에게 공유하기</button>
+        <p class="note" id="pImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+        <button type="button" class="btn line" id="copyPensionBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
         <a class="btn" href="https://naver.me/5Vxw3Zhp" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
         <p class="note" id="copyPensionMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
         <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 보낸 내용은 상담 목적으로만 사용하고, 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
       </div>
     </div>
   </div><!-- /pensionApp -->
+
+  <div id="careApp" style="display:none">
+    <div class="backbar"><button type="button" class="backbtn" id="backFromCare">‹ 처음으로</button></div>
+    <div class="hero">
+      <span class="pill" style="background:linear-gradient(120deg,#0a9d70,#3ecf9a)">간병비 점검</span>
+      <h1>간병비,<br><em>얼마나 준비됐을까?</em></h1>
+      <p class="lead">입원하면 하루에 12만 원 넘게 나가는 간병비,<br>내 간병인 특약으로 얼마나 막아주는지 바로 계산해요.</p>
+    </div>
+
+    <div class="card" id="cFormCard">
+      <div class="field">
+        <label>어떤 입원이 걱정돼요?</label>
+        <div class="dchips" id="cDayChips">
+          <button type="button" class="dchip on" data-days="7.9" data-label="60대 일반 입원"><span class="dt"><b>60대 일반입원</b><small>평균 입원일수</small></span><em>7.9일</em></button>
+          <button type="button" class="dchip" data-days="9.4" data-label="70대 일반 입원"><span class="dt"><b>70대 일반입원</b><small>평균 입원일수</small></span><em>9.4일</em></button>
+          <button type="button" class="dchip" data-days="11.3" data-label="80세 이상 입원"><span class="dt"><b>80대 이상 입원</b><small>평균 입원일수</small></span><em>11.3일</em></button>
+          <button type="button" class="dchip" data-days="14.2" data-label="낙상"><span class="dt"><b>낙상</b><small>노후 주요 질환</small></span><em>14.2일</em></button>
+          <button type="button" class="dchip" data-days="16.9" data-label="골절"><span class="dt"><b>골절</b><small>노후 주요 질환</small></span><em>16.9일</em></button>
+          <button type="button" class="dchip" data-days="54" data-label="뇌혈관질환 (연간)"><span class="dt"><b>뇌혈관질환</b><small>연간 입원일수</small></span><em>54.0일</em></button>
+          <button type="button" class="dchip" data-days="70.5" data-label="뇌졸중 (연간)"><span class="dt"><b>뇌졸중</b><small>연간 입원일수</small></span><em>70.5일</em></button>
+          <button type="button" class="dchip" data-days="custom" data-label="직접 입력"><span class="dt"><b>직접 입력</b><small>1~365일</small></span><em>입력</em></button>
+        </div>
+        <div id="cDaysCustomWrap" style="display:none;margin-top:8px">
+          <div class="ibox"><input type="number" id="cDaysCustom" inputmode="decimal" placeholder="예: 20" min="1" max="365" step="0.1"><span class="u">일</span></div>
+        </div>
+        <p class="src" id="cDaySrc" style="display:block">출처: 건강보험심사평가원 「2023년(1차) 입원일수 적정성 평가결과」(2025.4) 일반병원 기준 · 낙상·골절·뇌혈관질환·뇌졸중은 심평원 보도자료</p>
+      </div>
+
+      <div class="field" style="margin-top:18px">
+        <label>1일 간병비는 얼마예요?</label>
+        <div class="optwrap" id="cCostOpts">
+          <button type="button" class="opt on" data-cost="122000" data-label="보건복지부 실태조사 평균"><span class="dot"></span><span class="otxt"><b>복지부 실태조사 평균</b><small>하루 한 사람 기준 일평균</small></span><span class="price">12.2만원</span></button>
+          <button type="button" class="opt" data-cost="140000" data-label="일반·종합병원 사설 시세"><span class="dot"></span><span class="otxt"><b>일반·종합병원 사설 시세</b><small>12~15만원 구간</small></span><span class="price">14만원</span></button>
+          <button type="button" class="opt" data-cost="160000" data-label="중증·편마비·와상 가산"><span class="dot"></span><span class="otxt"><b>중증·편마비·와상 가산</b><small>15~18만원 이상 구간</small></span><span class="price">16만원</span></button>
+        </div>
+        <p class="freenote">사설 개인간병비는 비급여라 산정특례(5%)가 적용되지 않고 100% 본인 부담이에요.</p>
+      </div>
+
+      <div class="field" style="margin-top:18px" id="cBenefitField">
+        <label for="cBenefit">내 간병인 사용일당 특약 <span class="hint">하루에 보험에서 나오는 간병인 보장 금액</span></label>
+        <div class="ibox"><input type="number" id="cBenefit" inputmode="decimal" placeholder="0" min="0" step="any"><span class="u">만원/일</span></div>
+        <div class="chips" id="cBenefitChips">
+          <button type="button" class="chip" data-val="0">없어요 (0)</button>
+          <button type="button" class="chip" data-val="10">10만원</button>
+          <button type="button" class="chip" data-val="15">15만원</button>
+          <button type="button" class="chip" data-val="20">20만원</button>
+          <button type="button" class="chip" data-val="30">30만원</button>
+        </div>
+      </div>
+
+      <label class="check" for="cUnknown" style="margin-top:18px">
+        <input type="checkbox" id="cUnknown">
+        <span>내 간병인 특약이 얼마인지 잘 모르겠어요 <span class="hint" style="display:block">체크하면 바로 결과와 상담 안내로 넘어가요</span></span>
+      </label>
+
+      <p class="msg" id="cMsg"></p>
+      <div class="nav"><button type="button" class="btn" id="cCalcBtn">내 부담액 보기</button></div>
+    </div>
+
+    <div id="cResult" style="display:none">
+      <div class="nav" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="btn line" id="cEditBtn" style="flex:1">값 고치기</button>
+        <button type="button" class="btn line" id="cRestartBtn" style="flex:1">처음부터</button>
+      </div>
+      <p class="src" id="cResultSrc" style="display:block"></p>
+      <div id="cVerdict" class="verdict short">
+        <div class="signal danger" id="cSignal"><span class="lamps"><i></i><i></i><i></i></span><b id="cSignalLabel">위험</b></div>
+        <div class="label" id="cVerdictLabel">내 돈 부담</div>
+        <div class="amount"><span id="cVerdictAmount">0</span><span>원</span></div>
+        <p class="sigcmt" id="cSignalCmt"></p>
+        <div class="desc" id="cVerdictDesc"></div>
+      </div>
+
+      <div class="card">
+        <h3>한눈에 보기</h3>
+        <ul class="list">
+          <li><span class="name"><b>입원일수</b> <span id="cRowDayLabel"></span></span><span class="val" id="cRowDays">0일</span></li>
+          <li><span class="name"><b>1일 간병비</b> <span id="cRowCostLabel"></span></span><span class="val" id="cRowCost">0원</span></li>
+          <li><span class="name"><b>예상 총 간병비</b></span><span class="val" id="cRowTotal">0원</span></li>
+          <li><span class="name"><b>내 간병인 특약 보장</b> <span id="cRowCoverLabel"></span></span><span class="val" id="cRowCover">0원</span></li>
+        </ul>
+        <div class="total"><span>내 돈 부담 (부족 금액)</span><span class="val" id="cRowGap">0원</span></div>
+        <div class="gauge">
+          <div class="donut" id="cDonut"><i id="cDonutText">0%</i></div>
+          <p id="cGaugeP"><span id="cGaugeHead">예상 간병비 중</span><br><b id="cCoverText">0%</b><span id="cGaugeRest">를 내 특약으로 채울 수 있어요.</span><span id="cGaugeTail"></span></p>
+        </div>
+        <p class="note" id="cFutureNote"></p>
+        <p class="note">입원일수와 간병비 시세는 평균값이에요. 실제 비용은 병원·병실·간병 방식에 따라 달라지고, 간병인 특약의 지급 조건은 가입한 상품 약관을 따라요.</p>
+      </div>
+
+      <div class="card">
+        <h3>가족에게 결과 보내기 · 상담 신청</h3>
+        <p class="sub" style="margin-top:-6px">결과를 이미지로 저장해 가족과 함께 확인해 보세요.</p>
+        <button type="button" class="btn save" id="cSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+        <button type="button" class="btn share" id="cShareImg" style="display:none">가족에게 공유하기</button>
+        <p class="note" id="cImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+        <button type="button" class="btn line" id="copyCareBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
+        <a class="btn" href="https://naver.me/5Vxw3Zhp" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+        <p class="note" id="copyCareMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
+        <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 병명이나 진단 내용은 적지 마세요. 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </div><!-- /careApp -->
 
   <footer>
     <p>계산 결과는 참고용이며 보험금 지급을 보장하지 않아요.</p>
@@ -492,24 +653,36 @@
   var homeApp = document.getElementById('homeApp');
   var diagApp = document.getElementById('diagApp');
   var pensionApp = document.getElementById('pensionApp');
+  var careApp = document.getElementById('careApp');
+  var MODE_META = {
+    home:    { title:'내 보장, 지금 충분할까요? · 고객 보장 점검', hash:'' },
+    diag:    { title:'내 진단비, 충분할까? · 3대 질병 점검', hash:'#diag' },
+    pension: { title:'원하는 노후 연금, 매달 얼마씩 모을까?', hash:'#pension' },
+    care:    { title:'노후 간병비, 얼마나 준비됐을까? · 간병비 점검', hash:'#care' }
+  };
   function switchMode(mode){
+    if (!MODE_META[mode]) mode = 'home';
     homeApp.style.display = (mode === 'home') ? 'block' : 'none';
     diagApp.style.display = (mode === 'diag') ? 'block' : 'none';
     pensionApp.style.display = (mode === 'pension') ? 'block' : 'none';
-    document.title = mode === 'pension' ? '원하는 노후 연금, 매달 얼마씩 모을까?'
-      : (mode === 'diag' ? '내 진단비, 충분할까? · 3대 질병 점검' : '내 진단비, 충분할까? · 노후 연금 계산기');
-    var wantHash = mode === 'pension' ? '#pension' : (mode === 'diag' ? '#diag' : '');
+    careApp.style.display = (mode === 'care') ? 'block' : 'none';
+    document.title = MODE_META[mode].title;
+    var wantHash = MODE_META[mode].hash;
     var base = location.pathname + location.search;
     if (location.hash !== wantHash) history.replaceState(null, '', wantHash ? base + wantHash : base);
     window.scrollTo({top:0});
   }
   document.getElementById('pickDiag').addEventListener('click', function(){ switchMode('diag'); });
   document.getElementById('pickPension').addEventListener('click', function(){ switchMode('pension'); });
+  document.getElementById('pickCare').addEventListener('click', function(){ switchMode('care'); });
   document.getElementById('backFromDiag').addEventListener('click', function(){ switchMode('home'); });
   document.getElementById('backFromPension').addEventListener('click', function(){ switchMode('home'); });
+  document.getElementById('backFromCare').addEventListener('click', function(){ switchMode('home'); });
   function fromHash(){
-    if (location.hash === '#pension') switchMode('pension');
-    else if (location.hash === '#diag') switchMode('diag');
+    var h = location.hash;
+    if (h === '#pension') switchMode('pension');
+    else if (h === '#diag') switchMode('diag');
+    else if (h === '#care') switchMode('care');
     else switchMode('home');
   }
   fromHash();
@@ -770,21 +943,21 @@
     set('gaugeTail', sums.unknown ? '상담에서 같이 확인해요.' : '');
 
     var box = document.getElementById('verdict');
+    var sig = signalOf(need, now, sums.unknown, 'diag');
+    box.className = 'verdict ' + (sig.level === 'safe' ? 'enough' : sig.level === 'warn' ? 'warn' : sig.level === 'unknown' ? 'unknown' : 'short');
+    paintSignal('diagSignal', 'diagSignalLabel', 'diagSignalCmt', sig);
     if (sums.unknown){
-      box.className = 'verdict short';
       set('verdictLabel', '필요한 금액');
       set('verdictAmount', Math.round(need).toLocaleString('ko-KR'));
       set('verdictDesc', '가진 진단비를 몰라 비교는 못 했어요. 아래 상담 신청에 남겨 주시면 같이 확인해 드려요.');
       document.getElementById('cGapLabel').textContent = '확인 필요';
       set('cGap', '진단비 확인');
     } else if (gap > 0){
-      box.className = 'verdict short';
       set('verdictLabel', '부족 금액');
       set('verdictAmount', Math.round(gap).toLocaleString('ko-KR'));
       set('verdictDesc', '필요한 금액의 ' + coverPct + '%만 채워져 있어요.');
       document.getElementById('cGapLabel').textContent = '부족한 금액';
     } else {
-      box.className = 'verdict enough';
       set('verdictLabel', '남는 금액');
       set('verdictAmount', Math.round(Math.abs(gap)).toLocaleString('ko-KR'));
       set('verdictDesc', '필요한 금액을 채우고도 남아요.');
@@ -794,6 +967,10 @@
     var dd = DISEASES[Number(sel.value)];
     set('resultSrc', dd ? (dd.name + ' (' + dd.code + ') · 2025년 심사분 기준 · 회복 ' + months + '개월 가정')
                         : ('직접 입력 · 회복 ' + months + '개월 가정'));
+    diagLast = {
+      unknown: sums.unknown, need: need, now: now, gap: gap, spec: spec, sig: sig, treat: treatFuture,
+      subtitle: (dd ? (dd.name + ' (' + dd.code + ')') : '직접 입력') + ' · 회복 ' + months + '개월 가정'
+    };
     set('cNowLabel', sums.unknown ? '가진 진단비' : (sums.rows.length ? '받을 수 있는 진단비' : '현재 진단비'));
     set('cNow', sums.unknown ? '미확인' : won(now));
     var list = document.getElementById('cmpList');
@@ -1028,6 +1205,16 @@
         '%를 단순 복리로 계산한 예시예요. 실제 상품은 사업비·위험보험료·환율 변동·세금에 따라 달라져요. (참고: 일시납 10년 이율확정형은 연 ' +
         rateText(AIA_RATE.lump10) + '%, 20년형 연 ' + rateText(AIA_RATE.lump20) + '% · ' + AIA_RATE.date + ' 기준)';
 
+    pLast = {
+      age: age, startAge: startAge, target: target,
+      targetText: fmt(target) + '만원',
+      monthlyText: fmt(isLump ? lumpSum : monthlySave),
+      isLump: isLump, payYears: pPayYears, term: pLumpTerm,
+      recvText: pFixedYears ? (pFixedYears + '년 확정') : (pEndAge + '세까지 종신'),
+      totalPaidText: big(totalPaid), fvText: big(fv), totalRecvText: big(totalRecv),
+      rateText: '연 ' + rateText(rate) + '%' + (isLump ? ' (' + pLumpTerm + '년 확정)' : ''),
+      rate: rate
+    };
     document.getElementById('pFormCard').style.display = 'none';
     document.getElementById('pResult').style.display = 'block';
     document.querySelector('#pensionApp .hero').style.display = 'none';
@@ -1040,6 +1227,514 @@
     document.querySelector('#pensionApp .hero').style.display = 'block';
     window.scrollTo({top:0, behavior:'smooth'});
   });
+
+  // ===== 결과 신호통 판정 (3대 질병 · 간병비 공통) =====
+  var diagLast = null, careLast = null, pLast = null;
+
+  function signalOf(need, cover, unknown, kind){
+    if (unknown) return {
+      level:'unknown', label:'확인 필요',
+      comment: kind === 'care'
+        ? '내 간병인 특약이 얼마인지 몰라도 괜찮아요. 상담에서 같이 확인해 드려요.'
+        : '내 진단비가 얼마인지 몰라도 괜찮아요. 상담에서 같이 확인해 드려요.'
+    };
+    if (need > 0 && cover >= need) return {
+      level:'safe', label:'안전',
+      comment: kind === 'care'
+        ? '지금 내 간병인 특약으로 예상 간병비를 충분히 덮을 수 있어요.'
+        : '지금 가진 진단비로 필요한 금액을 충분히 채울 수 있어요.'
+    };
+    if (need > 0 && cover / need >= 0.5) return {
+      level:'warn', label:'주의',
+      comment: kind === 'care'
+        ? '절반 정도는 내 특약이 막아주지만, 나머지 간병비는 내 돈이 필요해요.'
+        : '절반 정도는 지금 진단비가 막아주지만, 나머지는 내 돈이 필요해요.'
+    };
+    if (kind === 'care' && cover <= 0) return {
+      level:'danger', label:'위험',
+      comment: '간병인 특약이 없으면 간병비 전액을 내 돈으로 부담해야 해요.'
+    };
+    return {
+      level:'danger', label:'위험',
+      comment: kind === 'care'
+        ? '지금 보장만으로는 간병비 부담이 커요. 하루 보장과 기간을 늘려 보세요.'
+        : '지금 보장만으로는 치료비·생활비 부담이 커요.'
+    };
+  }
+  function paintSignal(boxId, labelId, cmtId, sig){
+    var b = document.getElementById(boxId);
+    if (!b) return;
+    b.className = 'signal ' + sig.level;
+    document.getElementById(labelId).textContent = sig.label;
+    var cm = document.getElementById(cmtId);
+    if (cm) cm.textContent = sig.comment;
+  }
+
+  // 원 단위 금액을 "96만 3,800원" 형태로 표시한다 (계산은 원 단위 그대로)
+  function wonKo(n){
+    n = Math.round(n);
+    if (n < 0) return '-' + wonKo(-n);
+    if (n >= 100000000){
+      var eok = Math.floor(n / 100000000), rest = n % 100000000;
+      return eok.toLocaleString('ko-KR') + '억' + (rest ? ' ' + wonKo(rest) : '원');
+    }
+    var man = Math.floor(n / 10000), wonRest = n % 10000;
+    if (!man) return wonRest.toLocaleString('ko-KR') + '원';
+    return man.toLocaleString('ko-KR') + '만' + (wonRest ? ' ' + wonRest.toLocaleString('ko-KR') + '원' : '원');
+  }
+  function monthKr(){
+    var p = String(AIA_RATE.month || '2026.12').split('.');
+    return p[0] + '년 ' + Number(p[1]) + '월 기준';
+  }
+
+  // ===== 가족 공유용 결과 이미지 (순수 Canvas API, 외부 라이브러리 없음) =====
+  var CARD_FONT = '"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
+  var TL_STYLE = {
+    safe:    { main:'#08875d', bg:'#e7f8f1' },
+    warn:    { main:'#a66300', bg:'#fff4dc' },
+    danger:  { main:'#d62f3d', bg:'#ffecee' },
+    unknown: { main:'#5b4bff', bg:'#efeaff' }
+  };
+  function cFont(px, w){ return (w || 700) + ' ' + px + 'px ' + CARD_FONT; }
+  function rrPath(c, x, y, w, h, r){
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  function wrapText(c, text, maxW){
+    var lines = [];
+    String(text || '').split('\n').forEach(function(para){
+      var words = para.split(' '), line = '';
+      words.forEach(function(w){
+        var test = line ? line + ' ' + w : w;
+        if (c.measureText(test).width <= maxW){ line = test; return; }
+        if (line){ lines.push(line); line = ''; }
+        if (c.measureText(w).width <= maxW){ line = w; return; }
+        var chunk = '';
+        for (var i = 0; i < w.length; i++){
+          if (chunk && c.measureText(chunk + w.charAt(i)).width > maxW){ lines.push(chunk); chunk = w.charAt(i); }
+          else chunk += w.charAt(i);
+        }
+        line = chunk;
+      });
+      lines.push(line);
+    });
+    return lines.length ? lines : [''];
+  }
+  function fitPx(c, text, maxW, start, min, weight){
+    var px = start;
+    while (px > min){ c.font = cFont(px, weight); if (c.measureText(text).width <= maxW) break; px -= 2; }
+    px = Math.max(px, min);
+    c.font = cFont(px, weight);
+    return px;
+  }
+  function buildShareCard(d){
+    var W = 1080, H = 1350;
+    var cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    var c = cv.getContext('2d');
+
+    // 배경
+    var bg = c.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#edefff'); bg.addColorStop(.55, '#f6f7fb'); bg.addColorStop(1, '#e9f9f2');
+    c.fillStyle = bg; c.fillRect(0, 0, W, H);
+    var g1 = c.createRadialGradient(930, 60, 0, 930, 60, 480);
+    g1.addColorStop(0, 'rgba(124,92,255,.30)'); g1.addColorStop(1, 'rgba(124,92,255,0)');
+    c.fillStyle = g1; c.fillRect(0, 0, W, H);
+    var g2 = c.createRadialGradient(60, 1300, 0, 60, 1300, 420);
+    g2.addColorStop(0, 'rgba(18,179,123,.20)'); g2.addColorStop(1, 'rgba(18,179,123,0)');
+    c.fillStyle = g2; c.fillRect(0, 0, W, H);
+
+    // 카드
+    var CX = 54, CY = 54, CW = W - 108, CH = H - 108;
+    c.save();
+    c.shadowColor = 'rgba(20,22,29,.16)'; c.shadowBlur = 46; c.shadowOffsetY = 18;
+    c.fillStyle = '#ffffff'; rrPath(c, CX, CY, CW, CH, 52); c.fill();
+    c.restore();
+
+    var X = CX + 58, RW = CW - 116;
+    var y = CY + 54;
+    c.textBaseline = 'middle';
+
+    // 상단 배지 + 기준 시점
+    c.font = cFont(25, 800);
+    var brand = '고객 보장 점검';
+    var bw = c.measureText(brand).width + 46;
+    c.fillStyle = '#efeaff'; rrPath(c, X, y, bw, 54, 27); c.fill();
+    c.fillStyle = '#5b4bff'; c.fillText(brand, X + 23, y + 28);
+    c.font = cFont(25, 600); c.fillStyle = '#8a90a2'; c.textAlign = 'right';
+    c.fillText(d.dateText || '2026년 12월 기준', X + RW, y + 28);
+    c.textAlign = 'left';
+    y += 54 + 42;
+
+    // 제목
+    c.textBaseline = 'alphabetic';
+    fitPx(c, d.title, RW, 58, 40, 900);
+    c.fillStyle = '#14161d'; c.fillText(d.title, X, y + 52);
+    y += 102;
+
+    // 부제 (선택한 질병·입원 상황)
+    c.font = cFont(30, 600); c.fillStyle = '#6d7386';
+    var subLines = wrapText(c, d.subtitle, RW).slice(0, 2);
+    subLines.forEach(function(l, i){ c.fillText(l, X, y + 30 + i * 42); });
+    y += subLines.length * 42 + 22;
+
+    // 신호통 판정 블록
+    if (d.level){
+      var t = TL_STYLE[d.level] || TL_STYLE.unknown;
+      c.font = cFont(30, 700);
+      var cmtLines = wrapText(c, d.comment || '', RW - 76).slice(0, 2);
+      var boxH = 146 + (cmtLines.length - 1) * 44;
+      c.fillStyle = t.bg; rrPath(c, X, y, RW, boxH, 32); c.fill();
+      var ly = y + 54;
+      var active = d.level === 'safe' ? 2 : d.level === 'warn' ? 1 : d.level === 'danger' ? 0 : -1;
+      var lampColors = ['#f04452', '#f59e0b', '#12b37b'];
+      for (var i = 0; i < 3; i++){
+        c.beginPath(); c.arc(X + 46 + i * 38, ly, 13, 0, Math.PI * 2);
+        c.fillStyle = (active === i) ? lampColors[i] : (active === -1 ? '#c1b8ff' : 'rgba(20,22,29,.09)');
+        c.fill();
+      }
+      c.font = cFont(48, 900); c.fillStyle = t.main; c.textBaseline = 'middle';
+      c.fillText(d.levelLabel, X + 46 + 2 * 38 + 26, ly + 2);
+      c.textBaseline = 'alphabetic';
+      c.font = cFont(29, 700); c.fillStyle = '#454a5c';
+      cmtLines.forEach(function(l, i){ c.fillText(l, X + 38, y + 126 + i * 44); });
+      y += boxH + 34;
+    }
+
+    // 하단 출처·고지
+    var footLegalY = CY + CH - 42;
+    c.font = cFont(22, 600); c.fillStyle = '#a4a9ba';
+    c.fillText(d.legal || '계산 결과는 참고용이며 보험금 지급을 보장하지 않아요.', X, footLegalY);
+    c.font = cFont(23, 600);
+    var srcLines = wrapText(c, d.source || '', RW).slice(0, 2);
+    var srcY = footLegalY - 44 - (srcLines.length - 1) * 33;
+    c.fillStyle = '#8a90a2';
+    srcLines.forEach(function(l, i){ c.fillText(l, X, srcY + i * 33); });
+    c.strokeStyle = '#eceef5'; c.lineWidth = 2;
+    c.beginPath(); c.moveTo(X, srcY - 44); c.lineTo(X + RW, srcY - 44); c.stroke();
+    var contentBottom = srcY - 44 - 26;
+
+    // 핵심 숫자 행
+    var list = d.rows || [];
+    var hl = d.highlight || null;
+    var nRows = list.length + (hl ? 1 : 0);
+    var rowH = 92, hlH = 150;
+    var needH = list.length * rowH + (hl ? hlH : 0);
+    var room = contentBottom - y;
+    var grow = 0;
+    if (needH > room){
+      var f = room / needH;
+      rowH = rowH * f; hlH = hlH * f;
+    } else if (room - needH > 0 && nRows > 0){
+      grow = Math.min(18, (room - needH) / nRows);
+      rowH += grow; hlH += grow;
+    }
+    var ry = y + Math.max(0, (room - (list.length * rowH + (hl ? hlH : 0))) / 2);
+
+    list.forEach(function(r){
+      var mid = ry + rowH / 2;
+      c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+      var lp = fitPx(c, r.label, RW * 0.52, 31, 24, 600);
+      c.fillStyle = '#7b8194';
+      c.fillText(r.label, X + 6, mid + lp * 0.36);
+      var lw = c.measureText(r.label).width;
+      var maxVW = RW - lw - 44 - 12;
+      var vp = fitPx(c, r.value, maxVW, 38, 22, 800);
+      c.fillStyle = '#14161d'; c.textAlign = 'right';
+      c.fillText(r.value, X + RW - 6, mid + vp * 0.36);
+      c.textAlign = 'left';
+      c.strokeStyle = '#f0f1f7'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(X, ry + rowH - 1); c.lineTo(X + RW, ry + rowH - 1); c.stroke();
+      ry += rowH;
+    });
+
+    if (hl){
+      var ht = d.level ? (TL_STYLE[d.level] || TL_STYLE.unknown) : { main:'#5b4bff', bg:'#f3f1ff' };
+      var boxTop = ry + 8, boxH2 = hlH - 14;
+      c.fillStyle = ht.bg; rrPath(c, X, boxTop, RW, boxH2, 32); c.fill();
+      c.textAlign = 'left';
+      c.font = cFont(28, 700); c.fillStyle = ht.main;
+      c.fillText(hl.label, X + 34, boxTop + 48);
+      fitPx(c, hl.value, RW - 68, 62, 32, 900);
+      c.fillStyle = ht.main;
+      c.fillText(hl.value, X + 34, boxTop + boxH2 - 24);
+    }
+    return cv;
+  }
+
+  function cardToBlob(cv, cb){
+    if (cv.toBlob){ cv.toBlob(function(b){ cb(b); }, 'image/png'); return; }
+    try {
+      var bin = atob(cv.toDataURL('image/png').split(',')[1]);
+      var arr = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      cb(new Blob([arr], { type:'image/png' }));
+    } catch(e){ cb(null); }
+  }
+  function downloadCanvas(cv, fileName){
+    cardToBlob(cv, function(blob){
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 5000);
+    });
+  }
+  function bindCardButtons(saveId, shareId, msgId, dataFn){
+    var saveBtn = document.getElementById(saveId);
+    if (!saveBtn) return;
+    var shareBtn = document.getElementById(shareId);
+    var msgEl = document.getElementById(msgId);
+    var label = saveBtn.textContent;
+    if (shareBtn && navigator.share && navigator.canShare){
+      shareBtn.style.display = 'block';
+      shareBtn.addEventListener('click', function(){
+        var d = dataFn(); if (!d) return;
+        var cv = buildShareCard(d);
+        cardToBlob(cv, function(blob){
+          if (!blob) return;
+          var file = new File([blob], d.fileName, { type:'image/png' });
+          if (navigator.canShare && navigator.canShare({ files:[file] })){
+            navigator.share({ files:[file], title: d.title }).catch(function(){});
+          } else {
+            downloadCanvas(cv, d.fileName);
+            if (msgEl) msgEl.style.display = 'block';
+          }
+        });
+      });
+    }
+    saveBtn.addEventListener('click', function(){
+      var d = dataFn(); if (!d) return;
+      var cv = buildShareCard(d);
+      downloadCanvas(cv, d.fileName);
+      if (msgEl) msgEl.style.display = 'block';
+      saveBtn.textContent = '이미지를 저장했어요';
+      setTimeout(function(){ saveBtn.textContent = label; }, 2200);
+    });
+  }
+
+  function diagCardData(){
+    var s = diagLast; if (!s) return null;
+    var rows = [
+      { label: s.spec ? '예상 치료비 (특례 5%)' : '예상 치료비', value: won(s.treat) },
+      { label:'필요한 금액', value: won(s.need) },
+      { label:'가진 진단비', value: s.unknown ? '미확인' : won(s.now) }
+    ];
+    var hl;
+    if (s.unknown) hl = { label:'확인 필요', value:'진단비 확인' };
+    else if (s.gap > 0) hl = { label:'부족 금액', value: won(s.gap) };
+    else hl = { label:'남는 금액', value: won(Math.abs(s.gap)) };
+    return {
+      title:'3대 질병 진단비 점검 결과', subtitle: s.subtitle, dateText: monthKr(),
+      level: s.sig.level, levelLabel: s.sig.label, comment: s.sig.comment,
+      rows: rows, highlight: hl,
+      source:'출처: 건강보험심사평가원 2025년 심사분 입원 급여진료비 기준 (비급여·약값 제외)',
+      fileName:'진단비-점검-결과.png'
+    };
+  }
+  function careCardData(){
+    var s = careLast; if (!s) return null;
+    var rows = [
+      { label:'입원 상황', value: s.dayLabel + ' ' + s.daysTxt },
+      { label:'예상 총 간병비', value: wonKo(s.total) },
+      { label:'내 간병인 특약 보장', value: s.unknown ? '미확인' : wonKo(s.cover) }
+    ];
+    var hl;
+    if (s.unknown) hl = { label:'확인 필요', value:'간병인 특약 확인' };
+    else if (s.gap > 0) hl = { label:'내 돈 부담 (부족 금액)', value: wonKo(s.gap) };
+    else hl = { label:'내 돈 부담', value:'0원' };
+    return {
+      title:'노후 간병비 점검 결과',
+      subtitle: s.dayLabel + ' ' + s.daysTxt + ' · 1일 ' + Math.round(s.cost).toLocaleString('ko-KR') + '원',
+      dateText: monthKr(),
+      level: s.sig.level, levelLabel: s.sig.label, comment: s.sig.comment,
+      rows: rows, highlight: hl,
+      source:'출처: 건강보험심사평가원 입원일수 적정성 평가(2025.4) · 낙상·골절·뇌혈관·뇌졸중 보도자료 · 보건복지부 간병 실태조사',
+      fileName:'간병비-점검-결과.png'
+    };
+  }
+  function pensionCardData(){
+    var s = pLast; if (!s) return null;
+    var rows = [ { label:'목표 월 연금', value: s.targetText } ];
+    if (!s.isLump) rows.push({ label:'총 넣는 원금', value: s.totalPaidText });
+    rows.push({ label:'연금 시작 시 필요 목돈', value: s.fvText });
+    rows.push({ label:'총 받는 연금 합계', value: s.totalRecvText });
+    rows.push({ label:'적용 이율', value: s.rateText });
+    return {
+      title:'노후 연금 목표 계산 결과',
+      subtitle:'현재 ' + s.age + '세 · ' + s.startAge + '세부터 ' + s.recvText + ' · ' + (s.isLump ? '일시납' : s.payYears + '년 납입'),
+      dateText: monthKr(),
+      level:null,
+      rows: rows,
+      highlight: { label: s.isLump ? '지금 한 번에 넣을 금액' : '매달 넣을 금액', value: s.monthlyText + '만원' },
+      source:'적용 이율: ' + AIA_RATE.month + ' 공시이율 ' + s.rateText + ' · 단순 복리 참고 계산 (' + AIA_RATE.date + ' 기준)',
+      fileName:'연금-목표-계산-결과.png'
+    };
+  }
+  bindCardButtons('diagSaveImg', 'diagShareImg', 'diagImgMsg', diagCardData);
+  bindCardButtons('cSaveImg', 'cShareImg', 'cImgMsg', careCardData);
+  bindCardButtons('pSaveImg', 'pShareImg', 'pImgMsg', pensionCardData);
+
+  // ===== 노후 간병비 점검 =====
+  var cUnknownEl = document.getElementById('cUnknown');
+  document.querySelectorAll('#cDayChips .dchip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#cDayChips .dchip').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var custom = b.dataset.days === 'custom';
+      document.getElementById('cDaysCustomWrap').style.display = custom ? 'block' : 'none';
+      if (custom) setTimeout(function(){ document.getElementById('cDaysCustom').focus(); }, 60);
+    });
+  });
+  document.querySelectorAll('#cCostOpts .opt').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#cCostOpts .opt').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+  document.querySelectorAll('#cBenefitChips .chip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.getElementById('cBenefit').value = b.dataset.val;
+      document.querySelectorAll('#cBenefitChips .chip').forEach(function(x){ x.classList.toggle('on', x === b); });
+    });
+  });
+  document.getElementById('cBenefit').addEventListener('input', function(){
+    var v = this.value;
+    document.querySelectorAll('#cBenefitChips .chip').forEach(function(x){ x.classList.toggle('on', x.dataset.val === v); });
+  });
+  cUnknownEl.addEventListener('change', function(){
+    document.getElementById('cBenefitField').style.display = cUnknownEl.checked ? 'none' : 'block';
+    if (cUnknownEl.checked) runCare();
+  });
+  document.getElementById('cCalcBtn').addEventListener('click', runCare);
+
+  function showCareForm(){
+    document.getElementById('cResult').style.display = 'none';
+    document.getElementById('cFormCard').style.display = 'block';
+    document.querySelector('#careApp .hero').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('cEditBtn').addEventListener('click', showCareForm);
+  document.getElementById('cRestartBtn').addEventListener('click', function(){
+    document.querySelectorAll('#cDayChips .dchip').forEach(function(x){ x.classList.toggle('on', x.dataset.days === '7.9'); });
+    document.getElementById('cDaysCustomWrap').style.display = 'none';
+    document.getElementById('cDaysCustom').value = '';
+    document.querySelectorAll('#cCostOpts .opt').forEach(function(x){ x.classList.toggle('on', x.dataset.cost === '122000'); });
+    document.getElementById('cBenefit').value = '';
+    document.querySelectorAll('#cBenefitChips .chip').forEach(function(x){ x.classList.remove('on'); });
+    cUnknownEl.checked = false;
+    document.getElementById('cBenefitField').style.display = 'block';
+    document.getElementById('cMsg').className = 'msg';
+    document.getElementById('cMsg').textContent = '';
+    showCareForm();
+  });
+
+  function runCare(){
+    var msg = document.getElementById('cMsg');
+    msg.className = 'msg'; msg.textContent = '';
+
+    var dayBtn = document.querySelector('#cDayChips .dchip.on');
+    var days, dayLabel, daysTxt;
+    if (dayBtn && dayBtn.dataset.days === 'custom'){
+      days = parseFloat(document.getElementById('cDaysCustom').value);
+      if (isNaN(days) || days < 1 || days > 365){
+        msg.className = 'msg err'; msg.textContent = '입원일수를 1~365일 사이로 넣어 주세요.';
+        document.getElementById('cDaysCustom').focus(); return;
+      }
+      dayLabel = '직접 입력';
+      daysTxt = days + '일';
+    } else if (dayBtn){
+      days = parseFloat(dayBtn.dataset.days);
+      dayLabel = dayBtn.dataset.label;
+      daysTxt = dayBtn.querySelector('em').textContent;
+    } else {
+      days = 7.9; dayLabel = '60대 일반 입원'; daysTxt = '7.9일';
+    }
+
+    var costBtn = document.querySelector('#cCostOpts .opt.on');
+    var cost = costBtn ? parseFloat(costBtn.dataset.cost) : 122000;
+    var costLabel = costBtn ? costBtn.dataset.label : '보건복지부 실태조사 평균';
+    var unknown = cUnknownEl.checked;
+    var benefitMan = parseFloat(document.getElementById('cBenefit').value);
+    if (isNaN(benefitMan) || benefitMan < 0) benefitMan = 0;
+
+    // 원 단위 정확 계산
+    var total = days * cost;
+    var cover = unknown ? 0 : days * benefitMan * 10000;
+    var gap = Math.max(0, total - cover);
+    var pct = total > 0 ? Math.min(100, Math.round(cover / total * 100)) : 0;
+    var sig = signalOf(total, cover, unknown, 'care');
+
+    var v = document.getElementById('cVerdict');
+    v.className = 'verdict ' + (sig.level === 'safe' ? 'enough' : sig.level === 'warn' ? 'warn' : sig.level === 'unknown' ? 'unknown' : 'short');
+    paintSignal('cSignal', 'cSignalLabel', 'cSignalCmt', sig);
+
+    if (unknown){
+      set('cVerdictLabel', '예상 총 간병비');
+      set('cVerdictAmount', Math.round(total).toLocaleString('ko-KR'));
+      set('cVerdictDesc', '내 간병인 특약이 얼마인지 몰라 비교는 못 했어요. 상담 신청에 남겨 주시면 같이 확인해 드려요.');
+    } else {
+      set('cVerdictLabel', '내 돈 부담 (부족 금액)');
+      set('cVerdictAmount', Math.round(gap).toLocaleString('ko-KR'));
+      set('cVerdictDesc', sig.level === 'safe'
+        ? (cover > total ? '특약 보장이 예상 간병비보다 ' + wonKo(cover - total) + ' 많아요.' : '특약 보장이 예상 간병비 전액을 덮어요.')
+        : (cover <= 0 ? '간병인 특약이 있는지 먼저 확인해 보세요.' : '예상 간병비의 ' + pct + '%만 보장돼요.'));
+    }
+
+    set('cRowDayLabel', '(' + dayLabel + ')');
+    set('cRowDays', daysTxt);
+    set('cRowCostLabel', '(' + costLabel + ')');
+    set('cRowCost', Math.round(cost).toLocaleString('ko-KR') + '원');
+    set('cRowTotal', wonKo(total));
+    if (unknown){
+      set('cRowCoverLabel', '(간병인특약확인)');
+      set('cRowCover', '미확인');
+      set('cRowGap', '확인 필요');
+    } else {
+      set('cRowCoverLabel', benefitMan > 0 ? '(' + benefitMan + '만원 × ' + daysTxt + ')' : '(특약 없음)');
+      set('cRowCover', wonKo(cover));
+      set('cRowGap', wonKo(gap));
+    }
+
+    var donut = document.getElementById('cDonut');
+    donut.style.setProperty('--deg', (pct * 3.6) + 'deg');
+    set('cDonutText', unknown ? '?' : pct + '%');
+    set('cCoverText', unknown ? '' : pct + '%');
+    set('cGaugeRest', unknown ? '' : '를 내 특약으로 채울 수 있어요.');
+    set('cGaugeHead', unknown ? '내 간병인 특약을 아직 몰라요.' : '예상 간병비 중');
+    set('cGaugeTail', unknown ? '상담에서 같이 확인해요.' : '');
+    set('cFutureNote', '참고 · 20년 뒤 같은 입원의 간병비가 지금의 2배가 된다면 예상 간병비는 약 ' + wonKo(total * 2) + '이에요. (위 계산에는 넣지 않았어요)');
+    set('cResultSrc', dayLabel + ' ' + daysTxt + ' · 1일 ' + Math.round(cost).toLocaleString('ko-KR') + '원 기준 · 2026.12');
+
+    var copyTxt = unknown
+      ? '노후 간병비 계산 결과 - ' + dayLabel + ' ' + daysTxt + ' / 예상 간병비 ' + wonKo(total) + ' / 내 간병인 특약 미확인 (간병인특약확인)'
+      : '노후 간병비 계산 결과 - ' + dayLabel + ' ' + daysTxt + ' (1일 ' + Math.round(cost).toLocaleString('ko-KR') + '원) / 예상 간병비 ' + wonKo(total) +
+        ' / 내 간병인 특약 ' + wonKo(cover) + ' / ' + (gap > 0 ? '내 돈 부담 ' + wonKo(gap) : '보장으로 전액 충당') + ' [' + sig.label + ']';
+    careLast = {
+      days: days, daysTxt: daysTxt, dayLabel: dayLabel, cost: cost, costLabel: costLabel,
+      benefitMan: benefitMan, unknown: unknown, total: total, cover: cover, gap: gap, pct: pct, sig: sig,
+      copyTxt: copyTxt
+    };
+
+    document.getElementById('cFormCard').style.display = 'none';
+    document.querySelector('#careApp .hero').style.display = 'none';
+    document.getElementById('cResult').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  var copyCareBtn = document.getElementById('copyCareBtn');
+  if (copyCareBtn){
+    copyCareBtn.addEventListener('click', function(){
+      if (!careLast) return;
+      copyText(careLast.copyTxt, copyCareBtn, document.getElementById('copyCareMsg'), '계산 결과 복사하기');
+    });
+  }
 
 })();
 </script>
