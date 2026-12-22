@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>내 진단비, 충분할까? · 3대 질병 점검</title>
-<meta name="description" content="3대 질병에 걸리면 필요한 돈과 지금 가진 진단비를 비교해 부족한 금액을 확인합니다.">
+<meta name="description" content="3대 질병·간병비·연금에 더해 실손 전환, 보험료 적정선, 치매·장기요양, 치아·수술비까지 1분 만에 직접 확인합니다.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="내 보장, 지금 충분할까요? | 3대 질병·간병비·연금 점검">
-<meta property="og:description" content="심평원·복지부 1차 자료로 내 진단비·간병비·노후 연금을 1분 만에 직접 확인해 보세요.">
+<meta property="og:title" content="내 보장, 지금 충분할까요? | 7종 보장·비용 점검">
+<meta property="og:description" content="심평원·보건복지부·금융위 1차 자료로 진단비·간병비·연금·실손·보험료·장기요양·치아·수술비를 1분 만에 확인해 보세요.">
 <meta property="og:url" content="https://jinmin-bohum.github.io/jinmin-diagnosis-calc/juwon/">
 <meta property="og:image" content="https://jinmin-bohum.github.io/jinmin-diagnosis-calc/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="내 보장, 지금 충분할까요? | 3대 질병·간병비·연금 점검">
-<meta name="twitter:description" content="심평원·복지부 1차 자료로 내 진단비·간병비·노후 연금을 1분 만에 직접 확인해 보세요.">
+<meta name="twitter:title" content="내 보장, 지금 충분할까요? | 7종 보장·비용 점검">
+<meta name="twitter:description" content="심평원·보건복지부·금융위 1차 자료로 진단비·간병비·연금·실손·보험료·장기요양·치아·수술비를 1분 만에 확인해 보세요.">
 <meta name="twitter:image" content="https://jinmin-bohum.github.io/jinmin-diagnosis-calc/og-image.png">
 <style>
   :root{
@@ -213,6 +213,40 @@
   .sigcmt{font-size:13px;font-weight:700;color:#3b3f4d;line-height:1.55;margin:12px 0 0}
   .btn.save{background:#efeaff;color:#5b4bff}
   .btn.share{background:#f0f1f8;color:#5f6577;font-size:13px;padding:12px;margin-top:8px;width:100%}
+
+  /* ---- 추가 점검 (2x2 미니 카드) ---- */
+  .more-head{position:relative;z-index:1;margin:28px 0 12px;padding-top:22px;border-top:1px solid #e7e9f2}
+  .more-head .eyebrow{display:block;font-size:11px;font-weight:800;color:var(--v1);letter-spacing:.06em;margin-bottom:6px}
+  .more-head h2{font-size:17.5px;line-height:1.4;letter-spacing:-.03em;margin:0;font-weight:800}
+  .picks.grid2{grid-template-columns:1fr 1fr;gap:11px}
+  .pickcard.mini{flex-direction:column;align-items:flex-start;gap:11px;padding:16px 14px 15px;border-radius:20px}
+  .pickcard.mini .ico{width:42px;height:42px;border-radius:14px;font-size:21px}
+  .pickcard.mini .txt .tag{margin-bottom:4px;font-size:10px}
+  .pickcard.mini .txt b{font-size:15.5px;letter-spacing:-.03em;margin-bottom:3px;line-height:1.3}
+  .pickcard.mini .txt span{font-size:11.5px;line-height:1.45}
+  .pickcard.mini .arrow{position:absolute;top:15px;right:13px;width:24px;height:24px;font-size:13px}
+  .pickcard.mini::after{border-radius:20px}
+  .pickcard.silson .ico{background:linear-gradient(150deg,#e4f1ff,#c8e2ff)}
+  .pickcard.silson .tag{color:#2266c9}
+  .pickcard.prem .ico{background:linear-gradient(150deg,#f1e9ff,#dfd2ff)}
+  .pickcard.prem .tag{color:#7447d6}
+  .pickcard.ltc .ico{background:linear-gradient(150deg,#e2f8ee,#c2efdb)}
+  .pickcard.ltc .tag{color:#0a8a60}
+  .pickcard.dental .ico{background:linear-gradient(150deg,#fff4e0,#ffe7bd)}
+  .pickcard.dental .tag{color:#c07a12}
+
+  /* ---- 신규 계산기 공통 ---- */
+  .tabbar{display:flex;gap:5px;background:#eef0f7;border-radius:14px;padding:5px;margin-bottom:16px}
+  .tabbar button{flex:1;border:0;border-radius:11px;padding:11px 6px;font-family:inherit;font-size:13.5px;font-weight:800;color:var(--sub);background:transparent;cursor:pointer;letter-spacing:-.02em}
+  .tabbar button.on{background:#fff;color:var(--v1);box-shadow:0 2px 8px rgba(20,22,29,.09)}
+  .minibtn{border:0;background:#efeaff;color:var(--v1);font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:8px;cursor:pointer;margin-left:6px}
+  .two-fields{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .two-fields .field{margin-bottom:0}
+  .two-fields .ibox{padding:0 12px}
+  .two-fields .ibox input{font-size:17px}
+  .pill-soft{display:inline-block;font-size:11px;font-weight:800;color:#a66300;background:#fff4dc;border-radius:999px;padding:4px 9px}
+  .pill-soft.blue{color:#5b4bff;background:#efeaff}
+  .src{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -245,7 +279,38 @@
       </button>
     </div>
 
-    <p class="home-note"><b>2026.12</b> 기준 자료로 계산합니다<br>치료비·입원일수는 건강보험심사평가원, 간병비 시세는 보건복지부 1차 자료를 씁니다</p>
+    <div class="more-head">
+      <span class="eyebrow">추가 점검</span>
+      <h2>실손·보험료·요양·치아도<br>같은 방식으로 바로 확인</h2>
+    </div>
+
+    <div class="picks grid2">
+      <button type="button" class="pickcard mini silson" id="pickSilson">
+        <span class="ico">💊</span>
+        <span class="txt"><span class="tag">실손</span><b>실손 전환 손익</b><span>4세대 전환이 유리한지 비교해요</span></span>
+        <span class="arrow">›</span>
+      </button>
+
+      <button type="button" class="pickcard mini prem" id="pickPremium">
+        <span class="ico">📊</span>
+        <span class="txt"><span class="tag">보험료</span><b>보험료 적정선</b><span>소득 대비 비율·갱신을 점검해요</span></span>
+        <span class="arrow">›</span>
+      </button>
+
+      <button type="button" class="pickcard mini ltc" id="pickLtc">
+        <span class="ico">🧓</span>
+        <span class="txt"><span class="tag">장기요양</span><b>치매·요양 부담</b><span>등급별 월 본인부담을 계산해요</span></span>
+        <span class="arrow">›</span>
+      </button>
+
+      <button type="button" class="pickcard mini dental" id="pickDental">
+        <span class="ico">🦷</span>
+        <span class="txt"><span class="tag">치아·수술</span><b>치아·수술비 체감</b><span>임플란트·수술 내 부담을 확인해요</span></span>
+        <span class="arrow">›</span>
+      </button>
+    </div>
+
+    <p class="home-note"><b>2026.12</b> 기준 자료로 계산합니다<br>치료비는 건강보험심사평가원·국민건강보험공단, 간병비는 보건복지부, 실손·보험료 기준은 금융위원회·금융감독원 1차 자료를 씁니다</p>
   </div>
 
   <div id="diagApp" style="display:none">
@@ -649,6 +714,436 @@
     </div>
   </div><!-- /careApp -->
 
+  <div id="silsonApp" style="display:none">
+    <div class="backbar"><button type="button" class="backbtn" id="backFromSilson">‹ 처음으로</button></div>
+    <div class="hero">
+      <span class="pill" style="background:linear-gradient(120deg,#2266c9,#57a5ff)">실손 전환 손익</span>
+      <h1>실손보험,<br><em>4세대로 바꾸면 이득일까?</em></h1>
+      <p class="lead">지금 내는 보험료와 1년 병원비를 넣으면<br>유지와 4세대 전환을 연간 총액으로 비교해 드려요.</p>
+    </div>
+
+    <div class="card" id="sFormCard">
+      <div class="field">
+        <label for="sGen">지금 가입한 실손 세대</label>
+        <div class="sbox">
+          <select id="sGen">
+            <option value="">세대를 골라 주세요</option>
+            <option value="1">1세대 (~2009.9)</option>
+            <option value="2">2세대 (2009.10~2017.3)</option>
+            <option value="3">3세대 (2017.4~2021.6)</option>
+            <option value="4">4세대 (2021.7~2026.5)</option>
+            <option value="unknown">잘 모르겠어요</option>
+          </select>
+        </div>
+        <p class="src" style="display:block">출처: 금융감독원 「2025년 실손의료보험 사업실적」(2026.6.4) · 같은 세대라도 보험사·가입시기·상품형에 따라 자기부담률이 달라요</p>
+      </div>
+
+      <div class="field">
+        <label for="sNowPrem">현재 내는 월 실손 보험료</label>
+        <div class="ibox"><input type="number" id="sNowPrem" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">원</span></div>
+      </div>
+
+      <div class="field">
+        <label for="sGpay">1년간 급여 본인부담금 <span class="hint">건강보험이 적용된 병원비 중 내가 낸 돈</span></label>
+        <div class="ibox"><input type="number" id="sGpay" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">원</span></div>
+      </div>
+
+      <div class="field">
+        <label for="sBpay">1년간 비급여 진료비 <span class="hint">건강보험이 적용 안 되는 병원비</span></label>
+        <div class="ibox"><input type="number" id="sBpay" inputmode="numeric" placeholder="0" min="0" step="any"><span class="u">원</span></div>
+      </div>
+
+      <div class="field">
+        <label for="sConvPrem">4세대 전환 시 예상 월 보험료 <span class="hint">보험사 앱·상담에서 확인한 금액. 비워 두면 현재 보험료와 같다고 보고 계산해요</span></label>
+        <div class="ibox"><input type="number" id="sConvPrem" inputmode="numeric" placeholder="현재 보험료와 동일" min="0" step="any"><span class="u">원</span></div>
+      </div>
+
+      <div class="field">
+        <label>4세대 보험료 중 비급여 특약 비중 <span class="hint">할인·할증은 비급여 특약 보험료에만 적용돼요</span></label>
+        <div class="chips" id="sShareChips">
+          <button type="button" class="chip" data-val="0.4">40%</button>
+          <button type="button" class="chip on" data-val="0.6">60%</button>
+          <button type="button" class="chip" data-val="0.8">80%</button>
+        </div>
+        <p class="note">금융위원회 예시(급여 5,000원·비급여 7,500원)를 기준으로 60%를 기본값으로 두었어요. 모르면 그대로 두세요.</p>
+      </div>
+
+      <p class="freenote">4세대 비급여 할인·할증 5단계 — 비급여 보험금 0원: -5% / 100만원 미만: 유지 / 100~150만원: +100% / 150~300만원: +200% / 300만원 이상: +300%</p>
+      <p class="note">참고 · 5세대 실손(2026.5.6 출시): 4세대보다 보험료가 약 30% 낮고, 비중증 비급여 자기부담은 50%·연간 한도 1,000만원, 중증 비급여는 30%·5,000만원이에요. 무사고 할인(전체 보험료 10%)과 비중증 비급여 할인·할증이 적용돼요. (금융위원회 2026.5.6)</p>
+
+      <p class="msg" id="sMsg"></p>
+      <div class="nav"><button type="button" class="btn" id="sCalcBtn">전환 손익 비교하기</button></div>
+    </div>
+
+    <div id="sResult" style="display:none">
+      <div class="nav" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="btn line" id="sEditBtn" style="flex:1">값 고치기</button>
+      </div>
+      <p class="src" id="sResultSrc" style="display:block"></p>
+      <div id="sVerdict" class="verdict short">
+        <div class="signal unknown" id="sSignal"><span class="lamps"><i></i><i></i><i></i></span><b id="sSignalLabel">확인 필요</b></div>
+        <div class="label" id="sVerdictLabel">연간 차액</div>
+        <div class="amount"><span id="sVerdictAmount">0</span><span>원</span></div>
+        <p class="sigcmt" id="sSignalCmt"></p>
+        <div class="desc" id="sVerdictDesc"></div>
+      </div>
+
+      <div class="card">
+        <h3>한눈에 보기</h3>
+        <ul class="list">
+          <li><span class="name"><b>현재 세대 자기부담률</b> <span id="sRowRateLabel"></span></span><span class="val" id="sRowRate">-</span></li>
+          <li><span class="name"><b>현행 유지</b> <span>연 보험료 + 자기부담</span></span><span class="val" id="sRowKeep">0원</span></li>
+          <li><span class="name"><b>4세대 전환</b> <span>할증 반영 + 자기부담</span></span><span class="val" id="sRowConv">0원</span></li>
+          <li><span class="name"><b>4세대 비급여 할증 단계</b></span><span class="val" id="sRowStage">-</span></li>
+        </ul>
+        <div class="total"><span id="sRowDiffLabel">연간 차액</span><span class="val" id="sRowDiff">0원</span></div>
+        <p class="note" id="sRowNote"></p>
+      </div>
+
+      <div class="card">
+        <h3>결과 저장 · 상담 신청</h3>
+        <button type="button" class="btn save" id="sSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+        <button type="button" class="btn share" id="sShareImg" style="display:none">가족에게 공유하기</button>
+        <p class="note" id="sImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+        <button type="button" class="btn line" id="copySilsonBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
+        <a class="btn" href="https://naver.me/xQJcC3lI" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+        <p class="note" id="copySilsonMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
+        <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </div><!-- /silsonApp -->
+
+  <div id="premiumApp" style="display:none">
+    <div class="backbar"><button type="button" class="backbtn" id="backFromPremium">‹ 처음으로</button></div>
+    <div class="hero">
+      <span class="pill" style="background:linear-gradient(120deg,#7447d6,#b07cff)">보험료 점검</span>
+      <h1>내 보험료,<br><em>소득에 비해 많을까?</em></h1>
+      <p class="lead">월 소득과 보험료만 넣으면<br>적정선과 10년·20년 납입액을 계산해 드려요.</p>
+    </div>
+
+    <div class="card" id="pmFormCard">
+      <div class="field">
+        <label>어떤 기준으로 볼까요?</label>
+        <div class="chips" id="pmBasisChips">
+          <button type="button" class="chip on" data-val="self">본인만</button>
+          <button type="button" class="chip" data-val="family">가족 전체 (가구 소득 기준)</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pmIncome">월 실수령 소득 <span class="hint" id="pmIncomeHint">세금·공제 후 한 달에 받는 돈</span></label>
+        <div class="ibox"><input type="number" id="pmIncome" inputmode="numeric" placeholder="300" min="0" step="any"><span class="u">만원</span></div>
+      </div>
+      <div class="field">
+        <label for="pmPrem">지금 내는 총 월 보험료 <span class="hint">실손·암·간병·저축성까지 합친 금액</span></label>
+        <div class="ibox"><input type="number" id="pmPrem" inputmode="numeric" placeholder="25" min="0" step="any"><span class="u">만원</span></div>
+      </div>
+      <div class="field">
+        <label>갱신형 특약 비중</label>
+        <div class="chips" id="pmShareChips">
+          <button type="button" class="chip" data-val="0">거의 없음</button>
+          <button type="button" class="chip on" data-val="50">절반 정도</button>
+          <button type="button" class="chip" data-val="80">대부분 갱신형</button>
+          <button type="button" class="chip" data-val="unknown">잘 모르겠어요</button>
+        </div>
+        <p class="note">갱신형은 일정 기간(보통 3~5년, 1년)마다 보험료가 다시 계산돼 올라갈 수 있어요. 비갱신형은 가입할 때 정한 보험료가 그대로예요. (금융감독원 '보험 가입 전 주요 체크사항')</p>
+      </div>
+      <div class="field">
+        <label>갱신 시 예상 인상률 <span class="hint">가정 시뮬레이션 — 실제 인상률은 상품·나이·회사마다 달라요</span></label>
+        <div class="chips" id="pmIncChips">
+          <button type="button" class="chip" data-val="0.3">10년 후 +30%</button>
+          <button type="button" class="chip on" data-val="0.5">10년 후 +50%</button>
+          <button type="button" class="chip" data-val="1">10년 후 +100%</button>
+        </div>
+      </div>
+      <p class="freenote">소득 대비 5~10%는 법으로 정한 기준이 아니라 전문가·소비자단체가 말하는 참고선이에요. 가구 구성·가족 보장·저축성 보험 포함 여부에 따라 달라요.</p>
+      <p class="msg" id="pmMsg"></p>
+      <div class="nav"><button type="button" class="btn" id="pmCalcBtn">적정선 확인하기</button></div>
+    </div>
+
+    <div id="pmResult" style="display:none">
+      <div class="nav" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="btn line" id="pmEditBtn" style="flex:1">값 고치기</button>
+      </div>
+      <p class="src" id="pmResultSrc" style="display:block"></p>
+      <div id="pmVerdict" class="verdict short">
+        <div class="signal unknown" id="pmSignal"><span class="lamps"><i></i><i></i><i></i></span><b id="pmSignalLabel">확인 필요</b></div>
+        <div class="label" id="pmVerdictLabel">소득 대비 보험료 비율</div>
+        <div class="amount"><span id="pmVerdictAmount">0</span><span>%</span></div>
+        <p class="sigcmt" id="pmSignalCmt"></p>
+        <div class="desc" id="pmVerdictDesc"></div>
+      </div>
+
+      <div class="card">
+        <h3>한눈에 보기</h3>
+        <ul class="list">
+          <li><span class="name"><b>월 소득</b> <span id="pmRowBasis"></span></span><span class="val" id="pmRowIncome">0만원</span></li>
+          <li><span class="name"><b>월 보험료</b></span><span class="val" id="pmRowPrem">0만원</span></li>
+          <li><span class="name"><b>참고선 5~10% 금액</b></span><span class="val" id="pmRowBand">0~0만원</span></li>
+          <li><span class="name"><b>10년 누적 납입액</b> <span>현재 보험료 그대로</span></span><span class="val" id="pmRow10">0</span></li>
+          <li><span class="name"><b>10년 후 예상 월 보험료</b> <span>가정</span></span><span class="val" id="pmRowFuture">0만원</span></li>
+        </ul>
+        <div class="total"><span>20년 누적 납입액 (가정)</span><span class="val" id="pmRow20">0</span></div>
+        <p class="note" id="pmRowNote"></p>
+      </div>
+
+      <div class="card">
+        <h3>결과 저장 · 상담 신청</h3>
+        <button type="button" class="btn save" id="pmSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+        <button type="button" class="btn share" id="pmShareImg" style="display:none">가족에게 공유하기</button>
+        <p class="note" id="pmImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+        <button type="button" class="btn line" id="copyPremiumBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
+        <a class="btn" href="https://naver.me/xQJcC3lI" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+        <p class="note" id="copyPremiumMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
+        <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </div><!-- /premiumApp -->
+
+  <div id="ltcApp" style="display:none">
+    <div class="backbar"><button type="button" class="backbtn" id="backFromLtc">‹ 처음으로</button></div>
+    <div class="hero">
+      <span class="pill" style="background:linear-gradient(120deg,#0a8a60,#3ecf9a)">장기요양 점검</span>
+      <h1>치매·장기요양,<br><em>매달 얼마나 나갈까?</em></h1>
+      <p class="lead">등급과 이용 형태를 고르면<br>급여 본인부담과 비급여를 합쳐 매달 부담을 계산해 드려요.</p>
+    </div>
+
+    <div class="card" id="ltcFormCard">
+      <div class="field">
+        <label>장기요양 등급</label>
+        <div class="chips" id="ltcGradeChips">
+          <button type="button" class="chip" data-val="1">1등급</button>
+          <button type="button" class="chip" data-val="2">2등급</button>
+          <button type="button" class="chip on" data-val="3">3등급</button>
+          <button type="button" class="chip" data-val="4">4등급</button>
+          <button type="button" class="chip" data-val="5">5등급</button>
+          <button type="button" class="chip" data-val="cog">인지지원등급</button>
+        </div>
+        <p class="src" style="display:block">2026년 재가급여 월 한도액 — 1등급 2,512,900 · 2등급 2,331,200 · 3등급 1,528,200 · 4등급 1,409,700 · 5등급 1,208,900 · 인지지원 676,320원 (보건복지부고시, 2026.1.1 시행)</p>
+      </div>
+
+      <div class="field">
+        <label>이용 형태</label>
+        <div class="chips" id="ltcTypeChips">
+          <button type="button" class="chip on" data-val="home">재가 방문요양 등</button>
+          <button type="button" class="chip" data-val="facility">요양원 입소</button>
+        </div>
+        <p class="note" id="ltcTypeNote"></p>
+      </div>
+
+      <div class="field">
+        <label for="ltcUse">월 급여 이용 금액 <span class="hint" id="ltcUseHint"></span></label>
+        <div class="ibox"><input type="number" id="ltcUse" inputmode="decimal" min="0" step="any"><span class="u">만원</span></div>
+      </div>
+
+      <div class="field">
+        <label for="ltcNon">월 예상 비급여 <span class="hint">식재료비·간식비·상급침실료 등. 전액 본인부담</span></label>
+        <div class="ibox"><input type="number" id="ltcNon" inputmode="decimal" value="0" min="0" step="any"><span class="u">만원</span></div>
+        <p class="note">식재료비·간식비 전국 중간값은 하루 10,500원(한 달 약 31.5만원)이에요. 상급침실료를 쓰면 더 늘어요. (국민건강보험공단 장기요양기관 공개정보 2026.12)</p>
+      </div>
+
+      <div class="field">
+        <label for="ltcBenefit">내 치매·장기요양 간병 특약 월 보장액 <span class="hint">매달 보험에서 나오는 금액</span></label>
+        <div class="ibox"><input type="number" id="ltcBenefit" inputmode="decimal" placeholder="0" min="0" step="any"><span class="u">만원</span></div>
+        <div class="chips" id="ltcBenefitChips">
+          <button type="button" class="chip" data-val="0">없어요 (0)</button>
+          <button type="button" class="chip" data-val="30">30만원</button>
+          <button type="button" class="chip" data-val="50">50만원</button>
+          <button type="button" class="chip" data-val="100">100만원</button>
+          <button type="button" class="chip" data-val="200">200만원</button>
+        </div>
+      </div>
+
+      <label class="check" for="ltcUnknown" style="margin-top:16px">
+        <input type="checkbox" id="ltcUnknown">
+        <span>내 치매·간병 특약이 얼마인지 잘 모르겠어요 <span class="hint" style="display:block">체크하면 결과에서 확인 필요로 안내해요</span></span>
+      </label>
+
+      <p class="msg" id="ltcMsg"></p>
+      <div class="nav"><button type="button" class="btn" id="ltcCalcBtn">월 부담액 보기</button></div>
+    </div>
+
+    <div id="ltcResult" style="display:none">
+      <div class="nav" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="btn line" id="ltcEditBtn" style="flex:1">값 고치기</button>
+        <button type="button" class="btn line" id="ltcRestartBtn" style="flex:1">처음부터</button>
+      </div>
+      <p class="src" id="ltcResultSrc" style="display:block"></p>
+      <div id="ltcVerdict" class="verdict short">
+        <div class="signal unknown" id="ltcSignal"><span class="lamps"><i></i><i></i><i></i></span><b id="ltcSignalLabel">확인 필요</b></div>
+        <div class="label" id="ltcVerdictLabel">매달 내 돈 부담</div>
+        <div class="amount"><span id="ltcVerdictAmount">0</span><span>원</span></div>
+        <p class="sigcmt" id="ltcSignalCmt"></p>
+        <div class="desc" id="ltcVerdictDesc"></div>
+      </div>
+
+      <div class="card">
+        <h3>한눈에 보기</h3>
+        <ul class="list">
+          <li><span class="name"><b>등급 · 이용 형태</b></span><span class="val" id="ltcRowGrade">-</span></li>
+          <li><span class="name"><b>월 급여 본인부담</b> <span id="ltcRowBenefitLabel"></span></span><span class="val" id="ltcRowBenefit">0원</span></li>
+          <li><span class="name"><b>월 비급여</b> <span>식대·간식·상급침실 등</span></span><span class="val" id="ltcRowNon">0원</span></li>
+          <li><span class="name"><b>내 특약 월 보장</b></span><span class="val" id="ltcRowCover">0원</span></li>
+          <li><span class="name"><b>1년 누적 부담</b></span><span class="val" id="ltcRowYear">0원</span></li>
+          <li><span class="name"><b>3년 누적 부담</b></span><span class="val" id="ltcRow3Year">0원</span></li>
+        </ul>
+        <div class="total"><span>매달 내 돈 부담</span><span class="val" id="ltcRowMonth">0원</span></div>
+        <p class="note" id="ltcRowNote"></p>
+      </div>
+
+      <div class="card">
+        <h3>결과 저장 · 상담 신청</h3>
+        <button type="button" class="btn save" id="ltcSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+        <button type="button" class="btn share" id="ltcShareImg" style="display:none">가족에게 공유하기</button>
+        <p class="note" id="ltcImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+        <button type="button" class="btn line" id="copyLtcBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
+        <a class="btn" href="https://naver.me/xQJcC3lI" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+        <p class="note" id="copyLtcMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
+        <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </div><!-- /ltcApp -->
+
+  <div id="dentalApp" style="display:none">
+    <div class="backbar"><button type="button" class="backbtn" id="backFromDental">‹ 처음으로</button></div>
+    <div class="hero">
+      <span class="pill" style="background:linear-gradient(120deg,#c07a12,#f2a93b)">치아·수술비</span>
+      <h1>치료비,<br><em>내 돈은 얼마나 들까?</em></h1>
+      <p class="lead">임플란트·크라운·수술 비용과 내 보장을 비교해<br>실제로 내가 낼 돈을 계산해 드려요.</p>
+    </div>
+
+    <div class="card" id="dentalFormCard">
+      <div class="tabbar" id="dTabbar">
+        <button type="button" class="on" data-tab="dental">치아 치료</button>
+        <button type="button" data-tab="surgery">대표 수술</button>
+      </div>
+
+      <div id="dSecDental">
+        <div class="two-fields">
+          <div class="field">
+            <label for="dImp">임플란트</label>
+            <div class="ibox"><input type="number" id="dImp" inputmode="numeric" placeholder="0" min="0" max="28" step="1"><span class="u">개</span></div>
+          </div>
+          <div class="field">
+            <label for="dCrown">크라운</label>
+            <div class="ibox"><input type="number" id="dCrown" inputmode="numeric" placeholder="0" min="0" max="28" step="1"><span class="u">개</span></div>
+          </div>
+        </div>
+        <div class="chips" id="dCrownChips" style="margin-top:7px">
+          <button type="button" class="chip on" data-val="50">크라운 지르코니아 50만</button>
+          <button type="button" class="chip" data-val="70">크라운 금 70만</button>
+        </div>
+        <div class="two-fields" style="margin-top:14px">
+          <div class="field">
+            <label for="dFill">레진·충전</label>
+            <div class="ibox"><input type="number" id="dFill" inputmode="numeric" placeholder="0" min="0" max="28" step="1"><span class="u">개</span></div>
+          </div>
+          <div class="field">
+            <label for="dFillType">충전 종류</label>
+            <div class="sbox" style="padding:0 10px"><select id="dFillType">
+              <option value="10">레진(1면) 10만</option>
+              <option value="30">세라믹 인레이 30만</option>
+              <option value="45">금 인레이 45만</option>
+            </select></div>
+          </div>
+        </div>
+        <p class="src" style="display:block;margin-top:10px">2026년 심평원 비급여 공개(2026.9.3) 치과의원 중간값 — 임플란트(지르코니아) 110만원(전체 평균 118.1만원) · 크라운 지르코니아 50만·금 70만원 · 레진 1면 10만원 · 인레이 세라믹 30만·금 45만원</p>
+
+        <div class="field" style="margin-top:16px">
+          <label for="dToothCover">내 치아보험 보장액 <span class="hint">치료 1개당 보험에서 나오는 금액</span></label>
+          <div class="ibox"><input type="number" id="dToothCover" inputmode="decimal" placeholder="0" min="0" step="any"><span class="u">만원/개</span></div>
+          <div class="chips" id="dToothCoverChips">
+            <button type="button" class="chip" data-val="0">없어요 (0)</button>
+            <button type="button" class="chip" data-val="10">10만원</button>
+            <button type="button" class="chip" data-val="30">30만원</button>
+            <button type="button" class="chip" data-val="50">50만원</button>
+            <button type="button" class="chip" data-val="100">100만원</button>
+          </div>
+        </div>
+        <label class="check" for="dToothUnknown">
+          <input type="checkbox" id="dToothUnknown">
+          <span>내 치아보험 보장액을 잘 모르겠어요</span>
+        </label>
+        <p class="note">참고 · 치아보험은 보통 가입 후 90일이 지나야 보장이 시작되고, 그 뒤 1년 안에는 약정 보험금의 50%만 지급하는 감액기간을 둘 수 있어요. 임플란트 같은 보철치료는 발치한 치아 개수를 기준으로 연간 한도가 적용돼요. (금융감독원 2025.6.24)</p>
+      </div>
+
+      <div id="dSecSurgery" style="display:none">
+        <div class="field">
+          <label>어떤 수술인가요?</label>
+          <div class="dchips" id="dSurgChips">
+            <button type="button" class="dchip on" data-val="cataract"><span class="dt"><b>백내장 수술</b><small>평균 급여 진료비</small></span><em>131만</em></button>
+            <button type="button" class="dchip" data-val="knee"><span class="dt"><b>무릎 인공관절</b><small>슬관절 치환술</small></span><em>1,004만</em></button>
+            <button type="button" class="dchip" data-val="robot"><span class="dt"><b>로봇 보조수술</b><small>비급여 중앙값</small></span><em>1,129만</em></button>
+            <button type="button" class="dchip" data-val="spine"><span class="dt"><b>일반 척추수술</b><small>평균 급여 진료비</small></span><em>510만</em></button>
+            <button type="button" class="dchip" data-val="custom" style="grid-column:1 / -1"><span class="dt"><b>직접 입력</b><small>금액을 직접 넣어요</small></span><em>입력</em></button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dSurgBase">내 부담 예상액 <span class="hint" id="dSurgBaseHint"></span></label>
+          <div class="ibox"><input type="number" id="dSurgBase" inputmode="decimal" placeholder="0" min="0" step="any"><span class="u">만원</span></div>
+        </div>
+        <div class="field">
+          <label for="dSurgExtra">비급여 추가 비용 <span class="hint">선택 — 예: 백내장 다초점 렌즈 240~340만원, 상급병실료</span></label>
+          <div class="ibox"><input type="number" id="dSurgExtra" inputmode="decimal" placeholder="0" min="0" step="any"><span class="u">만원</span></div>
+        </div>
+        <p class="src" id="dSurgSrc" style="display:block"></p>
+        <div class="field" style="margin-top:16px">
+          <label for="dSurgCover">내 수술비 특약 보장액 <span class="hint">수술 1회에 보험에서 나오는 금액</span></label>
+          <div class="ibox"><input type="number" id="dSurgCover" inputmode="decimal" placeholder="0" min="0" step="any"><span class="u">만원</span></div>
+          <div class="chips" id="dSurgCoverChips">
+            <button type="button" class="chip" data-val="0">없어요 (0)</button>
+            <button type="button" class="chip" data-val="20">20만원</button>
+            <button type="button" class="chip" data-val="50">50만원</button>
+            <button type="button" class="chip" data-val="100">100만원</button>
+            <button type="button" class="chip" data-val="200">200만원</button>
+          </div>
+        </div>
+        <label class="check" for="dSurgUnknown">
+          <input type="checkbox" id="dSurgUnknown">
+          <span>내 수술비 특약 보장액을 잘 모르겠어요</span>
+        </label>
+      </div>
+
+      <p class="msg" id="dentalMsg"></p>
+      <div class="nav"><button type="button" class="btn" id="dentalCalcBtn">내 부담액 보기</button></div>
+    </div>
+
+    <div id="dentalResult" style="display:none">
+      <div class="nav" style="margin-top:0;margin-bottom:12px">
+        <button type="button" class="btn line" id="dentalEditBtn" style="flex:1">값 고치기</button>
+        <button type="button" class="btn line" id="dentalRestartBtn" style="flex:1">처음부터</button>
+      </div>
+      <p class="src" id="dentalResultSrc" style="display:block"></p>
+      <div id="dentalVerdict" class="verdict short">
+        <div class="signal unknown" id="dentalSignal"><span class="lamps"><i></i><i></i><i></i></span><b id="dentalSignalLabel">확인 필요</b></div>
+        <div class="label" id="dentalVerdictLabel">내 돈 부담 (부족 금액)</div>
+        <div class="amount"><span id="dentalVerdictAmount">0</span><span>만원</span></div>
+        <p class="sigcmt" id="dentalSignalCmt"></p>
+        <div class="desc" id="dentalVerdictDesc"></div>
+      </div>
+
+      <div class="card">
+        <h3>한눈에 보기</h3>
+        <ul class="list">
+          <li><span class="name"><b>예상 치료비</b> <span id="dRowItemLabel"></span></span><span class="val" id="dRowTotal">0만원</span></li>
+          <li><span class="name"><b>내 보장</b> <span id="dRowCoverLabel"></span></span><span class="val" id="dRowCover">0만원</span></li>
+        </ul>
+        <div class="total"><span>내 돈 부담 (부족 금액)</span><span class="val" id="dRowGap">0만원</span></div>
+        <p class="note" id="dRowNote"></p>
+      </div>
+
+      <div class="card">
+        <h3>결과 저장 · 상담 신청</h3>
+        <button type="button" class="btn save" id="dentalSaveImg" style="flex:none;width:100%;margin-bottom:8px">결과 이미지 저장 (PNG)</button>
+        <button type="button" class="btn share" id="dentalShareImg" style="display:none">가족에게 공유하기</button>
+        <p class="note" id="dentalImgMsg" style="margin-top:8px;display:none">결과 이미지를 저장했어요. 카카오톡·문자로 가족에게 보내 보세요.</p>
+        <button type="button" class="btn line" id="copyDentalBtn" style="flex:none;width:100%;margin-bottom:9px;margin-top:9px">계산 결과 복사하기</button>
+        <a class="btn" href="https://naver.me/xQJcC3lI" target="_blank" rel="noopener" style="display:block;width:100%;box-sizing:border-box;text-align:center;text-decoration:none">상담 신청서 열기</a>
+        <p class="note" id="copyDentalMsg" style="margin-top:8px;display:none">복사했어요. 신청서의 '궁금한 점' 칸에 붙여 넣어 주세요.</p>
+        <p class="note" style="margin-top:10px">이름과 연락처만 받아요. 자세한 내용은 <a href="./privacy.html" target="_blank" rel="noopener">개인정보 처리방침</a>에서 확인하세요.</p>
+      </div>
+    </div>
+  </div><!-- /dentalApp -->
+
   <footer>
     <p>계산 결과는 참고용이며 보험금 지급을 보장하지 않아요.</p>
     <p>보험상품을 권유·설명할 때에는 상품설명서와 약관을 꼭 읽어 보시길 권합니다.<br>기존 계약을 해지하고 새로 가입하면 보장이 줄거나 보험료가 오를 수 있고, 재가입이 거절될 수도 있습니다.</p>
@@ -666,18 +1161,24 @@
   var diagApp = document.getElementById('diagApp');
   var pensionApp = document.getElementById('pensionApp');
   var careApp = document.getElementById('careApp');
+  var silsonApp = document.getElementById('silsonApp');
+  var premiumApp = document.getElementById('premiumApp');
+  var ltcApp = document.getElementById('ltcApp');
+  var dentalApp = document.getElementById('dentalApp');
+  var APPS = { home:homeApp, diag:diagApp, pension:pensionApp, care:careApp, silson:silsonApp, premium:premiumApp, ltc:ltcApp, dental:dentalApp };
   var MODE_META = {
     home:    { title:'내 보장, 지금 충분할까요? · 고객 보장 점검', hash:'' },
     diag:    { title:'내 진단비, 충분할까? · 3대 질병 점검', hash:'#diag' },
     pension: { title:'원하는 노후 연금, 매달 얼마씩 모을까?', hash:'#pension' },
-    care:    { title:'노후 간병비, 얼마나 준비됐을까? · 간병비 점검', hash:'#care' }
+    care:    { title:'노후 간병비, 얼마나 준비됐을까? · 간병비 점검', hash:'#care' },
+    silson:  { title:'실손보험, 4세대로 바꾸면 이득일까? · 실손 전환 손익', hash:'#silson' },
+    premium: { title:'내 보험료, 소득에 비해 많을까? · 보험료 점검', hash:'#premium' },
+    ltc:     { title:'치매·장기요양, 매달 얼마나 나갈까? · 장기요양 점검', hash:'#ltc' },
+    dental:  { title:'치료비, 내 돈은 얼마나 들까? · 치아·수술비 체감', hash:'#dental' }
   };
   function switchMode(mode){
     if (!MODE_META[mode]) mode = 'home';
-    homeApp.style.display = (mode === 'home') ? 'block' : 'none';
-    diagApp.style.display = (mode === 'diag') ? 'block' : 'none';
-    pensionApp.style.display = (mode === 'pension') ? 'block' : 'none';
-    careApp.style.display = (mode === 'care') ? 'block' : 'none';
+    Object.keys(APPS).forEach(function(k){ APPS[k].style.display = (k === mode) ? 'block' : 'none'; });
     document.title = MODE_META[mode].title;
     var wantHash = MODE_META[mode].hash;
     var base = location.pathname + location.search;
@@ -687,14 +1188,26 @@
   document.getElementById('pickDiag').addEventListener('click', function(){ switchMode('diag'); });
   document.getElementById('pickPension').addEventListener('click', function(){ switchMode('pension'); });
   document.getElementById('pickCare').addEventListener('click', function(){ switchMode('care'); });
+  document.getElementById('pickSilson').addEventListener('click', function(){ switchMode('silson'); });
+  document.getElementById('pickPremium').addEventListener('click', function(){ switchMode('premium'); });
+  document.getElementById('pickLtc').addEventListener('click', function(){ switchMode('ltc'); });
+  document.getElementById('pickDental').addEventListener('click', function(){ switchMode('dental'); });
   document.getElementById('backFromDiag').addEventListener('click', function(){ switchMode('home'); });
   document.getElementById('backFromPension').addEventListener('click', function(){ switchMode('home'); });
   document.getElementById('backFromCare').addEventListener('click', function(){ switchMode('home'); });
+  document.getElementById('backFromSilson').addEventListener('click', function(){ switchMode('home'); });
+  document.getElementById('backFromPremium').addEventListener('click', function(){ switchMode('home'); });
+  document.getElementById('backFromLtc').addEventListener('click', function(){ switchMode('home'); });
+  document.getElementById('backFromDental').addEventListener('click', function(){ switchMode('home'); });
   function fromHash(){
     var h = location.hash;
     if (h === '#pension') switchMode('pension');
     else if (h === '#diag') switchMode('diag');
     else if (h === '#care') switchMode('care');
+    else if (h === '#silson') switchMode('silson');
+    else if (h === '#premium') switchMode('premium');
+    else if (h === '#ltc') switchMode('ltc');
+    else if (h === '#dental') switchMode('dental');
     else switchMode('home');
   }
   fromHash();
@@ -1747,6 +2260,674 @@
       copyText(careLast.copyTxt, copyCareBtn, document.getElementById('copyCareMsg'), '계산 결과 복사하기');
     });
   }
+
+  // ===== 신규 4종 공통 도우미 =====
+  function bindChipGroup(wrapId, onPick){
+    var wrap = document.getElementById(wrapId);
+    if (!wrap) return;
+    var btns = wrap.querySelectorAll('.chip, .dchip, .opt');
+    btns.forEach(function(b){
+      b.addEventListener('click', function(){
+        btns.forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+        if (onPick) onPick(b.dataset.val, b);
+      });
+    });
+  }
+  function activeChipVal(wrapId){
+    var b = document.querySelector('#' + wrapId + ' .chip.on, #' + wrapId + ' .dchip.on, #' + wrapId + ' .opt.on');
+    return b ? b.dataset.val : null;
+  }
+  function fmtWon(n){ return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function bigMan(n){
+    n = Math.round(n);
+    if (n < 0) return '-' + bigMan(-n);
+    if (n >= 10000){
+      var eok = Math.floor(n / 10000), man = n % 10000;
+      return eok.toLocaleString('ko-KR') + '억' + (man ? ' ' + man.toLocaleString('ko-KR') + '만' : '') + '원';
+    }
+    return n.toLocaleString('ko-KR') + '만원';
+  }
+  function verdictCls(level){ return level === 'safe' ? 'enough' : level === 'warn' ? 'warn' : level === 'unknown' ? 'unknown' : 'short'; }
+  function paintVerdict(vId, sigBoxId, sigLabelId, sigCmtId, sig){
+    var v = document.getElementById(vId);
+    if (v) v.className = 'verdict ' + verdictCls(sig.level);
+    paintSignal(sigBoxId, sigLabelId, sigCmtId, sig);
+  }
+  function linkChipsToInput(wrapId, inputId){
+    var wrap = document.getElementById(wrapId), inp = document.getElementById(inputId);
+    if (!wrap || !inp) return;
+    wrap.querySelectorAll('.chip').forEach(function(b){
+      b.addEventListener('click', function(){
+        wrap.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x === b); });
+        inp.value = b.dataset.val;
+      });
+    });
+    inp.addEventListener('input', function(){
+      wrap.querySelectorAll('.chip').forEach(function(x){ x.classList.toggle('on', x.dataset.val === inp.value); });
+    });
+  }
+
+  // ===== ① 실손보험 세대별 전환 손익 계산기 =====
+  var SIL_RATE = {
+    '1': { g:0.00, b:0.00, label:'손보 0% · 생보 20%', note:'손보 기준' },
+    '2': { g:0.10, b:0.20, label:'급여 10% · 비급여 20%', note:'대표형 기준' },
+    '3': { g:0.10, b:0.20, label:'급여 10% · 비급여 20%', note:'대표형 기준 · 3대 비급여 30%' },
+    '4': { g:0.20, b:0.30, label:'급여 20% · 비급여 30%', note:'4세대 기준' }
+  };
+  var sShare = 0.6;
+  var silsonLast = null;
+  bindChipGroup('sShareChips', function(v){ sShare = parseFloat(v); });
+
+  // 직전 1년간 비급여 보험금 지급액(원) 기준 5단계 — 금융위원회 2024.6.7 보도자료
+  function silsonStage(benefit){
+    if (benefit <= 0) return { n:1, adj:-0.05, label:'1단계 (-5% 할인)', short:'1단계 -5%' };
+    if (benefit < 1000000) return { n:2, adj:0, label:'2단계 (유지)', short:'2단계 유지' };
+    if (benefit < 1500000) return { n:3, adj:1, label:'3단계 (+100%)', short:'3단계 +100%' };
+    if (benefit < 3000000) return { n:4, adj:2, label:'4단계 (+200%)', short:'4단계 +200%' };
+    return { n:5, adj:3, label:'5단계 (+300%)', short:'5단계 +300%' };
+  }
+
+  function showSilsonForm(){
+    document.getElementById('sResult').style.display = 'none';
+    document.getElementById('sFormCard').style.display = 'block';
+    document.querySelector('#silsonApp .hero').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('sEditBtn').addEventListener('click', showSilsonForm);
+
+  function runSilson(){
+    var msg = document.getElementById('sMsg'); msg.className = 'msg'; msg.textContent = '';
+    var gen = document.getElementById('sGen').value;
+    var nowPrem = parseFloat(document.getElementById('sNowPrem').value);
+    var gpay = parseFloat(document.getElementById('sGpay').value); if (isNaN(gpay) || gpay < 0) gpay = 0;
+    var bpay = parseFloat(document.getElementById('sBpay').value); if (isNaN(bpay) || bpay < 0) bpay = 0;
+    var convRaw = document.getElementById('sConvPrem').value;
+    if (!gen){ msg.className = 'msg err'; msg.textContent = '가입한 실손 세대를 골라 주세요. 모르면 "잘 모르겠어요"를 고르세요.'; return; }
+    if (isNaN(nowPrem) || nowPrem <= 0){ msg.className = 'msg err'; msg.textContent = '현재 내는 월 실손 보험료를 넣어 주세요.'; document.getElementById('sNowPrem').focus(); return; }
+    if (gpay + bpay <= 0 && gen !== '4'){ /* 병원비 0이어도 보험료 비교는 가능 */ }
+    var convAssumed = (convRaw === '' || isNaN(parseFloat(convRaw)));
+    var convPrem = convAssumed ? nowPrem : parseFloat(convRaw);
+    if (convPrem < 0) convPrem = 0;
+
+    // 4세대 기준: 비급여 보험금 = 비급여 진료비 × (1 - 30%), 통원 공제·보장한도 미반영
+    var benefit4 = bpay * 0.7;
+    var stage = silsonStage(benefit4);
+    var convAdjPrem = convPrem * ((1 - sShare) + sShare * (1 + stage.adj));
+    var convAnnualPrem = convAdjPrem * 12;
+    var convOop = gpay * 0.20 + bpay * 0.30;
+    var convTotal = convAnnualPrem + convOop;
+    var keepTotal = 0, keepAnnualPrem = nowPrem * 12, keepOop = 0, rate = null;
+    if (gen !== 'unknown'){
+      rate = SIL_RATE[gen];
+      keepOop = gpay * rate.g + bpay * rate.b;
+      keepTotal = keepAnnualPrem + keepOop;
+    }
+
+    var sig, vlabel, vamount, vdesc, rowDiffLabel, rowDiff, rowNote;
+    var genLabel = gen === 'unknown' ? '세대 미확인' : (gen === '4' ? '4세대' : gen + '세대');
+    var extraNote = '전환 보험료는 4세대 전체 월 보험료 중 비급여 특약 비중 ' + Math.round(sShare * 100) + '%를 가정해 할증을 반영했어요. 비급여 보험금은 4세대 자기부담 30%를 뺀 금액으로 계산했고 통원 공제·연간 보장한도는 반영하지 않았어요. 실제 보험료는 나이·성별·보험사·갱신 시점에 따라 달라요.';
+    if (convAssumed) extraNote += ' 전환 보험료를 비워 두어 현재 보험료와 같다고 가정했어요.';
+
+    if (gen === 'unknown'){
+      sig = { level:'unknown', label:'확인 필요', comment:'가입 세대를 몰라 지금 보험과 비교는 못 했어요. 보험사 앱이나 증권에서 세대를 확인해 보세요.' };
+      vlabel = '4세대 전환 시 연간 부담';
+      vamount = convTotal;
+      vdesc = '4세대 연 보험료 ' + fmtWon(convAnnualPrem) + ' + 자기부담 의료비 ' + fmtWon(convOop);
+      rowDiffLabel = '4세대 전환 시 연간 부담'; rowDiff = convTotal;
+    } else if (gen === '4'){
+      if (stage.n >= 4){
+        sig = { level:'danger', label:'위험', comment:'직전 1년 비급여 보험금이 ' + fmtWon(benefit4) + '이라 다음 갱신 때 비급여 특약 보험료가 ' + (stage.adj * 100) + '% 할증돼요. 비급여 이용을 조절해 보세요.' };
+      } else if (stage.n === 3){
+        sig = { level:'warn', label:'주의', comment:'비급여 보험금이 ' + fmtWon(benefit4) + '이라 다음 갱신 때 비급여 특약 보험료가 100% 할증돼요.' };
+      } else {
+        sig = { level:'safe', label:'안전', comment: stage.n === 1 ? '비급여 보험금이 없어 다음 갱신 때 비급여 특약 보험료가 5% 할인돼요.' : '비급여 보험금이 100만원 미만이라 다음 갱신 때 보험료가 유지돼요.' };
+      }
+      vlabel = '4세대 연간 총 부담 (할증 반영)';
+      vamount = convTotal;
+      vdesc = '이미 4세대예요. 연 보험료 ' + fmtWon(convAnnualPrem) + ' + 자기부담 의료비 ' + fmtWon(convOop);
+      rowDiffLabel = '할증 반영 차이';
+      rowDiff = Math.abs(keepAnnualPrem - convAnnualPrem);
+    } else {
+      var diff = keepTotal - convTotal; // 양수 = 4세대 전환이 유리
+      var absDiff = Math.abs(diff);
+      var ratio = absDiff / Math.max(keepTotal, convTotal, 1);
+      if (stage.n >= 4){
+        sig = { level:'danger', label:'위험', comment:'4세대 비급여 보험금이 ' + fmtWon(benefit4) + '이라 다음 갱신 때 특약 보험료가 ' + (stage.adj * 100) + '% 할증돼요. 전환 시 할증을 감안해 보세요.' };
+        vlabel = diff >= 0 ? '4세대 전환 시 연간 절약' : '현행 유지가 연간 더 유리';
+        vamount = absDiff;
+      } else if (diff > 0 && ratio >= 0.03){
+        sig = { level:'danger', label:'위험', comment:'지금 보험료가 4세대보다 연간 ' + fmtWon(diff) + ' 더 비싸요. 전환을 검토해 보세요.' };
+        vlabel = '4세대 전환 시 연간 절약'; vamount = diff;
+      } else if (diff < 0 && ratio >= 0.03){
+        sig = { level:'safe', label:'안전', comment:'지금 보험을 유지하는 게 연간 ' + fmtWon(-diff) + ' 더 유리해요.' };
+        vlabel = '현행 유지가 연간 더 유리'; vamount = -diff;
+      } else {
+        sig = { level:'warn', label:'주의', comment:'두 선택의 연간 차이가 ' + fmtWon(absDiff) + '로 비슷해요. 비급여 이용량에 따라 할증 단계가 달라질 수 있어요.' };
+        vlabel = '연간 차이 (비슷해요)'; vamount = absDiff;
+      }
+      vdesc = '현행 유지 ' + fmtWon(keepTotal) + ' · 4세대 전환 ' + fmtWon(convTotal);
+      rowDiffLabel = '연간 차액';
+      rowDiff = absDiff;
+    }
+    rowNote = '예상 4세대 비급여 보험금 ' + fmtWon(benefit4) + ' 기준 ' + stage.label + '. ' + (rate ? rate.note + '. ' : '') + extraNote;
+
+    paintVerdict('sVerdict', 'sSignal', 'sSignalLabel', 'sSignalCmt', sig);
+    set('sVerdictLabel', vlabel);
+    set('sVerdictAmount', Math.round(vamount).toLocaleString('ko-KR'));
+    set('sVerdictDesc', vdesc);
+    set('sRowRateLabel', rate ? '(' + gen + '세대)' : '(미확인)');
+    set('sRowRate', rate ? rate.label : '미확인');
+    set('sRowKeep', gen === 'unknown' ? '미확인' : fmtWon(keepTotal));
+    set('sRowConv', fmtWon(convTotal));
+    set('sRowStage', stage.short);
+    set('sRowDiffLabel', rowDiffLabel);
+    set('sRowDiff', fmtWon(rowDiff));
+    set('sRowNote', rowNote);
+    set('sResultSrc', genLabel + ' · 1년 급여 ' + fmtWon(gpay) + ' / 비급여 ' + fmtWon(bpay) + ' 기준 · ' + monthKr());
+
+    var copyTxt = '실손 전환 손익 - ' + genLabel + ' / 현행 유지 연간 ' + (gen === 'unknown' ? '미확인' : fmtWon(keepTotal)) +
+      ' / 4세대 전환 연간 ' + fmtWon(convTotal) + ' (' + stage.label + ') / ' + vlabel + ' ' + fmtWon(vamount) + ' [' + sig.label + ']';
+
+    var rows = [];
+    if (gen !== 'unknown') rows.push({ label:'현행 유지 연간 부담', value: fmtWon(keepTotal) });
+    rows.push({ label:'4세대 전환 연간 부담', value: fmtWon(convTotal) });
+    rows.push({ label:'4세대 할증 단계', value: stage.short });
+    var hl;
+    if (gen === 'unknown') hl = { label:'확인 필요', value:'가입 세대 확인' };
+    else if (gen === '4') hl = { label:'4세대 연간 총 부담', value: fmtWon(convTotal) };
+    else if (keepTotal - convTotal >= 0) hl = { label:'4세대 전환 시 연간 절약', value: fmtWon(Math.abs(keepTotal - convTotal)) };
+    else hl = { label:'현행 유지 시 연간 절약', value: fmtWon(Math.abs(keepTotal - convTotal)) };
+    var card = {
+      title:'실손보험 4세대 전환 손익',
+      subtitle: genLabel + ' · 1년 급여 ' + fmtWon(gpay) + ' · 비급여 ' + fmtWon(bpay),
+      dateText: monthKr(), level: sig.level, levelLabel: sig.label, comment: sig.comment,
+      rows: rows, highlight: hl,
+      source:'출처: 금융위원회 4세대 실손 할인·할증 보도자료(2024.6.7) · 금융감독원 2025년 실손 사업실적(2026.6.4) 세대별 자기부담률',
+      fileName:'실손-전환-손익-결과.png'
+    };
+    silsonLast = { copyTxt: copyTxt, card: card };
+
+    document.getElementById('sFormCard').style.display = 'none';
+    document.querySelector('#silsonApp .hero').style.display = 'none';
+    document.getElementById('sResult').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('sCalcBtn').addEventListener('click', runSilson);
+  function silsonCardData(){ return silsonLast ? silsonLast.card : null; }
+  bindCardButtons('sSaveImg', 'sShareImg', 'sImgMsg', silsonCardData);
+  document.getElementById('copySilsonBtn').addEventListener('click', function(){
+    if (!silsonLast) return;
+    copyText(silsonLast.copyTxt, document.getElementById('copySilsonBtn'), document.getElementById('copySilsonMsg'), '계산 결과 복사하기');
+  });
+
+  // ===== ② 내 월 보험료 적정선 · 갱신 체크기 =====
+  var pmBasis = 'self', pmShare = 50, pmInc = 0.5, premiumLast = null;
+  bindChipGroup('pmBasisChips', function(v){
+    pmBasis = v;
+    set('pmIncomeHint', v === 'family' ? '세금·공제 후 가구가 한 달에 버는 돈' : '세금·공제 후 한 달에 받는 돈');
+  });
+  bindChipGroup('pmShareChips', function(v){ pmShare = v === 'unknown' ? 'unknown' : parseFloat(v); });
+  bindChipGroup('pmIncChips', function(v){ pmInc = parseFloat(v); });
+
+  function showPremiumForm(){
+    document.getElementById('pmResult').style.display = 'none';
+    document.getElementById('pmFormCard').style.display = 'block';
+    document.querySelector('#premiumApp .hero').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('pmEditBtn').addEventListener('click', showPremiumForm);
+
+  function runPremium(){
+    var msg = document.getElementById('pmMsg'); msg.className = 'msg'; msg.textContent = '';
+    var income = parseFloat(document.getElementById('pmIncome').value);
+    var prem = parseFloat(document.getElementById('pmPrem').value);
+    if (isNaN(income) || income <= 0){ msg.className = 'msg err'; msg.textContent = '월 실수령 소득을 넣어 주세요.'; document.getElementById('pmIncome').focus(); return; }
+    if (isNaN(prem) || prem < 0){ msg.className = 'msg err'; msg.textContent = '지금 내는 월 보험료를 넣어 주세요.'; document.getElementById('pmPrem').focus(); return; }
+    var shareUnknown = (pmShare === 'unknown');
+    var share = shareUnknown ? 50 : pmShare;
+    var ratio = prem / income * 100;
+    var bandLow = income * 0.05, bandHigh = income * 0.10;
+    var future = prem * (1 - share / 100) + prem * (share / 100) * (1 + pmInc);
+    var increase = future - prem;
+    var total10 = prem * 120;
+    var total20 = prem * 120 + future * 120;
+    var basisLabel = pmBasis === 'family' ? '가족 전체' : '본인만';
+
+    var sig;
+    if (ratio > 15){
+      sig = { level:'danger', label:'위험', comment:'소득의 ' + ratio.toFixed(1) + '%예요. 참고선(5~10%)을 넘어 보험료 부담이 커요. 중복 보장이나 갱신형 특약부터 점검해 보세요.' };
+    } else if (future >= prem * 1.5 && pmInc > 0 && share >= 50){
+      sig = { level:'danger', label:'위험', comment:'지금은 괜찮아도, 갱신 시 월 보험료가 ' + bigMan(future) + '으로 오를 수 있어요. 갱신 폭탄을 주의하세요.' };
+    } else if (ratio > 10){
+      sig = { level:'warn', label:'주의', comment:'참고선 10%를 조금 넘어요. 보장은 유지하되 불필요한 특약이 있는지 확인해 보세요.' };
+    } else if (shareUnknown){
+      sig = { level:'unknown', label:'확인 필요', comment:'갱신형 비중을 몰라 미래 보험료는 확인이 필요해요. 증권에서 갱신형 특약을 확인해 보세요.' };
+    } else if (share >= 50){
+      sig = { level:'warn', label:'주의', comment:'비율은 참고선 안이지만 갱신형 비중이 ' + share + '%라 나중에 보험료가 오를 수 있어요.' };
+    } else {
+      sig = { level:'safe', label:'안전', comment:'소득의 ' + ratio.toFixed(1) + '%로 참고선(5~10%) 안이고, 갱신형 비중도 낮아요.' };
+    }
+
+    paintVerdict('pmVerdict', 'pmSignal', 'pmSignalLabel', 'pmSignalCmt', sig);
+    set('pmVerdictLabel', '소득 대비 보험료 비율');
+    set('pmVerdictAmount', ratio.toFixed(1));
+    set('pmVerdictDesc', '참고선 5~10% = ' + bigMan(bandLow) + ' ~ ' + bigMan(bandHigh));
+    set('pmRowBasis', '(' + basisLabel + ')');
+    set('pmRowIncome', bigMan(income));
+    set('pmRowPrem', bigMan(prem));
+    set('pmRowBand', bigMan(bandLow) + ' ~ ' + bigMan(bandHigh));
+    set('pmRow10', bigMan(total10));
+    set('pmRowFuture', bigMan(future) + (increase > 0 ? ' (+' + bigMan(increase) + ')' : ''));
+    set('pmRow20', bigMan(total20));
+    set('pmRowNote', '갱신형 비중 ' + (shareUnknown ? '미확인(50% 가정)' : share + '%') + ' · 10년 후 갱신 때 선택한 인상률 ' + Math.round(pmInc * 100) + '%가 한 번 반영된다고 가정했어요. 20년 누적은 앞 10년은 현재 보험료, 뒤 10년은 갱신 후 보험료로 단순 합산했어요. 물가·추가 가입·해지는 반영하지 않았어요.');
+    set('pmResultSrc', basisLabel + ' 월 소득 ' + bigMan(income) + ' · 보험료 ' + bigMan(prem) + ' · ' + monthKr());
+
+    var copyTxt = '보험료 적정선 점검 - ' + basisLabel + ' 월 소득 ' + bigMan(income) + ' / 월 보험료 ' + bigMan(prem) +
+      ' / 비율 ' + ratio.toFixed(1) + '% [' + sig.label + '] / 10년 누적 ' + bigMan(total10) +
+      ' / 10년 후 예상 월 ' + bigMan(future) + '(가정) / 20년 누적 ' + bigMan(total20);
+    var card = {
+      title:'월 보험료 적정선 점검 결과',
+      subtitle: basisLabel + ' · 월 소득 ' + bigMan(income) + ' · 월 보험료 ' + bigMan(prem) + ' · 갱신형 ' + (shareUnknown ? '미확인' : share + '%'),
+      dateText: monthKr(), level: sig.level, levelLabel: sig.label, comment: sig.comment,
+      rows: [
+        { label:'소득 대비 보험료 비율', value: ratio.toFixed(1) + '%' },
+        { label:'참고선 5~10% 금액', value: bigMan(bandLow) + '~' + bigMan(bandHigh) },
+        { label:'10년 누적 납입액', value: bigMan(total10) },
+        { label:'10년 후 예상 월 보험료', value: bigMan(future) }
+      ],
+      highlight: { label:'20년 누적 납입액 (가정)', value: bigMan(total20) },
+      source:'출처: 금융감독원 보험 가입 전 주요 체크사항 · 소득 대비 5~10%는 공식 기준이 아닌 참고선',
+      fileName:'보험료-적정선-점검-결과.png'
+    };
+    premiumLast = { copyTxt: copyTxt, card: card };
+
+    document.getElementById('pmFormCard').style.display = 'none';
+    document.querySelector('#premiumApp .hero').style.display = 'none';
+    document.getElementById('pmResult').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('pmCalcBtn').addEventListener('click', runPremium);
+  function premiumCardData(){ return premiumLast ? premiumLast.card : null; }
+  bindCardButtons('pmSaveImg', 'pmShareImg', 'pmImgMsg', premiumCardData);
+  document.getElementById('copyPremiumBtn').addEventListener('click', function(){
+    if (!premiumLast) return;
+    copyText(premiumLast.copyTxt, document.getElementById('copyPremiumBtn'), document.getElementById('copyPremiumMsg'), '계산 결과 복사하기');
+  });
+
+  // ===== ③ 치매 · 장기요양 본인부담 계산기 =====
+  var LTC = {
+    '1': { name:'1등급', home:2512900, daily:93070 },
+    '2': { name:'2등급', home:2331200, daily:86340 },
+    '3': { name:'3등급', home:1528200, daily:81540 },
+    '4': { name:'4등급', home:1409700, daily:81540 },
+    '5': { name:'5등급', home:1208900, daily:81540 },
+    'cog': { name:'인지지원등급', home:676320, daily:0 }
+  };
+  var ltcGrade = '3', ltcType = 'home', ltcLast = null;
+
+  function ltcSync(fillDefaults){
+    var g = LTC[ltcGrade];
+    var note = document.getElementById('ltcTypeNote');
+    var useHint = document.getElementById('ltcUseHint');
+    if (ltcType === 'home'){
+      if (ltcGrade === 'cog'){
+        note.textContent = '인지지원등급은 방문요양 대신 주·야간보호(치매전담실 포함)·단기보호·인지활동형 방문요양을 이용해요. 월 한도액 676,320원 기준이에요.';
+      } else {
+        note.textContent = '재가급여는 방문요양·방문목욕·방문간호·주·야간보호 등을 월 한도액 안에서 이용해요. 한도액을 넘으면 넘은 금액은 전액 본인부담이에요.';
+      }
+      useHint.textContent = g.name + ' 재가급여 월 한도액 ' + fmtWon(g.home);
+      if (fillDefaults){
+        document.getElementById('ltcUse').value = g.home / 10000;
+        document.getElementById('ltcNon').value = 0;
+      }
+    } else {
+      if (ltcGrade === 'cog'){
+        note.textContent = '인지지원등급은 요양원 입소(시설급여) 대상이 아니에요. 재가(주·야간보호 등)로 골라 주세요.';
+      } else if (ltcGrade === '3' || ltcGrade === '4' || ltcGrade === '5'){
+        note.textContent = '3~5등급은 등급판정위원회에서 시설급여가 필요하다고 인정받은 경우에만 입소할 수 있어요. 아래는 요양보호사 2.1명당 1명 이상인 노인요양시설 기준이에요.';
+      } else {
+        note.textContent = '1·2등급은 재가급여 또는 시설급여를 이용할 수 있어요. 아래는 요양보호사 2.1명당 1명 이상인 노인요양시설 기준이에요.';
+      }
+      if (g.daily > 0){
+        useHint.textContent = '1일 수가 ' + fmtWon(g.daily) + ' × 30일 = ' + fmtWon(g.daily * 30);
+        if (fillDefaults){
+          document.getElementById('ltcUse').value = g.daily * 30 / 10000;
+          document.getElementById('ltcNon').value = 31.5;
+        }
+      } else {
+        useHint.textContent = '인지지원등급은 시설급여를 이용할 수 없어요';
+      }
+    }
+  }
+  bindChipGroup('ltcGradeChips', function(v){ ltcGrade = v; ltcSync(true); });
+  bindChipGroup('ltcTypeChips', function(v){ ltcType = v; ltcSync(true); });
+  linkChipsToInput('ltcBenefitChips', 'ltcBenefit');
+  document.getElementById('ltcUnknown').addEventListener('change', function(){
+    document.getElementById('ltcBenefit').closest('.field').style.display = this.checked ? 'none' : 'block';
+  });
+  ltcSync(true);
+
+  function showLtcForm(){
+    document.getElementById('ltcResult').style.display = 'none';
+    document.getElementById('ltcFormCard').style.display = 'block';
+    document.querySelector('#ltcApp .hero').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('ltcEditBtn').addEventListener('click', showLtcForm);
+  document.getElementById('ltcRestartBtn').addEventListener('click', function(){
+    ltcGrade = '3'; ltcType = 'home';
+    document.querySelectorAll('#ltcGradeChips .chip').forEach(function(x){ x.classList.toggle('on', x.dataset.val === '3'); });
+    document.querySelectorAll('#ltcTypeChips .chip').forEach(function(x){ x.classList.toggle('on', x.dataset.val === 'home'); });
+    document.getElementById('ltcBenefit').value = '';
+    document.querySelectorAll('#ltcBenefitChips .chip').forEach(function(x){ x.classList.remove('on'); });
+    document.getElementById('ltcUnknown').checked = false;
+    document.getElementById('ltcBenefit').closest('.field').style.display = 'block';
+    document.getElementById('ltcMsg').className = 'msg';
+    document.getElementById('ltcMsg').textContent = '';
+    ltcSync(true);
+    showLtcForm();
+  });
+
+  function runLtc(){
+    var msg = document.getElementById('ltcMsg'); msg.className = 'msg'; msg.textContent = '';
+    var g = LTC[ltcGrade];
+    if (ltcGrade === 'cog' && ltcType === 'facility'){
+      msg.className = 'msg err'; msg.textContent = '인지지원등급은 요양원 입소(시설급여)를 이용할 수 없어요. 재가(주·야간보호 등)를 골라 주세요.'; return;
+    }
+    var useMan = parseFloat(document.getElementById('ltcUse').value);
+    if (isNaN(useMan) || useMan <= 0){ msg.className = 'msg err'; msg.textContent = '월 급여 이용 금액을 0보다 크게 넣어 주세요.'; document.getElementById('ltcUse').focus(); return; }
+    var nonMan = parseFloat(document.getElementById('ltcNon').value); if (isNaN(nonMan) || nonMan < 0) nonMan = 0;
+    var unknown = document.getElementById('ltcUnknown').checked;
+    var benefitMan = unknown ? 0 : parseFloat(document.getElementById('ltcBenefit').value); if (isNaN(benefitMan) || benefitMan < 0) benefitMan = 0;
+
+    var useWon = useMan * 10000;
+    var capWon, selfRate;
+    if (ltcType === 'home'){ capWon = g.home; selfRate = 0.15; }
+    else { capWon = g.daily * 30; selfRate = 0.20; }
+    var covered = Math.min(useWon, capWon);
+    var excess = Math.max(0, useWon - capWon);
+    var benefitSelf = covered * selfRate + excess;
+    var nonWon = nonMan * 10000;
+    var total = benefitSelf + nonWon;
+    var cover = benefitMan * 10000;
+    var monthGap = Math.max(0, total - cover);
+    var pct = total > 0 ? Math.min(100, Math.round(cover / total * 100)) : 0;
+    var typeLabel = ltcType === 'home' ? (ltcGrade === 'cog' ? '재가(주·야간보호 등)' : '재가 방문요양 등') : '요양원 입소';
+
+    var sig;
+    if (unknown){
+      sig = { level:'unknown', label:'확인 필요', comment:'치매·간병 특약이 얼마인지 몰라도 괜찮아요. 상담에서 같이 확인해 드려요.' };
+    } else if (cover >= total){
+      sig = { level:'safe', label:'안전', comment:'내 특약 보장으로 매달 나가는 비용을 다 덮을 수 있어요.' };
+    } else if (total > 0 && cover / total >= 0.5){
+      sig = { level:'warn', label:'주의', comment:'절반 정도는 특약이 막아주지만, 나머지는 내 돈이 매달 나가요.' };
+    } else {
+      sig = { level:'danger', label:'위험', comment: cover <= 0 ? '특약이 없으면 매달 나가는 비용 전액을 내 돈으로 부담해요.' : '매달 나가는 비용 중 특약이 막아주는 건 ' + pct + '%뿐이에요.' };
+    }
+
+    paintVerdict('ltcVerdict', 'ltcSignal', 'ltcSignalLabel', 'ltcSignalCmt', sig);
+    if (unknown){
+      set('ltcVerdictLabel', '매달 총 비용');
+      set('ltcVerdictAmount', Math.round(total).toLocaleString('ko-KR'));
+      set('ltcVerdictDesc', '특약을 몰라 비교는 못 했어요. 상담 신청에 남겨 주시면 같이 확인해 드려요.');
+    } else {
+      set('ltcVerdictLabel', '매달 내 돈 부담');
+      set('ltcVerdictAmount', Math.round(monthGap).toLocaleString('ko-KR'));
+      set('ltcVerdictDesc', cover >= total
+        ? (cover > total ? '특약 보장이 월 비용보다 ' + fmtWon(cover - total) + ' 많아요.' : '특약 보장이 월 비용 전액을 덮어요.')
+        : '월 총 비용 ' + fmtWon(total) + ' 중 ' + pct + '%를 특약으로 충당해요.' + (excess > 0 ? ' 한도 초과분 ' + fmtWon(excess) + '은 전액 본인부담이에요.' : ''));
+    }
+    set('ltcRowGrade', g.name + ' · ' + typeLabel);
+    set('ltcRowBenefitLabel', ltcType === 'home' ? '(15%)' : '(20%' + (excess > 0 ? ' + 한도 초과 ' + fmtWon(excess) : '') + ')');
+    set('ltcRowBenefit', fmtWon(benefitSelf));
+    set('ltcRowNon', fmtWon(nonWon));
+    set('ltcRowCover', unknown ? '미확인' : fmtWon(cover));
+    set('ltcRowYear', unknown ? '확인 필요' : fmtWon(monthGap * 12));
+    set('ltcRow3Year', unknown ? '확인 필요' : fmtWon(monthGap * 36));
+    set('ltcRowMonth', unknown ? '확인 필요' : fmtWon(monthGap));
+    set('ltcRowNote', '일반 수급자 기준이에요(재가 15% · 시설 20%). 기초생활수급자·감경 대상은 본인부담이 더 낮아요. 1년·3년 누적은 지금 비용이 그대로라고 단순 계산한 금액이에요. 실제 비용은 요양기관·이용 시간·식사 방식에 따라 달라요.');
+    set('ltcResultSrc', g.name + ' · ' + typeLabel + ' · 2026.1.1 기준 급여 수가 · 비급여는 입력한 가정값');
+
+    var copyTxt = unknown
+      ? '치매·장기요양 계산 결과 - ' + g.name + ' ' + typeLabel + ' / 월 총 비용 ' + fmtWon(total) + ' / 특약 미확인 (특약확인)'
+      : '치매·장기요양 계산 결과 - ' + g.name + ' ' + typeLabel + ' / 월 급여 본인부담 ' + fmtWon(benefitSelf) + ' + 비급여 ' + fmtWon(nonWon) +
+        ' / 내 특약 월 보장 ' + fmtWon(cover) + ' / 매달 내 돈 부담 ' + fmtWon(monthGap) + ' [' + sig.label + '] / 1년 ' + fmtWon(monthGap * 12) + ' · 3년 ' + fmtWon(monthGap * 36);
+    var rows = [
+      { label:'월 급여 본인부담', value: fmtWon(benefitSelf) },
+      { label:'월 비급여', value: fmtWon(nonWon) }
+    ];
+    var hl;
+    if (unknown){
+      rows.push({ label:'1년 총 비용', value: fmtWon(total * 12) });
+      hl = { label:'확인 필요', value:'특약 월 보장 확인' };
+    } else {
+      rows.push({ label:'1년 누적 부담', value: fmtWon(monthGap * 12) });
+      rows.push({ label:'3년 누적 부담', value: fmtWon(monthGap * 36) });
+      hl = { label:'매달 내 돈 부담', value: fmtWon(monthGap) };
+    }
+    var card = {
+      title:'치매·장기요양 본인부담',
+      subtitle: g.name + ' · ' + typeLabel + ' · 월 총 비용 ' + fmtWon(total),
+      dateText: monthKr(), level: sig.level, levelLabel: sig.label, comment: sig.comment,
+      rows: rows, highlight: hl,
+      source:'출처: 보건복지부 장기요양급여 제공기준 고시(2026.1.1 시행) · 국민건강보험공단 2026.1.1 기준 수가 · 비급여는 공단 공개정보(2026.12) 예시',
+      fileName:'장기요양-본인부담-결과.png'
+    };
+    ltcLast = { copyTxt: copyTxt, card: card };
+
+    document.getElementById('ltcFormCard').style.display = 'none';
+    document.querySelector('#ltcApp .hero').style.display = 'none';
+    document.getElementById('ltcResult').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('ltcCalcBtn').addEventListener('click', runLtc);
+  function ltcCardData(){ return ltcLast ? ltcLast.card : null; }
+  bindCardButtons('ltcSaveImg', 'ltcShareImg', 'ltcImgMsg', ltcCardData);
+  document.getElementById('copyLtcBtn').addEventListener('click', function(){
+    if (!ltcLast) return;
+    copyText(ltcLast.copyTxt, document.getElementById('copyLtcBtn'), document.getElementById('copyLtcMsg'), '계산 결과 복사하기');
+  });
+
+  // ===== ④ 치아 · 수술비 체감 계산기 =====
+  var dTab = 'dental', dCrownPrice = 50, dentalLast = null;
+  var SURG = {
+    cataract: { name:'백내장 수술', base:26.2, hint:'건강보험 급여 진료비 131.1만원의 20% (비급여·다초점 렌즈 등 제외)',
+      src:'출처: 국민건강보험공단 「2025 주요수술 통계연보」(2026.8.31) 백내장 수술 건당 진료비 131.1만원 × 일반 본인부담률 20% · 비급여 다초점 렌즈 240~340만원은 별도' },
+    knee: { name:'무릎 인공관절(슬관절 치환술)', base:200.8, hint:'건강보험 급여 진료비 1,003.9만원의 20%',
+      src:'출처: 국민건강보험공단 「2025 주요수술 통계연보」(2026.8.31) 슬관절 치환술 건당 진료비 1,003.9만원 × 일반 본인부담률 20% · 비급여 재료·상급병실은 별도' },
+    robot: { name:'로봇 보조수술', base:1129.4, hint:'비급여 시술·재료 중앙값(전립선적출술) · 비급여라 100% 부담',
+      src:'출처: 건강보험심사평가원 비급여 진료비 정보(2026.11.1, 병원급 이상) 로봇 전립선적출술 중앙값 1,129.4만원 · 로봇 담낭절제술 885.8만~로봇 직장·에스장절제술 1,297.5만원' },
+    spine: { name:'일반 척추수술', base:102.0, hint:'건강보험 급여 진료비 510.2만원의 20%',
+      src:'출처: 국민건강보험공단 「2025 주요수술 통계연보」(2026.8.31) 일반 척추수술 건당 진료비 510.2만원 × 일반 본인부담률 20% · 비급여는 별도' },
+    custom: { name:'직접 입력', base:0, hint:'아시는 본인부담 금액을 직접 넣어 주세요',
+      src:'내 부담 예상액과 비급여 추가 비용을 합쳐 계산해요.' }
+  };
+  var dSurg = 'cataract';
+
+  document.querySelectorAll('#dTabbar button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#dTabbar button').forEach(function(x){ x.classList.toggle('on', x === b); });
+      dTab = b.dataset.tab;
+      document.getElementById('dSecDental').style.display = dTab === 'dental' ? 'block' : 'none';
+      document.getElementById('dSecSurgery').style.display = dTab === 'surgery' ? 'block' : 'none';
+      var m = document.getElementById('dentalMsg'); m.className = 'msg'; m.textContent = '';
+    });
+  });
+  bindChipGroup('dCrownChips', function(v){ dCrownPrice = parseFloat(v); });
+  linkChipsToInput('dToothCoverChips', 'dToothCover');
+  linkChipsToInput('dSurgCoverChips', 'dSurgCover');
+  document.getElementById('dToothUnknown').addEventListener('change', function(){
+    document.getElementById('dToothCover').closest('.field').style.display = this.checked ? 'none' : 'block';
+  });
+  document.getElementById('dSurgUnknown').addEventListener('change', function(){
+    document.getElementById('dSurgCover').closest('.field').style.display = this.checked ? 'none' : 'block';
+  });
+
+  function setSurg(key){
+    dSurg = key;
+    var s = SURG[key];
+    document.getElementById('dSurgBase').value = s.base ? s.base : '';
+    set('dSurgBaseHint', s.hint);
+    set('dSurgSrc', s.src);
+    if (key === 'custom') setTimeout(function(){ document.getElementById('dSurgBase').focus(); }, 60);
+  }
+  document.querySelectorAll('#dSurgChips .dchip').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('#dSurgChips .dchip').forEach(function(x){ x.classList.toggle('on', x === b); });
+      setSurg(b.dataset.val);
+    });
+  });
+  setSurg('cataract');
+
+  function showDentalForm(){
+    document.getElementById('dentalResult').style.display = 'none';
+    document.getElementById('dentalFormCard').style.display = 'block';
+    document.querySelector('#dentalApp .hero').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('dentalEditBtn').addEventListener('click', showDentalForm);
+  document.getElementById('dentalRestartBtn').addEventListener('click', function(){
+    ['dImp','dCrown','dFill','dToothCover','dSurgExtra','dSurgCover'].forEach(function(id){ document.getElementById(id).value = ''; });
+    document.getElementById('dFillType').value = '10';
+    document.querySelectorAll('#dCrownChips .chip').forEach(function(x){ x.classList.toggle('on', x.dataset.val === '50'); });
+    dCrownPrice = 50;
+    document.querySelectorAll('#dToothCoverChips .chip, #dSurgCoverChips .chip').forEach(function(x){ x.classList.remove('on'); });
+    document.getElementById('dToothUnknown').checked = false;
+    document.getElementById('dSurgUnknown').checked = false;
+    document.getElementById('dToothCover').closest('.field').style.display = 'block';
+    document.getElementById('dSurgCover').closest('.field').style.display = 'block';
+    document.querySelectorAll('#dSurgChips .dchip').forEach(function(x){ x.classList.toggle('on', x.dataset.val === 'cataract'); });
+    setSurg('cataract');
+    document.querySelectorAll('#dTabbar button').forEach(function(x){ x.classList.toggle('on', x.dataset.tab === 'dental'); });
+    dTab = 'dental';
+    document.getElementById('dSecDental').style.display = 'block';
+    document.getElementById('dSecSurgery').style.display = 'none';
+    var m = document.getElementById('dentalMsg'); m.className = 'msg'; m.textContent = '';
+    showDentalForm();
+  });
+
+  function runDental(){
+    var msg = document.getElementById('dentalMsg'); msg.className = 'msg'; msg.textContent = '';
+    if (dTab === 'dental'){
+      var imp = parseInt(document.getElementById('dImp').value, 10) || 0;
+      var cr = parseInt(document.getElementById('dCrown').value, 10) || 0;
+      var fill = parseInt(document.getElementById('dFill').value, 10) || 0;
+      var fillPrice = parseFloat(document.getElementById('dFillType').value) || 10;
+      if (imp < 0 || cr < 0 || fill < 0){ msg.className = 'msg err'; msg.textContent = '개수는 0 이상으로 넣어 주세요.'; return; }
+      var count = imp + cr + fill;
+      if (count <= 0){ msg.className = 'msg err'; msg.textContent = '치료할 치아 개수를 하나 이상 넣어 주세요.'; document.getElementById('dImp').focus(); return; }
+      var unknown = document.getElementById('dToothUnknown').checked;
+      var coverPer = unknown ? 0 : (parseFloat(document.getElementById('dToothCover').value) || 0);
+      var cost = imp * 110 + cr * dCrownPrice + fill * fillPrice;
+      var cover = unknown ? 0 : Math.min(cost, count * coverPer);
+      var gap = Math.max(0, cost - cover);
+      var pct = cost > 0 ? Math.round(cover / cost * 100) : 0;
+      var parts = [];
+      if (imp > 0) parts.push('임플란트 ' + imp + '개');
+      if (cr > 0) parts.push('크라운 ' + cr + '개');
+      if (fill > 0) parts.push('충전 ' + fill + '개');
+      var items = parts.join(' · ');
+      var sig;
+      if (unknown){
+        sig = { level:'unknown', label:'확인 필요', comment:'치아보험 보장액을 몰라 비교는 못 했어요. 상담 신청에 남겨 주시면 같이 확인해 드려요.' };
+      } else if (cover >= cost){
+        sig = { level:'safe', label:'안전', comment:'내 치아보험 보장으로 예상 치료비를 다 덮을 수 있어요.' };
+      } else if (pct >= 50){
+        sig = { level:'warn', label:'주의', comment:'절반 정도는 보장되지만, 나머지는 내 돈이 필요해요.' };
+      } else {
+        sig = { level:'danger', label:'위험', comment: cover <= 0 ? '치아보험이 없으면 예상 치료비 전액을 내 돈으로 부담해요.' : '예상 치료비의 ' + pct + '%만 보장돼요.' };
+      }
+      paintVerdict('dentalVerdict', 'dentalSignal', 'dentalSignalLabel', 'dentalSignalCmt', sig);
+      set('dentalVerdictLabel', '내 돈 부담 (부족 금액)');
+      set('dentalVerdictAmount', Math.round(gap).toLocaleString('ko-KR'));
+      set('dentalVerdictDesc', unknown ? '예상 치료비는 ' + bigMan(cost) + '이에요.'
+        : (cover >= cost ? (cover > cost ? '보장이 예상 치료비를 덮고 ' + bigMan(cover - cost) + ' 남아요.' : '보장이 예상 치료비 전액을 덮어요.')
+          : '예상 치료비의 ' + pct + '%를 보장으로 충당해요.'));
+      set('dRowItemLabel', '(' + items + ')');
+      set('dRowTotal', bigMan(cost));
+      set('dRowCoverLabel', unknown ? '(보장액 확인 필요)' : (coverPer > 0 ? '(' + count + '개 × ' + coverPer + '만원)' : '(치아보험 없음)'));
+      set('dRowCover', unknown ? '미확인' : bigMan(cover));
+      set('dRowGap', unknown ? '확인 필요' : bigMan(gap));
+      set('dRowNote', '치과 비급여는 2026년 심평원 공개 치과의원 중간값 기준이에요. 실제 비용은 치아 상태·재료·치과에 따라 달라요. 치아보험은 보통 90일 면책·1년 감액(50%)·발치 기준 연간 한도가 있어요. (금융감독원 2025.6.24)');
+      set('dentalResultSrc', '치아 치료 · 임플란트 110만원 · 크라운 ' + dCrownPrice + '만원 · 충전 ' + fillPrice + '만원 기준 · ' + monthKr());
+      var copyTxt = unknown
+        ? '치아·수술비 체감 - ' + items + ' / 예상 치료비 ' + bigMan(cost) + ' / 치아보험 미확인 (치아보험확인)'
+        : '치아·수술비 체감 - ' + items + ' / 예상 치료비 ' + bigMan(cost) + ' / 내 보장 ' + bigMan(cover) + ' / 내 돈 부담 ' + bigMan(gap) + ' [' + sig.label + ']';
+      var rows = [
+        { label:'예상 치료비', value: bigMan(cost) },
+        { label:'내 보장', value: unknown ? '미확인' : bigMan(cover) }
+      ];
+      var hl = unknown ? { label:'확인 필요', value:'치아보험 확인' } : { label:'내 돈 부담', value: bigMan(gap) };
+      var card = {
+        title:'치아·수술비 체감 결과', subtitle: items + ' · 2026년 중간값 기준', dateText: monthKr(),
+        level: sig.level, levelLabel: sig.label, comment: sig.comment, rows: rows, highlight: hl,
+        source:'출처: 건강보험심사평가원 2026년 비급여 진료비용 공개(2026.9.3) 치과의원 중간값',
+        fileName:'치아-수술비-체감-결과.png'
+      };
+      dentalLast = { copyTxt: copyTxt, card: card };
+    } else {
+      var s = SURG[dSurg];
+      var base = parseFloat(document.getElementById('dSurgBase').value); if (isNaN(base) || base < 0) base = 0;
+      var extra = parseFloat(document.getElementById('dSurgExtra').value); if (isNaN(extra) || extra < 0) extra = 0;
+      if (base + extra <= 0){ msg.className = 'msg err'; msg.textContent = '수술 예상 금액을 넣어 주세요.'; document.getElementById('dSurgBase').focus(); return; }
+      var unknown2 = document.getElementById('dSurgUnknown').checked;
+      var cover2 = unknown2 ? 0 : (parseFloat(document.getElementById('dSurgCover').value) || 0);
+      var cost2 = base + extra;
+      var gap2 = Math.max(0, cost2 - cover2);
+      var pct2 = cost2 > 0 ? Math.round(cover2 / cost2 * 100) : 0;
+      var sig2;
+      if (unknown2){
+        sig2 = { level:'unknown', label:'확인 필요', comment:'수술비 특약 보장액을 몰라 비교는 못 했어요. 상담 신청에 남겨 주시면 같이 확인해 드려요.' };
+      } else if (cover2 >= cost2){
+        sig2 = { level:'safe', label:'안전', comment:'내 수술비 특약 보장으로 예상 부담액을 다 덮을 수 있어요.' };
+      } else if (pct2 >= 50){
+        sig2 = { level:'warn', label:'주의', comment:'절반 정도는 보장되지만, 나머지는 내 돈이 필요해요.' };
+      } else {
+        sig2 = { level:'danger', label:'위험', comment: cover2 <= 0 ? '수술비 특약이 없으면 예상 부담액 전액을 내 돈으로 내야 해요.' : '예상 부담액의 ' + pct2 + '%만 보장돼요.' };
+      }
+      var items2 = s.name + (extra > 0 ? ' · 비급여 ' + extra + '만원 포함' : '');
+      paintVerdict('dentalVerdict', 'dentalSignal', 'dentalSignalLabel', 'dentalSignalCmt', sig2);
+      set('dentalVerdictLabel', '내 돈 부담 (부족 금액)');
+      set('dentalVerdictAmount', Math.round(gap2).toLocaleString('ko-KR'));
+      set('dentalVerdictDesc', unknown2 ? '예상 부담액은 ' + bigMan(cost2) + '이에요.'
+        : (cover2 >= cost2 ? (cover2 > cost2 ? '보장이 예상 부담액을 덮고 ' + bigMan(cover2 - cost2) + ' 남아요.' : '보장이 예상 부담액 전액을 덮어요.')
+          : '예상 부담액의 ' + pct2 + '%를 보장으로 충당해요.'));
+      set('dRowItemLabel', '(' + s.name + ')');
+      set('dRowTotal', bigMan(cost2));
+      set('dRowCoverLabel', unknown2 ? '(보장액 확인 필요)' : (cover2 > 0 ? '' : '(특약 없음)'));
+      set('dRowCover', unknown2 ? '미확인' : bigMan(cover2));
+      set('dRowGap', unknown2 ? '확인 필요' : bigMan(gap2));
+      set('dRowNote', '급여 수술은 건강보험 평균 진료비에서 일반 본인부담 20%만 잡은 금액이에요(산정특례·본인부담상한제 전, 비급여 제외). 로봇 보조수술은 비급여 시술·재료 중앙값이에요. 수술비 특약은 상품별 수술 분류표와 지급 조건에 따라 달라요.');
+      set('dentalResultSrc', s.src + ' · ' + monthKr());
+      var copyTxt2 = unknown2
+        ? '치아·수술비 체감 - ' + items2 + ' / 예상 부담액 ' + bigMan(cost2) + ' / 수술비 특약 미확인 (수술비특약확인)'
+        : '치아·수술비 체감 - ' + items2 + ' / 예상 부담액 ' + bigMan(cost2) + ' / 내 보장 ' + bigMan(cover2) + ' / 내 돈 부담 ' + bigMan(gap2) + ' [' + sig2.label + ']';
+      var rows2 = [
+        { label:'예상 부담액', value: bigMan(cost2) },
+        { label:'내 보장', value: unknown2 ? '미확인' : bigMan(cover2) }
+      ];
+      var hl2 = unknown2 ? { label:'확인 필요', value:'수술비 특약 확인' } : { label:'내 돈 부담', value: bigMan(gap2) };
+      var card2 = {
+        title:'치아·수술비 체감 결과', subtitle: items2, dateText: monthKr(),
+        level: sig2.level, levelLabel: sig2.label, comment: sig2.comment, rows: rows2, highlight: hl2,
+        source:'출처: 국민건강보험공단 2025 주요수술 통계연보(2026.8.31) · 심평원 비급여 진료비 정보(2026.11.1)',
+        fileName:'치아-수술비-체감-결과.png'
+      };
+      dentalLast = { copyTxt: copyTxt2, card: card2 };
+    }
+    document.getElementById('dentalFormCard').style.display = 'none';
+    document.querySelector('#dentalApp .hero').style.display = 'none';
+    document.getElementById('dentalResult').style.display = 'block';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  document.getElementById('dentalCalcBtn').addEventListener('click', runDental);
+  function dentalCardData(){ return dentalLast ? dentalLast.card : null; }
+  bindCardButtons('dentalSaveImg', 'dentalShareImg', 'dentalImgMsg', dentalCardData);
+  document.getElementById('copyDentalBtn').addEventListener('click', function(){
+    if (!dentalLast) return;
+    copyText(dentalLast.copyTxt, document.getElementById('copyDentalBtn'), document.getElementById('copyDentalMsg'), '계산 결과 복사하기');
+  });
 
 })();
 </script>
